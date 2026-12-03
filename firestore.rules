@@ -1,0 +1,343 @@
+rules_version = '2';
+
+// Modelo de permisos:
+//   admin  -> control completo (ajustes globales, usuarios, eliminaciones).
+//   editor -> crea y edita borradores; publica solo si config/permissions.editorsCanPublish == true.
+//   viewer -> lectura y previsualización de borradores.
+// El rol se lee SIEMPRE de los custom claims del token (asignados con Admin SDK),
+// nunca de datos enviados por el navegador.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+    function role() {
+      return signedIn() ? request.auth.token.get('role', '') : '';
+    }
+    function isAdmin() {
+      return role() == 'admin';
+    }
+    function canEdit() {
+      return role() in ['admin', 'editor'];
+    }
+    function isStaff() {
+      return role() in ['admin', 'editor', 'viewer'];
+    }
+    function editorsCanPublish() {
+      let p = /databases/$(database)/documents/config/permissions;
+      return exists(p) && get(p).data.get('editorsCanPublish', false) == true;
+    }
+    function canPublish() {
+      return isAdmin() || (role() == 'editor' && editorsCanPublish());
+    }
+    function isValidSlug(s) {
+      return s is string && s.size() >= 1 && s.size() <= 80
+        && s.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        && !(s in ['admin', 'api', 'preview', '_next', 'login']);
+    }
+    function changed(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasAny(keys);
+    }
+    function isSerializedChunk() {
+      return request.resource.data.keys().hasOnly(['index', 'json'])
+        && request.resource.data.index is int
+        && request.resource.data.json is string;
+    }
+
+    // ---------- Páginas (privado) ----------
+    function validPage() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['schemaVersion', 'name', 'slug', 'status', 'createdAt', 'updatedAt',
+                              'createdBy', 'updatedBy', 'seo'])
+        && d.schemaVersion is int
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 120
+        && isValidSlug(d.slug)
+        && d.status in ['draft', 'published', 'unpublished']
+        && d.seo is map
+        && d.updatedBy == request.auth.uid;
+    }
+
+    match /pages/{pageId} {
+      allow read: if isStaff();
+      allow create: if canEdit() && validPage()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'draft'
+        && request.resource.data.get('publishedVersionId', null) == null;
+      allow update: if canEdit() && validPage()
+        && !changed(['createdBy', 'createdAt'])
+        && (canPublish() || !changed(['status', 'publishedVersionId', 'publishedSlug', 'publishedAt']));
+      allow delete: if isAdmin();
+
+      // Borrador: un único documento "current" con número de revisión.
+      // La revisión debe incrementarse exactamente en 1: protege contra sobrescrituras
+      // de un cliente que trabaja sobre una versión antigua.
+      match /draft/{docId} {
+        allow read: if isStaff();
+        allow create: if canEdit() && docId == 'current'
+          && request.resource.data.revision == 1
+          && request.resource.data.updatedBy == request.auth.uid;
+        allow update: if canEdit() && docId == 'current'
+          && request.resource.data.revision == resource.data.revision + 1
+          && request.resource.data.updatedBy == request.auth.uid;
+        allow delete: if isAdmin();
+
+        match /chunks/{chunkId} {
+          allow read: if isStaff();
+          allow create, update: if canEdit() && isSerializedChunk();
+          allow delete: if canEdit();
+        }
+      }
+
+      // Historial de versiones: inmutable.
+      match /versions/{versionId} {
+        allow read: if isStaff();
+        allow create: if canEdit()
+          && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.kind in ['publish', 'manual', 'backup']
+          && (request.resource.data.kind != 'publish' || canPublish());
+        allow update: if false;
+        allow delete: if isAdmin();
+
+        match /chunks/{chunkId} {
+          allow read: if isStaff();
+          allow create: if canEdit() && isSerializedChunk();
+          allow update: if false;
+          allow delete: if isAdmin();
+        }
+      }
+    }
+
+    // ---------- Páginas publicadas (público) ----------
+    match /publishedPages/{slug} {
+      allow read: if true;
+      allow create: if canPublish() && isValidSlug(slug)
+        && request.resource.data.slug == slug
+        && request.resource.data.pageId is string
+        && request.resource.data.versionId is string;
+      // Un slug publicado no puede ser "robado" por otra página.
+      allow update: if canPublish()
+        && request.resource.data.slug == slug
+        && request.resource.data.pageId == resource.data.pageId;
+      allow delete: if canPublish();
+
+      match /chunks/{chunkId} {
+        allow read: if true;
+        allow create, update: if canPublish() && isSerializedChunk();
+        allow delete: if canPublish();
+      }
+    }
+
+    // ---------- Multimedia ----------
+    match /media/{mediaId} {
+      allow read: if isStaff();
+      allow create: if canEdit()
+        && request.resource.data.uploadedBy == request.auth.uid
+        && request.resource.data.path is string
+        && request.resource.data.mime is string
+        && request.resource.data.size is int
+        && request.resource.data.kind in ['image', 'video', 'document'];
+      allow update: if canEdit() && !changed(['uploadedBy', 'createdAt']);
+      allow delete: if isAdmin() || (canEdit() && resource.data.uploadedBy == request.auth.uid);
+    }
+
+    // ---------- Ajustes globales ----------
+    // Publicados (lectura pública) y borradores (solo staff).
+    function isSettingsKey(key) {
+      return key in ['theme', 'navbar', 'sidebar', 'footer', 'site'];
+    }
+    match /globalSettings/{key} {
+      allow read: if true;
+      allow write: if isSettingsKey(key) && (key == 'site' ? isAdmin() : canPublish());
+    }
+    match /globalSettingsDrafts/{key} {
+      allow read: if isStaff();
+      allow write: if isSettingsKey(key) && (key == 'site' ? isAdmin() : canEdit());
+    }
+
+    // ---------- Plantillas y bloques ----------
+    match /templates/{templateId} {
+      allow read: if isStaff();
+      allow create: if canEdit() && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.json is string;
+      allow update: if canEdit() && !changed(['createdBy', 'builtIn']);
+      allow delete: if isAdmin()
+        || (canEdit() && resource.data.createdBy == request.auth.uid && resource.data.get('builtIn', false) == false);
+    }
+    match /savedBlocks/{blockId} {
+      allow read: if isStaff();
+      allow create: if canEdit() && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.json is string;
+      allow update: if canEdit() && !changed(['createdBy']);
+      allow delete: if canEdit();
+    }
+
+    // ---------- Usuarios y permisos ----------
+    // users/{uid} es un espejo informativo escrito por el servidor (Admin SDK).
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if false;
+    }
+    match /config/{docId} {
+      allow read: if isStaff();
+      allow write: if isAdmin() && docId == 'permissions'
+        && request.resource.data.keys().hasOnly(['editorsCanPublish', 'updatedAt', 'updatedBy'])
+        && request.resource.data.editorsCanPublish is bool;
+    }
+
+    // ---------- Suscriptores del newsletter ----------
+    // Público solo puede CREAR su suscripción (id = correo en minúsculas). No puede leer,
+    // listar ni sobrescribir; un correo repetido es rechazado (ya estaba suscrito).
+    match /suscritos/{email} {
+      allow create: if email.size() <= 200
+        && email.matches('^[^ @/]+@[^ @/]+[.][^ @/]{2,}$')
+        && request.resource.data.keys().hasOnly(['email', 'source', 'createdAt'])
+        && request.resource.data.email == email
+        && request.resource.data.source is string && request.resource.data.source.size() <= 120
+        && request.resource.data.createdAt == request.time;
+      allow read: if isStaff();
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // ---------- Inscritos al evento ----------
+    // Público solo CREA. Cada inscripción escribe en un mismo lote inscritos/{correo},
+    // inscritosTelefonos/{teléfono} e inscritosDocumentos/{documento}, y cada documento exige
+    // que los otros existan al final del lote apuntando a él. Como nunca se permite
+    // sobrescribir, un documento, correo o teléfono ya usado hace fallar el lote (ya inscrito).
+    // Categoría «miembro»: el documento de identidad debe existir en miembrosACHO y estar a paz y salvo.
+    function shortText(t) {
+      return t is string && t.size() <= 120;
+    }
+    function reqText(t) {
+      return t is string && t.size() >= 2 && t.size() <= 120;
+    }
+    function isPhone(t) {
+      return t is string && t.matches('^[0-9]{7,15}$');
+    }
+    function isDocumento(t) {
+      return t is string && t.matches('^[A-Z0-9]{4,20}$');
+    }
+    // Miembro registrado y a paz y salvo (sin el campo se considera a paz y salvo).
+    function memberInGoodStanding(documento) {
+      let m = /databases/$(database)/documents/miembrosACHO/$(documento);
+      return exists(m) && get(m).data.get('pazYSalvo', true) == true;
+    }
+    function validRegistration(email) {
+      let d = request.resource.data;
+      return email.size() <= 200
+        && email.matches('^[^ @/]+@[^ @/]+[.][^ @/]{2,}$')
+        && d.keys().hasOnly(['categoria', 'documento', 'nombres', 'apellidos', 'email', 'telefono', 'pais',
+                             'departamento', 'ciudad', 'perfil', 'universidad', 'perfilOtro', 'source', 'createdAt'])
+        && d.keys().hasAll(['categoria', 'documento', 'nombres', 'apellidos', 'email', 'telefono', 'pais',
+                            'perfil', 'source', 'createdAt'])
+        && d.email == email
+        && d.categoria in ['miembro', 'afines', 'no-miembro']
+        && isDocumento(d.documento)
+        // Afines y No Miembros: documento solo numérico.
+        && (d.categoria == 'miembro' || d.documento.matches('^[0-9]{4,20}$'))
+        && (d.categoria != 'miembro' || memberInGoodStanding(d.documento))
+        && reqText(d.nombres) && reqText(d.apellidos)
+        && isPhone(d.telefono)
+        && reqText(d.pais)
+        && shortText(d.get('departamento', '')) && shortText(d.get('ciudad', ''))
+        && (d.pais != 'Colombia' || (reqText(d.get('departamento', '')) && reqText(d.get('ciudad', ''))))
+        && d.perfil in ['Hematología', 'Hematología y Oncología', 'Fellow', 'Medicina Interna', 'Medicina General', 'Otro']
+        && shortText(d.get('universidad', '')) && shortText(d.get('perfilOtro', ''))
+        && (d.perfil != 'Fellow' || reqText(d.get('universidad', '')))
+        && (d.perfil != 'Otro' || reqText(d.get('perfilOtro', '')))
+        && d.source is string && d.source.size() <= 120
+        && d.createdAt == request.time;
+    }
+    // Cupo de Miembro ACHO: la inscripción de un miembro debe sumar 1 al contador en el
+    // mismo lote, y el contador debe apuntar a esta inscripción.
+    function takesMemberQuota(email) {
+      let c = /databases/$(database)/documents/cupos/miembros;
+      return request.resource.data.categoria != 'miembro'
+        || (getAfter(c).data.ultimo == email
+            && (!exists(c) || getAfter(c).data.count == get(c).data.count + 1));
+    }
+    match /inscritos/{email} {
+      allow create: if validRegistration(email) && takesMemberQuota(email)
+        && getAfter(/databases/$(database)/documents/inscritosTelefonos/$(request.resource.data.telefono)).data.email == email
+        && getAfter(/databases/$(database)/documents/inscritosDocumentos/$(request.resource.data.documento)).data.email == email;
+      allow read: if isStaff();
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+    match /inscritosTelefonos/{telefono} {
+      allow create: if isPhone(telefono)
+        && request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/inscritos/$(request.resource.data.email)).data.telefono == telefono;
+      allow read: if isStaff();
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+    match /inscritosDocumentos/{documento} {
+      allow create: if isDocumento(documento)
+        && request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/inscritos/$(request.resource.data.email)).data.documento == documento;
+      allow read: if isStaff();
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // ---------- Cupos de Miembro ACHO ----------
+    // cupos/miembros = { count, limit, ultimo }. El público lo lee (para deshabilitar la opción) y
+    // solo puede sumarle 1, sin pasar del límite, junto con una inscripción de miembro nueva
+    // (`ultimo` = su correo). Si no existe, se crea con el límite por defecto (50).
+    // El administrador lo ajusta libremente (límite, recálculo al borrar inscritos).
+    function cuposShape() {
+      return request.resource.data.keys().hasOnly(['count', 'limit', 'ultimo', 'updatedAt'])
+        && request.resource.data.count is int && request.resource.data.count >= 0
+        && request.resource.data.limit is int && request.resource.data.limit >= 0;
+    }
+    function takesQuotaFor(prevCount, prevLimit) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['count', 'limit', 'ultimo'])
+        && d.count == prevCount + 1 && d.limit == prevLimit && d.count <= d.limit
+        && d.ultimo is string
+        && !exists(/databases/$(database)/documents/inscritos/$(d.ultimo))
+        && getAfter(/databases/$(database)/documents/inscritos/$(d.ultimo)).data.categoria == 'miembro';
+    }
+    match /cupos/{id} {
+      allow get: if true;
+      allow list: if isStaff();
+      allow create: if id == 'miembros' && cuposShape() && (isAdmin() || takesQuotaFor(0, 50));
+      allow update: if id == 'miembros' && cuposShape()
+        && (isAdmin() || takesQuotaFor(resource.data.count, resource.data.limit));
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Base de miembros ACHO ----------
+    // Id = documento de identidad normalizado. El público solo puede leer UN miembro
+    // conociendo su documento (para verificar la categoría y autocompletar); nunca listar.
+    match /miembrosACHO/{documento} {
+      allow get: if true;
+      allow list: if isStaff();
+      allow create, update: if isAdmin() && isDocumento(documento)
+        && request.resource.data.keys().hasOnly(['nombres', 'apellidos', 'email', 'telefono', 'pais',
+                                                 'departamento', 'ciudad', 'perfil', 'universidad', 'pazYSalvo', 'updatedAt'])
+        && reqText(request.resource.data.nombres)
+        && request.resource.data.get('pazYSalvo', true) is bool;
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Formularios públicos ----------
+    match /formSubmissions/{submissionId} {
+      allow create: if request.resource.data.keys().hasOnly(['pageSlug', 'formId', 'fields', 'createdAt'])
+        && request.resource.data.pageSlug is string && request.resource.data.pageSlug.size() <= 80
+        && request.resource.data.formId is string && request.resource.data.formId.size() <= 80
+        && request.resource.data.fields is map && request.resource.data.fields.size() <= 20
+        && request.resource.data.createdAt == request.time;
+      allow read: if isStaff();
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+  }
+}
