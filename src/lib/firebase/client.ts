@@ -4,10 +4,11 @@ import { getApp, getApps, initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth } from "firebase/auth";
 import {
   connectFirestoreEmulator,
+  Firestore,
+  getFirestore,
   initializeFirestore,
   persistentLocalCache,
   persistentMultipleTabManager,
-  type Firestore,
 } from "firebase/firestore";
 import { connectStorageEmulator, getStorage } from "firebase/storage";
 import { EMULATOR_HOSTS, USE_EMULATORS, firebaseConfig } from "./config";
@@ -20,24 +21,43 @@ export const storage = getStorage(app);
 function createDb(): Firestore {
   // Caché persistente (IndexedDB) para reducir lecturas repetidas en el panel.
   // Firestore sigue siendo la fuente de verdad.
-  const db = initializeFirestore(app, {
-    ignoreUndefinedProperties: true,
-    localCache:
-      typeof window !== "undefined"
-        ? persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-        : undefined,
-  });
-  return db;
+  try {
+    return initializeFirestore(app, {
+      ignoreUndefinedProperties: true,
+      localCache:
+        typeof window !== "undefined"
+          ? persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+          : undefined,
+    });
+  } catch {
+    // Ya inicializada en esta app (p. ej. tras Fast Refresh): reutilizar la instancia.
+    return getFirestore(app);
+  }
 }
 
-const globalForDb = globalThis as unknown as { __lpDb?: Firestore; __lpEmu?: boolean };
-export const db: Firestore = globalForDb.__lpDb ?? (globalForDb.__lpDb = createDb());
+// La caché global sobrevive a recargas del módulo, pero el SDK puede reevaluarse (p. ej. al
+// recargar .env en el servidor de desarrollo). Solo se reutiliza si pertenece a esta copia
+// del SDK; si no, Firestore rechaza la instancia ("different Firestore SDK").
+const globalForDb = globalThis as unknown as { __lpDb?: unknown };
+const cachedDb = globalForDb.__lpDb;
+export const db: Firestore = cachedDb instanceof Firestore ? cachedDb : (globalForDb.__lpDb = createDb());
 
-if (USE_EMULATORS && !globalForDb.__lpEmu) {
-  globalForDb.__lpEmu = true;
-  connectAuthEmulator(auth, EMULATOR_HOSTS.auth, { disableWarnings: true });
-  connectFirestoreEmulator(db, EMULATOR_HOSTS.firestore.host, EMULATOR_HOSTS.firestore.port);
-  connectStorageEmulator(storage, EMULATOR_HOSTS.storage.host, EMULATOR_HOSTS.storage.port);
+/** Conecta cada instancia al emulador una sola vez (la marca va en la instancia, no en globalThis). */
+function connectOnce<T extends object>(instance: T, connect: (i: T) => void) {
+  const marked = instance as T & { __lpEmulator?: boolean };
+  if (marked.__lpEmulator) return;
+  marked.__lpEmulator = true;
+  try {
+    connect(instance);
+  } catch {
+    /* ya conectada */
+  }
+}
+
+if (USE_EMULATORS) {
+  connectOnce(auth, (a) => connectAuthEmulator(a, EMULATOR_HOSTS.auth, { disableWarnings: true }));
+  connectOnce(db, (d) => connectFirestoreEmulator(d, EMULATOR_HOSTS.firestore.host, EMULATOR_HOSTS.firestore.port));
+  connectOnce(storage, (s) => connectStorageEmulator(s, EMULATOR_HOSTS.storage.host, EMULATOR_HOSTS.storage.port));
 }
 
 /** Analytics solo en producción y solo si el navegador lo soporta. */

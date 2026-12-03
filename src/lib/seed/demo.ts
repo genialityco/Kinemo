@@ -32,7 +32,10 @@ const SPECS = [
   ["servicio-animacion", "Presentador de eventos con micrófono"],
   ["servicio-produccion", "Operador en una estación de producción"],
   ["logo-magnetic", "Logo de Magnetic"],
+  ["logo-kinemo", "Logo de Kinemo", "png"],
 ] as const;
+
+const LOGOS = new Set<string>(["logo-magnetic", "logo-kinemo"]);
 
 /**
  * Inicializa la demostración sin sobrescribir nada: cada recurso se crea solo si no existe.
@@ -42,7 +45,7 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
   const media: MediaMap = {};
 
   // 1. Multimedia en Firebase Storage
-  for (const [asset, alt] of SPECS) {
+  for (const [asset, alt, ext = "jpg"] of SPECS as readonly (readonly [string, string, string?])[]) {
     const id = `bingos-${asset}`;
     const existing = await getMedia(db, id);
     if (existing) {
@@ -50,13 +53,13 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
       report.skipped.push(`media/${id}`);
       continue;
     }
-    const filename = `${asset}.jpg`;
+    const filename = `${asset}.${ext}`;
     log(`Cargando ${filename}…`);
     const response = await fetch(`/bingos/${filename}`);
     if (!response.ok) throw new Error(`No se pudo cargar ${filename} (HTTP ${response.status}).`);
     const blob = await response.blob();
     const file = new File([blob], filename, { type: blob.type });
-    const target: MediaScope = { scope: "shared", folder: asset === "logo-magnetic" ? "logos" : "images" };
+    const target: MediaScope = { scope: "shared", folder: LOGOS.has(asset) ? "logos" : "images" };
     const m = await uploadMedia(db, storage, actor, file, target, {
       id,
       alt,
@@ -70,7 +73,7 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
 
   // 2. Ajustes globales (borrador + publicado solo si no existían)
   log("Configurando ajustes globales…");
-  const settings = demoSettings();
+  const settings = demoSettings(media);
   for (const key of SETTINGS_KEYS) {
     const draft = await getDocFromServer(doc(db, "globalSettingsDrafts", key));
     const pub = await getDocFromServer(doc(db, "globalSettings", key));

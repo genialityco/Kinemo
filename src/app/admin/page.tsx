@@ -56,7 +56,8 @@ export default function PagesDashboard() {
     try {
       const { runDemoSeed } = await import("@/lib/seed/demo");
       const report = await runDemoSeed(db, storage, actor, (msg) => setSeeding(msg));
-      if (report.publishedSlug) await import("@/components/admin/publish").then((m) => m.revalidatePaths(getIdToken, [report.publishedSlug, ""]));
+      // La demo puede crear ajustes globales además de la página: se invalida toda la caché pública.
+      if (report.created.length) await import("@/components/admin/settings/publish-settings").then((m) => m.publishSettingsAndRevalidate(getIdToken));
       toast.success("Datos de demostración listos", { description: `${report.created.length} creados, ${report.skipped.length} ya existían.` });
       await refresh();
     } catch (e) {

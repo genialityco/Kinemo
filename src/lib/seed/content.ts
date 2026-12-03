@@ -42,7 +42,7 @@ const list = (items: string[]) =>
 const navLink = (id: string, label: string, href: string, highlight = false): NavLink =>
   ({ id, label, href, highlight, newTab: false, children: [] });
 
-export function demoSettings(): GlobalSettings {
+export function demoSettings(m: MediaMap = {}): GlobalSettings {
   const { theme, navbar, footer } = EMPTY_SETTINGS;
   return {
     ...EMPTY_SETTINGS,
@@ -78,7 +78,8 @@ export function demoSettings(): GlobalSettings {
       enabled: true,
       style: "transparent",
       sticky: false,
-      logoText: "magnetic",
+      logo: m["logo-kinemo"] ?? null,
+      logoText: "Kinemo",
       links: [navLink("home", "Home", "/#inicio"), navLink("bingo", "BINGO", `/${DEMO_SLUG}`, true), navLink("contacto", "Contacto", "#contacto")],
       colors: { background: GRAY, text: TEXT, hover: ACCENT, transparentText: "#504D4E" },
       fontSize: "13px",
