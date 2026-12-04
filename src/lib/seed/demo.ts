@@ -14,25 +14,55 @@ export const DEMO_PAGE_ID = DEMO_SLUG;
 
 type SeedReport = { created: string[]; skipped: string[]; warnings: string[]; publishedSlug: string | null };
 
-const SPECS = [
-  ["hero-balotas", "Balotas de bingo de colores"],
-  ["hero-fondo", "Grupo de personas celebrando"],
-  ["carton-imagenes-mini", "Miniatura del cartón con imágenes"],
-  ["carton-palabras-mini", "Miniatura del cartón con palabras"],
-  ["carton-numeros-mini", "Miniatura del cartón con números"],
-  ["carton-mezclado-mini", "Miniatura del cartón mezclado"],
-  ["carton-pistas-mini", "Miniatura del cartón con pistas"],
-  ["carton-imagenes", "Cartón de bingo con ilustraciones"],
-  ["carton-pistas", "Cartón de bingo con pistas y una pregunta de química"],
-  ["carton-numeros", "Cartón de bingo con números"],
-  ["carton-mezclado", "Cartón de bingo con números y emojis"],
-  ["presentes-fondo", "Amigos celebrando en un evento"],
-  ["servicio-escenarios", "Estudio de grabación con pantalla verde"],
-  ["servicio-animacion", "Presentador de eventos con micrófono"],
-  ["servicio-produccion", "Operador en una estación de producción"],
-  ["logo-kinemo", "Logo de Kinemo", "png"],
-  ["logo-kinemo-blanco", "Logo de Kinemo en color crema", "png"],
-] as const;
+type Spec = { asset: string; alt: string; ext?: string; dir?: string; concept?: boolean };
+
+const SPECS: Spec[] = [
+  { asset: "hero-balotas", alt: "Balotas de bingo de colores" },
+  { asset: "hero-fondo", alt: "Grupo de personas celebrando" },
+  { asset: "carton-imagenes-mini", alt: "Miniatura del cartón con imágenes" },
+  { asset: "carton-palabras-mini", alt: "Miniatura del cartón con palabras" },
+  { asset: "carton-numeros-mini", alt: "Miniatura del cartón con números" },
+  { asset: "carton-mezclado-mini", alt: "Miniatura del cartón mezclado" },
+  { asset: "carton-pistas-mini", alt: "Miniatura del cartón con pistas" },
+  { asset: "carton-imagenes", alt: "Cartón de bingo con ilustraciones" },
+  { asset: "carton-pistas", alt: "Cartón de bingo con pistas y una pregunta de química" },
+  { asset: "carton-numeros", alt: "Cartón de bingo con números" },
+  { asset: "carton-mezclado", alt: "Cartón de bingo con números y emojis" },
+  { asset: "presentes-fondo", alt: "Amigos celebrando en un evento" },
+  { asset: "servicio-escenarios", alt: "Estudio de grabación con pantalla verde" },
+  { asset: "servicio-animacion", alt: "Presentador de eventos con micrófono" },
+  { asset: "servicio-produccion", alt: "Operador en una estación de producción" },
+  { asset: "logo-kinemo", alt: "Logo de Kinemo", ext: "png" },
+  { asset: "logo-kinemo-blanco", alt: "Logo de Kinemo en color crema", ext: "png" },
+  // Colección 2027 (brochure Geniality). Imágenes de referencia: se marcan como conceptuales
+  // hasta contar con fotografía real de cada experiencia.
+  ...([
+    ["exp-robot-pintor", "Brazo robótico dibujando el retrato de un asistente"],
+    ["exp-photobooth-ia", "Photobooth IA móvil en un evento"],
+    ["exp-photo-wall", "Escena del Photo Wall interactivo en una tablet y un celular"],
+    ["exp-photo-wall-tematicas", "Temáticas ilustradas del Photo Wall"],
+    ["exp-oblea", "Foto impresa en una oblea comestible"],
+    ["exp-mininovelas", "Pantalla con una escena de mininovela con IA"],
+    ["exp-minitejo", "Cancha de minitejo con mecha digital"],
+    ["exp-cadena-humana", "Cadena humana frente a un tótem interactivo"],
+    ["exp-cadena-escenario", "Auditorio participando en una dinámica en pantalla"],
+    ["exp-arena", "Asistentes jugando con el celular frente a una pantalla"],
+    ["exp-arena-celular", "Celular usado como control de un juego en pantalla"],
+    ["exp-arena-pulso", "Juego El pulso en la arena"],
+    ["exp-arena-cero", "Juego Suelta en el cero en la arena"],
+    ["exp-arena-sin-soltar", "Juego Sin soltar en la arena"],
+    ["exp-arena-apunta", "Juego Apunta y suelta en la arena"],
+    ["exp-arena-reaccion", "Juego Reacción en la arena"],
+    ["exp-arena-barco", "Juego del barco con vela empujado por soplo"],
+    ["exp-totems", "Tótems touch interactivos en un congreso"],
+    ["exp-totem-lucky-grab", "Juego Lucky Grab en un tótem táctil"],
+    ["exp-totem-tuberias", "Juego Laberinto de tuberías en un tótem táctil"],
+    ["exp-totem-reaccion", "Juego Reacción en un tótem táctil"],
+    ["exp-totem-concentrese", "Juego Concéntrese en un tótem táctil"],
+    ["exp-totem-javier", "Juego ¿Dónde está Javier? en un tótem táctil"],
+    ["exp-medusas", "Medusas de luz suspendidas sobre un evento"],
+  ] as const).map(([asset, alt]) => ({ asset, alt, dir: "kinemo", concept: true })),
+];
 
 const LOGOS = new Set<string>(["logo-kinemo", "logo-kinemo-blanco"]);
 
@@ -44,7 +74,7 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
   const media: MediaMap = {};
 
   // 1. Multimedia en Firebase Storage
-  for (const [asset, alt, ext = "jpg"] of SPECS as readonly (readonly [string, string, string?])[]) {
+  for (const { asset, alt, ext = "jpg", dir = "bingos", concept } of SPECS) {
     // Prefijo propio: las versiones con la marca Kinemo no chocan con medios anteriores.
     const id = `kinemo-${asset}`;
     const existing = await getMedia(db, id);
@@ -55,7 +85,7 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
     }
     const filename = `${asset}.${ext}`;
     log(`Cargando ${filename}…`);
-    const response = await fetch(`/bingos/${filename}`);
+    const response = await fetch(`/${dir}/${filename}`);
     if (!response.ok) throw new Error(`No se pudo cargar ${filename} (HTTP ${response.status}).`);
     const blob = await response.blob();
     const file = new File([blob], filename, { type: blob.type });
@@ -63,8 +93,8 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
     const m = await uploadMedia(db, storage, actor, file, target, {
       id,
       alt,
-      displayName: alt,
-      tags: ["magnetic", "bingo"],
+      displayName: concept ? `Referencia conceptual · ${alt}` : alt,
+      tags: concept ? ["kinemo", "coleccion-2027", "referencia-conceptual"] : ["kinemo"],
       onProgress: (p) => log(`Subiendo ${filename}… ${p.percent}%`),
     }).promise;
     media[asset] = toMediaRef(m);

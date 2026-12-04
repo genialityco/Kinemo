@@ -319,7 +319,7 @@
   .lp-btn { white-space: normal; text-align: center; }
 }
 
-/* Acabados del sitio Kinemo: cada página arranca con un hero con ancla #inicio. */
+/* Acabados del sitio Kinemo: cada página arranca con una sección con ancla #inicio. */
 :where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading { position: relative; }
 :where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before {
   content: "";
@@ -335,6 +335,62 @@
   :where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before { display: none; }
 }
 
+/* Sistema gráfico: el símbolo circular de Kinemo en órbitas y arcos incompletos. */
+.lp-main section#inicio { position: relative; overflow: hidden; isolation: isolate; }
+.lp-main section#inicio > * { position: relative; z-index: 1; }
+.lp-main section#inicio::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inline-size: min(78vw, 980px);
+  aspect-ratio: 1;
+  inset-inline-end: max(-30vw, -380px);
+  inset-block-start: -38%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 62px, color-mix(in srgb, currentColor 16%, transparent) 62px 63px);
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+  pointer-events: none;
+}
+.lp-main section#inicio::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inline-size: min(46vw, 560px);
+  aspect-ratio: 1;
+  inset-inline-end: max(-12vw, -140px);
+  inset-block-start: -18%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-block-start-color: var(--lp-color-accent);
+  border-inline-end-color: var(--lp-color-accent);
+  opacity: .8;
+  animation: kinemo-orbit 48s linear infinite;
+  pointer-events: none;
+}
+@keyframes kinemo-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .lp-main section#inicio::after { animation: none; }
+}
+@media (max-width: 640px) {
+  .lp-main section#inicio::before { inline-size: 140vw; inset-inline-end: -70vw; inset-block-start: -20%; }
+  .lp-main section#inicio::after { display: none; }
+}
+
+/* Etiquetas pequeñas en mayúsculas. */
+:where(.lp-main:has(#inicio)) .lp-subtitle { font-weight: 600; }
+
+/* Ficha técnica de cada experiencia: datos con filete superior. */
+:where(#como-funciona) .lp-grid > .lp-column { border-block-start: 2px solid currentColor; padding-block-start: 14px; }
+
+/* Zoom discreto en fotografías de tarjetas y galería. */
+:where(.lp-main:has(#inicio)) .lp-gallery figure { overflow: hidden; }
+:where(.lp-main:has(#inicio)) :is(.lp-card, .lp-gallery figure, .lp-gallery button) img { transition: transform .6s ease; }
+:where(.lp-main:has(#inicio)) :is(.lp-card:hover, .lp-gallery figure:hover, .lp-gallery button:hover) img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  :where(.lp-main:has(#inicio)) :is(.lp-card, .lp-gallery figure, .lp-gallery button) img { transition: none; transform: none !important; }
+}
+
 :where(#contacto) .lp-richtext p:last-child { margin-bottom: 0; }
 
 :where(.lp-main:has(#inicio)) .lp-list { gap: 6px; }
@@ -348,3 +404,6 @@
   color: var(--lp-nav-hover);
   text-decoration: none;
 }
+
+/* Enlaces de texto: tinta con subrayado naranja (el naranja como texto no da contraste en fondos claros). */
+:where(.lp-main:has(#inicio)) .lp-link { color: inherit; text-decoration-color: var(--lp-color-accent); text-decoration-thickness: 2px; }
