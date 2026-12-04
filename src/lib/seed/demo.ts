@@ -7,7 +7,7 @@ import { saveTemplate } from "@/lib/services/library";
 import { getMedia, toMediaRef, uploadMedia, type MediaScope } from "@/lib/services/media";
 import { createPage, isSlugAvailable, publishPage, type Actor } from "@/lib/services/pages";
 import { publishSettings, saveSettingsDraft } from "@/lib/services/settings";
-import { DEMO_DESCRIPTION, DEMO_NAME, DEMO_SLUG, demoPage, demoSettings, templates, type MediaMap } from "./content";
+import { DEMO_SLUG, SITE_PAGES, demoSettings, templates, type MediaMap } from "./content";
 
 export { DEMO_SLUG };
 export const DEMO_PAGE_ID = DEMO_SLUG;
@@ -15,7 +15,6 @@ export const DEMO_PAGE_ID = DEMO_SLUG;
 type SeedReport = { created: string[]; skipped: string[]; warnings: string[]; publishedSlug: string | null };
 
 const SPECS = [
-  ["hero-bingo", "Bingo mnet con balotas de colores"],
   ["hero-balotas", "Balotas de bingo de colores"],
   ["hero-fondo", "Grupo de personas celebrando"],
   ["carton-imagenes-mini", "Miniatura del cartón con imágenes"],
@@ -31,11 +30,11 @@ const SPECS = [
   ["servicio-escenarios", "Estudio de grabación con pantalla verde"],
   ["servicio-animacion", "Presentador de eventos con micrófono"],
   ["servicio-produccion", "Operador en una estación de producción"],
-  ["logo-magnetic", "Logo de Magnetic"],
   ["logo-kinemo", "Logo de Kinemo", "png"],
+  ["logo-kinemo-blanco", "Logo de Kinemo en color crema", "png"],
 ] as const;
 
-const LOGOS = new Set<string>(["logo-magnetic", "logo-kinemo"]);
+const LOGOS = new Set<string>(["logo-kinemo", "logo-kinemo-blanco"]);
 
 /**
  * Inicializa la demostración sin sobrescribir nada: cada recurso se crea solo si no existe.
@@ -46,7 +45,8 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
 
   // 1. Multimedia en Firebase Storage
   for (const [asset, alt, ext = "jpg"] of SPECS as readonly (readonly [string, string, string?])[]) {
-    const id = `bingos-${asset}`;
+    // Prefijo propio: las versiones con la marca Kinemo no chocan con medios anteriores.
+    const id = `kinemo-${asset}`;
     const existing = await getMedia(db, id);
     if (existing) {
       media[asset] = toMediaRef(existing);
@@ -105,28 +105,27 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
     report.created.push(`templates/${t.id}`);
   }
 
-  // 5. Página demo + publicación
-  const page = await getDocFromServer(doc(db, "pages", DEMO_PAGE_ID));
-  if (page.exists()) {
-    report.skipped.push(`pages/${DEMO_PAGE_ID}`);
-  } else if (!(await isSlugAvailable(db, DEMO_SLUG))) {
-    report.warnings.push(`El slug /${DEMO_SLUG} ya está en uso; no se creó la página demo.`);
-  } else {
-    log("Creando y publicando la página demo…");
+  // 5. Páginas del sitio + publicación
+  for (const p of SITE_PAGES) {
+    const existing = await getDocFromServer(doc(db, "pages", p.id));
+    if (existing.exists()) {
+      report.skipped.push(`pages/${p.id}`);
+      continue;
+    }
+    if (!(await isSlugAvailable(db, p.slug))) {
+      report.warnings.push(`El slug /${p.slug} ya está en uso; no se creó la página «${p.name}».`);
+      continue;
+    }
+    log(`Creando y publicando «${p.name}»…`);
     await createPage(db, actor, {
-      id: DEMO_PAGE_ID,
-      name: DEMO_NAME,
-      slug: DEMO_SLUG,
-      data: demoPage(media),
-      seo: {
-        title: `${DEMO_NAME} · Magnetic`,
-        description: DEMO_DESCRIPTION,
-        ogImage: media["hero-bingo"] ?? null,
-        noindex: false,
-      },
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      data: p.data(media),
+      seo: { title: p.id === DEMO_SLUG ? "Kinemo · Experiencias que nos atraen" : `${p.name} · Kinemo`, description: p.description, ogImage: media[p.ogImage] ?? null, noindex: false },
     });
-    const res = await publishPage(db, actor, DEMO_PAGE_ID, { note: "Publicación inicial de demostración" });
-    report.created.push(`pages/${DEMO_PAGE_ID}`, `publishedPages/${res.slug}`);
+    const res = await publishPage(db, actor, p.id, { note: "Publicación inicial del sitio Kinemo" });
+    report.created.push(`pages/${p.id}`, `publishedPages/${res.slug}`);
     report.publishedSlug = res.slug;
   }
   return report;

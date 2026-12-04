@@ -319,80 +319,32 @@
   .lp-btn { white-space: normal; text-align: center; }
 }
 
-/* Encuadre y acabados de la landing de Bingos Especiales. */
-:where(.lp-main:has(#intro-bingos)) #inicio .lp-hero > .lp-bg {
-  inset-block-start: auto;
-  aspect-ratio: 2560 / 935; /* El original trae debajo el inicio de la siguiente sección. */
-}
-
-:where(.lp-main:has(#intro-bingos)) #presentes > .lp-bg { filter: grayscale(1); }
-
-@media (max-width: 640px) {
-  :where(.lp-main:has(#intro-bingos)) #inicio > .lp-bg { display: none; }
-}
-
-:where(.lp-main:has(#intro-bingos)) :is(h1, h2).lp-heading:not(:where(#presentes *)) { position: relative; }
-:where(.lp-main:has(#intro-bingos)) :is(h1, h2).lp-heading:not(:where(#presentes *))::before {
+/* Acabados del sitio Kinemo: cada página arranca con un hero con ancla #inicio. */
+:where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading { position: relative; }
+:where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before {
   content: "";
   position: absolute;
-  inset-inline-start: -15px;
-  inset-block-start: .48em;
+  inset-inline-start: -18px;
+  inset-block-start: .42em;
   inline-size: 8px;
   block-size: 8px;
-  border: 2px solid var(--lp-color-accent);
+  border-radius: 50%;
+  background: var(--lp-color-accent);
+}
+@media (max-width: 640px) {
+  :where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before { display: none; }
 }
 
-:where(#intro-bingos, #contacto) .lp-richtext p:last-child { margin-bottom: 0; }
+:where(#contacto) .lp-richtext p:last-child { margin-bottom: 0; }
 
-:where(.lp-main:has(#intro-bingos)) .lp-list { gap: 2px; }
-:where(.lp-main:has(#intro-bingos)) .lp-list:not(.lp-list-numbered) li::marker {
-  content: "▪  ";
+:where(.lp-main:has(#inicio)) .lp-list { gap: 6px; }
+:where(.lp-main:has(#inicio)) .lp-list:not(.lp-list-numbered) li::marker {
+  content: "●  ";
   color: var(--lp-color-accent);
+  font-size: .8em;
 }
 
-:where(.lp-shell:has(#intro-bingos)) .lp-nav-brand span {
-  font-size: 24px;
-  letter-spacing: -.08em;
-  line-height: 1;
-}
-
-.lp-shell:has(#intro-bingos) :is(.lp-nav-links, .lp-nav-mobile) a.is-highlighted {
+.lp-shell:has(#inicio) :is(.lp-nav-links, .lp-nav-mobile) a.is-highlighted {
   color: var(--lp-nav-hover);
-  font-weight: 700;
   text-decoration: none;
-}
-
-:where(.lp-shell:has(#intro-bingos)) .lp-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 16px 32px;
-}
-
-:where(.lp-shell:has(#intro-bingos)) .lp-footer-brand p { line-height: 1.1; }
-:where(.lp-shell:has(#intro-bingos)) .lp-footer-brand p::first-line {
-  color: #808383;
-  font-size: 40px;
-  font-weight: 800;
-  letter-spacing: -.075em;
-}
-
-:where(.lp-shell:has(#intro-bingos)) .lp-footer h3 {
-  margin-bottom: 0;
-  font-family: var(--lp-font-primary);
-  font-size: 10px;
-  letter-spacing: .13em;
-  line-height: 1.1;
-  white-space: pre-line;
-}
-
-@media (min-width: 641px) {
-  :where(.lp-shell:has(#intro-bingos)) .lp-footer h3 { text-align: right; }
-}
-
-:where(.lp-shell:has(#intro-bingos)) .lp-footer h3::first-line {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -.065em;
 }
