@@ -11,7 +11,7 @@ import {
   persistentMultipleTabManager,
 } from "firebase/firestore";
 import { connectStorageEmulator, getStorage } from "firebase/storage";
-import { EMULATOR_HOSTS, USE_EMULATORS, firebaseConfig } from "./config";
+import { EMULATOR_HOSTS, FIRESTORE_DATABASE_ID, USE_EMULATORS, firebaseConfig } from "./config";
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
@@ -22,16 +22,20 @@ function createDb(): Firestore {
   // Caché persistente (IndexedDB) para reducir lecturas repetidas en el panel.
   // Firestore sigue siendo la fuente de verdad.
   try {
-    return initializeFirestore(app, {
-      ignoreUndefinedProperties: true,
-      localCache:
-        typeof window !== "undefined"
-          ? persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-          : undefined,
-    });
+    return initializeFirestore(
+      app,
+      {
+        ignoreUndefinedProperties: true,
+        localCache:
+          typeof window !== "undefined"
+            ? persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+            : undefined,
+      },
+      FIRESTORE_DATABASE_ID,
+    );
   } catch {
     // Ya inicializada en esta app (p. ej. tras Fast Refresh): reutilizar la instancia.
-    return getFirestore(app);
+    return getFirestore(app, FIRESTORE_DATABASE_ID);
   }
 }
 

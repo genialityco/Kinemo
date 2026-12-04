@@ -2,7 +2,7 @@ import "server-only";
 import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
-import { EMULATOR_PROJECT_ID, USE_EMULATORS, firebaseConfig } from "./config";
+import { EMULATOR_PROJECT_ID, FIRESTORE_DATABASE_ID, USE_EMULATORS, firebaseConfig } from "./config";
 
 /**
  * Firebase Admin SDK. Solo se ejecuta en el servidor (route handlers de Next.js).
@@ -25,4 +25,4 @@ function createAdminApp(): App {
 
 export const adminApp = createAdminApp();
 export const adminAuth = getAuth(adminApp);
-export const adminDb = getFirestore(adminApp);
+export const adminDb = getFirestore(adminApp, FIRESTORE_DATABASE_ID);

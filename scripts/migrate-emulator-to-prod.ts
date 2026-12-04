@@ -24,6 +24,8 @@ const EMU_PROJECT = "demo-kinemo";
 const EMU_BUCKET = `${EMU_PROJECT}.appspot.com`;
 const PROD_PROJECT = process.env.FIREBASE_PROJECT_ID ?? "kinemo";
 const PROD_BUCKET = process.env.FIREBASE_STORAGE_BUCKET ?? "kinemo.firebasestorage.app";
+/** Base de Firestore destino (un proyecto puede tener varias; "(default)" si no se indica). */
+const PROD_DATABASE = process.env.FIREBASE_DATABASE_ID ?? "(default)";
 const SKIP = new Set(["users", "formSubmissions"]);
 
 type DocDump = { path: string; data: unknown };
@@ -100,7 +102,8 @@ async function importToProd(adminEmail: string) {
   }
   if (!adminEmail) throw new Error("Indica el correo del admin de producción.");
   initializeApp({ credential: applicationDefault(), projectId: PROD_PROJECT, storageBucket: PROD_BUCKET });
-  const db = getFirestore();
+  console.log(`→ PRODUCCIÓN: proyecto ${PROD_PROJECT}, base ${PROD_DATABASE}, bucket ${PROD_BUCKET}`);
+  const db = getFirestore(PROD_DATABASE);
   const bucket = getStorage().bucket(PROD_BUCKET);
   const { docs, files, adminUid } = JSON.parse(readFileSync(join(DIR, "dump.json"), "utf8")) as {
     docs: DocDump[];

@@ -1,0 +1,15 @@
+{
+  "firestore": [
+    {
+      "database": "kinemo",
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
+    }
+  ],
+  "storage": [
+    {
+      "bucket": "congresoacho-kinemo",
+      "rules": "storage.rules"
+    }
+  ]
+}

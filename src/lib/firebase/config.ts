@@ -9,6 +9,14 @@ export const USE_EMULATORS = process.env.NEXT_PUBLIC_USE_EMULATORS === "true";
  */
 export const EMULATOR_PROJECT_ID = "demo-kinemo";
 
+/**
+ * Base de Firestore a usar. Un mismo proyecto puede alojar varias bases (p. ej. "(default)"
+ * para otro sitio y "kinemo" para este). Con emuladores siempre se usa "(default)".
+ */
+export const FIRESTORE_DATABASE_ID = USE_EMULATORS
+  ? "(default)"
+  : process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID?.trim() || "(default)";
+
 export const firebaseConfig: FirebaseOptions = USE_EMULATORS
   ? {
       apiKey: "demo-api-key",

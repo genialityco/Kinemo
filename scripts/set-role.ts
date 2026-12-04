@@ -21,10 +21,11 @@ async function main() {
   const projectId = process.env.FIREBASE_PROJECT_ID ?? "kinemo";
   const emulator = !!process.env.FIREBASE_AUTH_EMULATOR_HOST;
   initializeApp(emulator ? { projectId: "demo-kinemo" } : { credential: applicationDefault(), projectId });
-  console.log(emulator ? "→ Emulador" : `→ PRODUCCIÓN (${projectId})`);
+  const databaseId = emulator ? "(default)" : (process.env.FIREBASE_DATABASE_ID ?? "(default)");
+  console.log(emulator ? "→ Emulador" : `→ PRODUCCIÓN (${projectId}, base ${databaseId})`);
   const user = await getAuth().getUserByEmail(email);
   await getAuth().setCustomUserClaims(user.uid, { ...(user.customClaims ?? {}), role });
-  await getFirestore().doc(`users/${user.uid}`).set({ uid: user.uid, email, role, updatedAt: new Date() }, { merge: true });
+  await getFirestore(databaseId).doc(`users/${user.uid}`).set({ uid: user.uid, email, role, updatedAt: new Date() }, { merge: true });
   console.log(`✔ ${email} ahora es ${role}. Debe cerrar sesión y volver a entrar.`);
 }
 
