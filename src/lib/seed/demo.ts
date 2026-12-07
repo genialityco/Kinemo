@@ -34,6 +34,7 @@ const SPECS: Spec[] = [
   { asset: "servicio-produccion", alt: "Operador en una estación de producción" },
   { asset: "logo-kinemo", alt: "Logo de Kinemo", ext: "png" },
   { asset: "logo-kinemo-blanco", alt: "Logo de Kinemo en color crema", ext: "png" },
+  { asset: "favicon-kinemo", alt: "Isotipo de Kinemo", ext: "png" },
   // Colección 2027 (brochure Geniality). Imágenes de referencia: se marcan como conceptuales
   // hasta contar con fotografía real de cada experiencia.
   ...([
@@ -64,7 +65,7 @@ const SPECS: Spec[] = [
   ] as const).map(([asset, alt]) => ({ asset, alt, dir: "kinemo", concept: true })),
 ];
 
-const LOGOS = new Set<string>(["logo-kinemo", "logo-kinemo-blanco"]);
+const LOGOS = new Set<string>(["logo-kinemo", "logo-kinemo-blanco", "favicon-kinemo"]);
 
 /**
  * Inicializa la demostración sin sobrescribir nada: cada recurso se crea solo si no existe.

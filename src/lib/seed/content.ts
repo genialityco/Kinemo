@@ -621,7 +621,7 @@ export function demoSettings(m: MediaMap = {}): GlobalSettings {
       paddingY: "64px",
       maxWidth: CONTENT_WIDTH,
     },
-    site: { ...EMPTY_SETTINGS.site, siteName: "Kinemo", homeSlug: DEMO_SLUG },
+    site: { ...EMPTY_SETTINGS.site, siteName: "Kinemo", homeSlug: DEMO_SLUG, favicon: m["favicon-kinemo"] ?? null },
   };
 }
 
