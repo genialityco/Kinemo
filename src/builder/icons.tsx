@@ -2,8 +2,8 @@ import type { ReactNode, SVGProps } from "react";
 import {
   ArrowRight, ArrowUpRight, Award, BarChart3, BookOpen, Briefcase, Calendar, Check, CheckCircle2, ChevronDown,
   Clock, Cloud, Code, CreditCard, Download, Gift, Globe, GraduationCap, Heart, Layers,
-  Lightbulb, Lock, Mail, MapPin, Megaphone, MessageCircle, Mic, Phone, Play, Rocket, Search, Settings,
-  Shield, ShoppingCart, Sparkles, Star, Target, ThumbsUp, Ticket, TrendingUp, Trophy, Users, Video, Zap,
+  Lightbulb, Lock, Mail, MapPin, Megaphone, MessageCircle, Mic, Palette, Phone, Play, Rocket, Search, Settings,
+  Share2, Shield, ShoppingCart, Sparkles, Star, Target, ThumbsUp, Ticket, TrendingUp, Trophy, Users, Video, Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -30,7 +30,7 @@ export const ICONS: Record<string, LucideIcon> = {
   clock: Clock, cloud: Cloud, code: Code, card: CreditCard, download: Download, facebook: Facebook, gift: Gift,
   globe: Globe, graduation: GraduationCap, heart: Heart, instagram: Instagram, layers: Layers, lightbulb: Lightbulb,
   linkedin: Linkedin, lock: Lock, mail: Mail, "map-pin": MapPin, megaphone: Megaphone, message: MessageCircle,
-  mic: Mic, phone: Phone, play: Play, rocket: Rocket, search: Search, settings: Settings, shield: Shield,
+  mic: Mic, palette: Palette, phone: Phone, play: Play, rocket: Rocket, search: Search, settings: Settings, share: Share2, shield: Shield,
   cart: ShoppingCart, sparkles: Sparkles, star: Star, target: Target, "thumbs-up": ThumbsUp, ticket: Ticket,
   trending: TrendingUp, trophy: Trophy, users: Users, video: Video, whatsapp: Whatsapp, youtube: Youtube, x: XBrand, zap: Zap,
 };

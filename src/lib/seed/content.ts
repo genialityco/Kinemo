@@ -637,14 +637,16 @@ export function demoSettings(m: MediaMap = {}): GlobalSettings {
 // Inicio
 // ---------------------------------------------------------------------------------------
 const STEPS = [
-  { n: "01", title: "Elegir", text: "Revisamos contigo el tipo de evento, el público y los momentos de la agenda, y escogemos las experiencias que mejor encajan." },
-  { n: "02", title: "Personalizar", text: "Adaptamos la apariencia, los mensajes y los contenidos a la identidad visual del evento. No partimos de cero: ajustamos experiencias que ya funcionan." },
-  { n: "03", title: "Activar", text: "Llegamos antes, montamos y operamos cada experiencia durante el evento con un equipo entrenado." },
-  { n: "04", title: "Compartir", text: "Los asistentes se llevan su foto, su video, su puntaje o su recuerdo, y tú recibes la galería y el informe de participación." },
+  { icon: "target", n: "01", title: "Elegir", text: "Revisamos contigo el tipo de evento, el público y los momentos de la agenda, y escogemos las experiencias que mejor encajan." },
+  { icon: "palette", n: "02", title: "Personalizar", text: "Adaptamos la apariencia, los mensajes y los contenidos a la identidad visual del evento. No partimos de cero: ajustamos experiencias que ya funcionan." },
+  { icon: "zap", n: "03", title: "Activar", text: "Llegamos antes, montamos y operamos cada experiencia durante el evento con un equipo entrenado." },
+  { icon: "share", n: "04", title: "Compartir", text: "Los asistentes se llevan su foto, su video, su puntaje o su recuerdo, y tú recibes la galería y el informe de participación." },
 ];
 
+/** Pasos con icono en rombo y número de fondo; el estilo de tarjeta vive en landing.css (#pasos). */
 function stepsGrid(color: string = INK) {
-  return grid(STEPS.map((s) => column([
+  const g = grid(STEPS.map((s) => column([
+    n("Icon", { name: s.icon, size: 30, color: ORANGE, background: "", label: "", href: "", layout: {}, appearance: {} }),
     n("Paragraph", { text: s.n, layout: { desktop: { fontSize: "clamp(44px, 4vw, 64px)", lineHeight: "1" } }, appearance: { fontFamily: "secondary", fontWeight: "700", color } }),
     heading(s.title, "h3"),
     paragraph(s.text, { appearance: { color: MUTED } }),
@@ -653,6 +655,8 @@ function stepsGrid(color: string = INK) {
     tablet: { columns: 2, gap: "28px" },
     mobile: { columns: 1, gap: "28px" },
   });
+  g.props.appearance = { ...(g.props.appearance as object), anchorId: "pasos" };
+  return g;
 }
 
 function homePage(m: MediaMap): PageData {

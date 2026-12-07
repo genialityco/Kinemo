@@ -499,3 +499,74 @@
 :where(.lp-main:has(#inicio)) .lp-list:not(.lp-list-numbered) li::marker { content: "▸  "; }
 :where(.lp-main:has(#inicio)) .lp-link { color: var(--lp-color-accent); text-decoration-color: currentColor; }
 .lp-root :is(input, textarea, select) { border-radius: 0 !important; }
+
+/* ---------- Pasos (#pasos): tarjetas tipo "creator-item" de la plantilla ----------
+   Trapecio oscuro, icono en rombo con borde de acento brillante y número de fondo. */
+#pasos { --step-badge: 88px; position: relative; }
+#pasos > .lp-grid { position: relative; row-gap: 56px; }
+/* Línea discontinua que une los rombos (solo cuando hay varias columnas). */
+@media (min-width: 1025px) {
+  #pasos > .lp-grid::before {
+    content: ""; position: absolute; z-index: 0; inset-inline: 12%; inset-block-start: calc(var(--step-badge) / 2);
+    border-block-start: 2px dashed color-mix(in srgb, var(--lp-color-accent) 45%, transparent);
+  }
+}
+#pasos .lp-column {
+  position: relative; isolation: isolate; text-align: center;
+  padding: calc(var(--step-badge) + 26px) 26px 40px;
+  transition: transform .35s ease;
+}
+/* Fondo trapezoidal (más ancho arriba), por debajo del rombo. */
+#pasos .lp-column::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(var(--step-badge) / 2) 0 0;
+  background: linear-gradient(180deg, #1A1D28 0%, #232633 100%);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  transition: background .35s ease;
+}
+/* Filete de acento en la base del trapecio. */
+#pasos .lp-column::after {
+  content: ""; position: absolute; z-index: -1; inset-inline: 8%; inset-block-end: 0; block-size: 3px;
+  background: var(--lp-color-accent); transform: scaleX(.25); transition: transform .4s ease;
+}
+#pasos .lp-column > .lp-flow { align-items: center; gap: 14px; }
+/* Rombo del icono. */
+#pasos .lp-column .lp-flow > :first-child:has(.lp-icon) {
+  position: absolute; inset-block-start: 0; inset-inline-start: 50%; translate: -50% 0;
+  inline-size: var(--step-badge); block-size: var(--step-badge); display: grid !important; place-items: center;
+}
+#pasos .lp-column .lp-flow > :first-child:has(.lp-icon)::before,
+#pasos .lp-column .lp-flow > :first-child:has(.lp-icon)::after {
+  content: ""; position: absolute; inset: 10px; rotate: 45deg; border-radius: 10px;
+}
+#pasos .lp-column .lp-flow > :first-child:has(.lp-icon)::before {
+  background: #12151F; border: 1px solid #2E3240;
+  box-shadow: 4px 4px 0 -1px var(--lp-color-accent), 8px 8px 22px -6px color-mix(in srgb, var(--lp-color-accent) 70%, transparent);
+  transition: box-shadow .35s ease;
+}
+#pasos .lp-column .lp-flow > :first-child:has(.lp-icon)::after { inset: 22px; background: #1C1F2A; border-radius: 6px; }
+#pasos .lp-icon { position: relative; z-index: 1; display: grid; transition: transform .45s ease; }
+/* Número como marca de agua en contorno. */
+#pasos .lp-column .lp-flow > .lp-paragraph:first-of-type {
+  position: absolute; z-index: -1; inset-block-start: calc(var(--step-badge) / 2 + 14px); inset-inline-start: 9%;
+  font-size: clamp(40px, 3.4vw, 54px) !important; line-height: 1 !important; font-weight: 800 !important;
+  color: transparent !important; -webkit-text-stroke: 1px color-mix(in srgb, var(--lp-color-accent) 45%, transparent);
+  opacity: .9; pointer-events: none; user-select: none;
+}
+#pasos .lp-column h3 { margin-block-start: 6px; }
+#pasos .lp-column .lp-paragraph:not(:first-of-type) { max-width: 30ch; font-size: .95em; }
+@media (hover: hover) {
+  #pasos .lp-column:hover { transform: translateY(-6px); }
+  #pasos .lp-column:hover::before { background: linear-gradient(180deg, #1E2130 0%, #2A2D3B 100%); }
+  #pasos .lp-column:hover::after { transform: scaleX(1); }
+  #pasos .lp-column:hover .lp-flow > :first-child:has(.lp-icon)::before {
+    box-shadow: 5px 5px 0 -1px var(--lp-color-accent), 10px 10px 30px -4px color-mix(in srgb, var(--lp-color-accent) 90%, transparent);
+  }
+  #pasos .lp-column:hover .lp-icon { transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pasos .lp-column, #pasos .lp-column::after, #pasos .lp-icon { transition: none; }
+}
+@media (max-width: 640px) {
+  #pasos { --step-badge: 76px; }
+  #pasos .lp-column::before { clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%); }
+}
