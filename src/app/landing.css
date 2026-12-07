@@ -121,7 +121,9 @@
 .lp-gallery-item:hover img { transform: scale(1.05); }
 .lp-gallery-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; color: #fff; font-size: .85em; background: linear-gradient(transparent, rgba(0,0,0,.65)); text-align: left; }
 .lp-lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.9); display: grid; place-items: center; padding: 24px; }
-.lp-lightbox img { max-height: 85vh; width: auto; border-radius: 8px; }
+.lp-lightbox { overscroll-behavior: contain; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.lp-lightbox img { max-height: 85vh; max-width: 100%; width: auto; border-radius: 0; -webkit-user-drag: none; }
+.lp-lightbox-caption { position: absolute; left: 0; right: 0; bottom: 20px; margin: 0; text-align: center; color: #fff; font-family: system-ui, sans-serif; font-size: 14px; }
 .lp-lightbox button { position: absolute; background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 999px; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
 .lp-carousel { position: relative; width: 100%; overflow: hidden; border-radius: var(--lp-radius); }
 .lp-carousel-track { display: flex; transition: transform .6s ease; height: 100%; }
@@ -447,6 +449,9 @@
 /* El contorno no se recorta: el corte diagonal borraría el borde en las esquinas. */
 .lp-root .lp-btn-outline { border-width: 1px; clip-path: none; }
 .lp-root .lp-btn:active { transform: none; }
+/* El recorte diagonal ocultaría un outline exterior: el foco se dibuja por dentro. */
+.lp-root :is(.lp-btn, .lp-gallery-item, .lp-card a):focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.lp-root .lp-gallery-item:focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .lp-root .lp-btn::before { transition: none; }
 }
