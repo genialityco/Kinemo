@@ -324,12 +324,12 @@
 :where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before {
   content: "";
   position: absolute;
-  inset-inline-start: -18px;
-  inset-block-start: .42em;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
+  inset-inline-start: -20px;
+  inset-block-start: .38em;
+  inline-size: 6px;
+  block-size: .9em;
   background: var(--lp-color-accent);
+  transform: skewX(-14deg);
 }
 @media (max-width: 640px) {
   :where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before { display: none; }
@@ -409,3 +409,88 @@
 
 /* Enlaces de texto: tinta con subrayado naranja (el naranja como texto no da contraste en fondos claros). */
 :where(.lp-main:has(#inicio)) .lp-link { color: inherit; text-decoration-color: var(--lp-color-accent); text-decoration-thickness: 2px; }
+
+/* ==========================================================================
+   Tema oscuro "gaming" (plantilla Roda) sobre la identidad Kinemo.
+   Formas angulares, títulos en mayúsculas y acento naranja.
+   ========================================================================== */
+.lp-root { --lp-cut: 14px; --lp-cut-sm: 10px; }
+.lp-root ::selection { background: var(--lp-color-accent); color: #0B0E16; }
+
+/* Títulos: fuente display en mayúsculas. */
+.lp-root :is(h1, h2, h3, h4).lp-heading { text-transform: uppercase; font-family: var(--lp-font-secondary); }
+.lp-root :is(h3, h4).lp-heading { letter-spacing: .03em; }
+
+/* Etiquetas (eyebrow): barra inclinada de acento antes del texto. */
+.lp-root .lp-subtitle { display: inline-flex; align-items: center; gap: 12px; font-family: var(--lp-font-secondary); font-weight: 600; letter-spacing: .12em; }
+.lp-root .lp-subtitle::before { content: ""; inline-size: 26px; block-size: 3px; background: currentColor; transform: skewX(-30deg); flex: none; }
+.lp-root [style*="text-align: center"] > .lp-subtitle, .lp-root .lp-subtitle[style*="text-align: center"] { justify-content: center; }
+
+/* Botones: esquinas cortadas en diagonal, mayúsculas y relleno que barre al pasar el cursor. */
+.lp-root .lp-btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  font-family: var(--lp-font-secondary); text-transform: uppercase; letter-spacing: .06em;
+  clip-path: polygon(0 0, calc(100% - var(--lp-cut)) 0, 100% var(--lp-cut), 100% 100%, var(--lp-cut) 100%, 0 calc(100% - var(--lp-cut)));
+  transition: color .35s ease, background-color .35s ease, border-color .35s ease;
+}
+.lp-root .lp-btn:is(.lp-btn-primary, .lp-btn-secondary, .lp-btn-outline)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.7,0,.2,1);
+}
+.lp-root .lp-btn-primary::before { background: var(--lp-btn-primary-hover-bg); }
+.lp-root .lp-btn-secondary::before { background: var(--lp-btn-secondary-hover-bg); }
+.lp-root .lp-btn-outline::before { background: var(--lp-btn-outline-hover-bg); }
+.lp-root .lp-btn:is(.lp-btn-primary, .lp-btn-secondary, .lp-btn-outline):hover::before { transform: scaleX(1); transform-origin: left; }
+.lp-root .lp-btn-primary:hover { background: var(--lp-btn-primary-bg); }
+.lp-root .lp-btn-secondary:hover { background: var(--lp-btn-secondary-bg); }
+.lp-root .lp-btn-outline:hover { background: var(--lp-btn-outline-bg); }
+/* El contorno no se recorta: el corte diagonal borraría el borde en las esquinas. */
+.lp-root .lp-btn-outline { border-width: 1px; clip-path: none; }
+.lp-root .lp-btn:active { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-root .lp-btn::before { transition: none; }
+}
+
+/* Tarjetas: superficie oscura con esquina cortada y filete de acento al pasar el cursor. */
+.lp-root .lp-card {
+  position: relative; border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.lp-root .lp-card::after {
+  content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 3px;
+  background: var(--lp-color-accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+}
+.lp-root .lp-card:hover { border-color: color-mix(in srgb, var(--lp-color-accent) 55%, transparent); box-shadow: 0 20px 44px rgba(0,0,0,.5); }
+.lp-root .lp-card:hover::after { transform: scaleX(1); }
+.lp-root .lp-card-icon { border-radius: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.lp-root .lp-card-link { font-family: var(--lp-font-secondary); text-transform: uppercase; font-size: .8em; letter-spacing: .08em; }
+.lp-root .lp-card-title, .lp-root .lp-card h3 { text-transform: uppercase; font-family: var(--lp-font-secondary); letter-spacing: .03em; }
+
+/* Imágenes y galería con la misma esquina cortada. */
+.lp-root .lp-image img, .lp-root .lp-gallery :is(figure, button) {
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+.lp-root .lp-image img { border-radius: 0 !important; }
+
+/* Navegación y pie. */
+.lp-root .lp-nav { border-block-end: 1px solid rgba(255,255,255,.06); }
+.lp-root .lp-nav.is-scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.lp-root :is(.lp-nav-links, .lp-nav-mobile) a { font-family: var(--lp-font-secondary); text-transform: uppercase; font-size: .78em; letter-spacing: .08em; font-weight: 500; }
+.lp-root .lp-nav-links > li > a.is-active, .lp-shell:has(#inicio) .lp-nav-links a.is-highlighted { color: var(--lp-color-accent); text-decoration: none; }
+.lp-root .lp-nav-sub { background: #1C1F2A; color: #fff; border-radius: 0; border-block-start: 2px solid var(--lp-color-accent); box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+.lp-root .lp-nav-sub a { border-radius: 0; }
+.lp-root .lp-nav-sub a:hover { background: rgba(255,255,255,.06); color: var(--lp-color-accent); }
+.lp-root .lp-footer { border-block-start: 1px solid rgba(255,255,255,.06); }
+.lp-root .lp-footer :is(h3, h4, h5) { font-family: var(--lp-font-secondary); text-transform: uppercase; letter-spacing: .06em; }
+.lp-root .lp-footer-bottom { border-top-color: rgba(255,255,255,.1); }
+.lp-root .lp-footer-social a { border-radius: 0; clip-path: polygon(0 0, 75% 0, 100% 25%, 100% 100%, 25% 100%, 0 75%); }
+
+/* Secciones: textura de rejilla tenue, como los fondos de la plantilla. */
+.lp-main > .lp-section:not(#inicio) { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 64px 64px; }
+.lp-main > .lp-section + .lp-section { border-block-start: 1px solid rgba(255,255,255,.04); }
+
+/* Listas, enlaces y contadores. */
+:where(.lp-main:has(#inicio)) .lp-list:not(.lp-list-numbered) li::marker { content: "▸  "; }
+:where(.lp-main:has(#inicio)) .lp-link { color: var(--lp-color-accent); text-decoration-color: currentColor; }
+.lp-root :is(input, textarea, select) { border-radius: 0 !important; }

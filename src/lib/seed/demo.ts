@@ -8,6 +8,7 @@ import { getMedia, toMediaRef, uploadMedia, type MediaScope } from "@/lib/servic
 import { createPage, isSlugAvailable, publishPage, type Actor } from "@/lib/services/pages";
 import { publishSettings, saveSettingsDraft } from "@/lib/services/settings";
 import { DEMO_SLUG, SITE_PAGES, demoSettings, templates, type MediaMap } from "./content";
+import { restyleValue, rodaTheme } from "./restyle";
 
 export { DEMO_SLUG };
 export const DEMO_PAGE_ID = DEMO_SLUG;
@@ -111,7 +112,9 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
 
   // 2. Ajustes globales (borrador + publicado solo si no existían)
   log("Configurando ajustes globales…");
-  const settings = demoSettings(media);
+  // El contenido se define con la paleta clara de la marca y se convierte al tema oscuro.
+  const base = demoSettings(media);
+  const settings = { ...restyleValue(base), site: base.site, theme: rodaTheme(base.theme) };
   for (const key of SETTINGS_KEYS) {
     const draft = await getDocFromServer(doc(db, "globalSettingsDrafts", key));
     const pub = await getDocFromServer(doc(db, "globalSettings", key));
@@ -133,7 +136,7 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
 
   // 4. Plantillas base
   log("Creando plantillas…");
-  for (const t of templates(media)) {
+  for (const t of restyleValue(templates(media))) {
     const exists = await getDocFromServer(doc(db, "templates", t.id));
     if (exists.exists()) {
       report.skipped.push(`templates/${t.id}`);
@@ -159,7 +162,7 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
       id: p.id,
       name: p.name,
       slug: p.slug,
-      data: p.data(media),
+      data: restyleValue(p.data(media)),
       seo: { title: p.id === DEMO_SLUG ? "Kinemo · Experiencias que nos atraen" : `${p.name} · Kinemo`, description: p.description, ogImage: media[p.ogImage] ?? null, noindex: false },
     });
     const res = await publishPage(db, actor, p.id, { note: "Publicación inicial del sitio Kinemo" });
