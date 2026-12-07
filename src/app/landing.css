@@ -337,7 +337,9 @@
 
 /* Sistema gráfico: el símbolo circular de Kinemo en órbitas y arcos incompletos. */
 .lp-main section#inicio { position: relative; overflow: hidden; isolation: isolate; }
-.lp-main section#inicio > * { position: relative; z-index: 1; }
+.lp-main section#inicio > :not(.lp-bg, .lp-overlay) { position: relative; z-index: 1; }
+/* Fondo (imagen/video) y overlay quedan debajo de las órbitas decorativas. */
+.lp-main section#inicio > :is(.lp-bg, .lp-overlay) { z-index: -1; }
 .lp-main section#inicio::before {
   content: "";
   position: absolute;
