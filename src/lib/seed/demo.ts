@@ -65,6 +65,8 @@ const SPECS: Spec[] = [
   ] as const).map(([asset, alt]) => ({ asset, alt, dir: "kinemo", concept: true })),
 ];
 
+const HERO_VIDEO_ID = "6ABBzi89xfMMfFbER2X2";
+
 const LOGOS = new Set<string>(["logo-kinemo", "logo-kinemo-blanco", "favicon-kinemo"]);
 
 /**
@@ -101,6 +103,11 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
     media[asset] = toMediaRef(m);
     report.created.push(`media/${id}`);
   }
+
+  // Video de fondo del encabezado de inicio (subido a la biblioteca: shared/videos/<id>/fondo-kinemo.mp4)
+  const heroVideo = await getMedia(db, HERO_VIDEO_ID);
+  if (heroVideo) media["video-fondo-kinemo"] = toMediaRef(heroVideo);
+  else report.warnings.push(`No se encontró el video media/${HERO_VIDEO_ID}; el inicio usará el fondo de color.`);
 
   // 2. Ajustes globales (borrador + publicado solo si no existían)
   log("Configurando ajustes globales…");

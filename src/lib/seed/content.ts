@@ -107,6 +107,12 @@ const inkBg = bg(INK);
 const onInk = { color: IVORY, background: INK };
 const imageBackground = (m: MediaMap, id: string, extra: Partial<Background> = {}): Background => ({ type: "image", image: m[id] ?? null, ...extra });
 const inkOverlay = (opacity = 0.74) => ({ enabled: true, color: INK, opacity });
+/** Video de Storage como fondo, con el color como respaldo mientras carga (o si falta el video). */
+const videoBackground = (m: MediaMap, id: string | undefined, color: string): Background => {
+  const media = id ? m[id] : null;
+  if (!media) return bg(color) as Background;
+  return { type: "video", color, video: { source: "storage", media }, fit: "cover", overlay: inkOverlay(0.6) };
+};
 
 function page(title: string, content: ComponentNode[]): PageData {
   const props: PageLayoutOverrides = { title, navbar: "global", sidebar: "global", footer: "global" };
@@ -120,6 +126,8 @@ function page(title: string, content: ComponentNode[]): PageData {
 function splitHero(m: MediaMap, opts: {
   eyebrow: string; title: string; lead?: string; text?: string; image: string; alt: string; aspect?: string;
   actions?: ComponentNode[]; extra?: ComponentNode[]; background?: string; color?: string;
+  /** Id del video en el MediaMap: si existe, reemplaza el color de fondo por el video. */
+  video?: string;
 }) {
   const color = opts.color ?? INK;
   const dark = color !== INK;
@@ -138,7 +146,7 @@ function splitHero(m: MediaMap, opts: {
       ], { desktop: { width: "46%" } }),
     ], "clamp(32px, 6vw, 96px)"),
   ], {
-    background: bg(opts.background ?? IVORY),
+    background: videoBackground(m, opts.video, opts.background ?? IVORY),
     appearance: { anchorId: "inicio", color },
     layout: { desktop: { padding: { top: "clamp(48px, 7vw, 104px)", bottom: "clamp(56px, 7vw, 104px)" } }, mobile: { padding: { top: "36px", bottom: "48px" } } },
   });
@@ -660,6 +668,7 @@ function homePage(m: MediaMap): PageData {
       aspect: "1/1",
       background: INK,
       color: IVORY,
+      video: "video-fondo-kinemo",
       actions: [button("Explorar experiencias", "/experiencias"), button("Hablemos de tu evento", "/contacto", { variant: "outline" })],
     }),
     section([
