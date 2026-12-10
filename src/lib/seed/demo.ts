@@ -7,7 +7,7 @@ import { saveTemplate } from "@/lib/services/library";
 import { getMedia, toMediaRef, uploadMedia, type MediaScope } from "@/lib/services/media";
 import { createPage, isSlugAvailable, publishPage, type Actor } from "@/lib/services/pages";
 import { publishSettings, saveSettingsDraft } from "@/lib/services/settings";
-import { DEMO_SLUG, SITE_PAGES, demoSettings, templates, type MediaMap } from "./content";
+import { DEMO_SEO_TITLE, DEMO_SLUG, SITE_PAGES, demoSettings, templates, type MediaMap } from "./content";
 import { restyleValue, rodaTheme } from "./restyle";
 
 export { DEMO_SLUG };
@@ -163,7 +163,7 @@ export async function runDemoSeed(db: Firestore, storage: FirebaseStorage, actor
       name: p.name,
       slug: p.slug,
       data: restyleValue(p.data(media)),
-      seo: { title: p.id === DEMO_SLUG ? "Kinemo · Experiencias que nos atraen" : `${p.name} · Kinemo`, description: p.description, ogImage: media[p.ogImage] ?? null, noindex: false },
+      seo: { title: p.id === DEMO_SLUG ? DEMO_SEO_TITLE : `${p.name} · Kinemo`, description: p.description, ogImage: media[p.ogImage] ?? null, noindex: false },
     });
     const res = await publishPage(db, actor, p.id, { note: "Publicación inicial del sitio Kinemo" });
     report.created.push(`pages/${p.id}`, `publishedPages/${res.slug}`);

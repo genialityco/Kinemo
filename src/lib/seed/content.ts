@@ -9,8 +9,11 @@ import type { PageLayoutOverrides } from "@/builder/site/LandingShell";
 /** Página principal del sitio (se sirve en "/"). */
 export const DEMO_SLUG = "inicio";
 export const DEMO_NAME = "Kinemo";
+/** Metadescripción de inicio (criterios de marca y SEO). */
 export const DEMO_DESCRIPTION =
-  "Juegos, dinámicas, tecnología y entretenimiento para eventos que invitan a las personas a participar, conectar y compartir.";
+  "Bingos, juegos, dinámicas y activaciones para empresas, colegios y familias. Experiencias presenciales, virtuales e híbridas diseñadas y operadas por Geniality.";
+/** Metatítulo de inicio. */
+export const DEMO_SEO_TITLE = "KINEMO | Juegos y activaciones para eventos presenciales y virtuales";
 
 // ---------------------------------------------------------------------------------------
 // Identidad (brief de dirección de arte)
@@ -18,7 +21,7 @@ export const DEMO_DESCRIPTION =
 const INK = "#11172D"; // Azul tinta · base
 const ORANGE = "#F49A32"; // Naranja KINEMO · base
 const IVORY = "#F4F0E7"; // Marfil · base
-const LAVENDER = "#B9A8D5"; // Juegos y experiencias digitales
+const LAVENDER = "#B9A8D5"; // Juegos y concursos
 const SAGE = "#A8BDAA"; // Dinámicas y activaciones
 const CORAL = "#E99A88"; // Experiencias presenciales
 const BUTTER = "#F3D98B"; // Acentos y avisos
@@ -176,7 +179,7 @@ function photoHero(m: MediaMap, opts: { image: string; eyebrow?: string; title: 
 }
 
 /** Cierre comercial común a todas las páginas. */
-function closing(title = "¿Qué estás organizando?", text = "Encontramos la experiencia adecuada.") {
+function closing(title = "¿Qué momento quieres activar?", text = "Cuéntanos sobre tu evento y diseñemos una experiencia para tu público.") {
   return section([
     row([
       column([
@@ -202,16 +205,19 @@ function closing(title = "¿Qué estás organizando?", text = "Encontramos la ex
 // Catálogo: familias y experiencias
 // ---------------------------------------------------------------------------------------
 type FamilyId = "digitales" | "presenciales" | "dinamicas" | "eventos";
-type Family = { id: FamilyId; slug: string; name: string; short: string; text: string; intro: string; color: string; image: string; alt: string };
+/** `title` es el H1 de la página de la familia (más descriptivo y buscable que el nombre). */
+type Family = { id: FamilyId; slug: string; name: string; title: string; short: string; text: string; intro: string; color: string; image: string; alt: string };
 
 export const FAMILIES: Family[] = [
   {
     id: "digitales",
+    // Se conserva la URL por SEO aunque la categoría se llame «Juegos y concursos».
     slug: "juegos-y-experiencias-digitales",
-    name: "Juegos y experiencias digitales",
-    short: "Juegos digitales",
-    text: "Bingos, trivias y juegos en pantalla donde un cartón, un tótem o el propio celular invitan a todos a jugar.",
-    intro: "Juegos para que los asistentes dejen de mirar y empiecen a participar: desde el bingo de siempre, llevado a otro nivel, hasta arenas donde el celular de cada persona se vuelve el control.",
+    name: "Juegos y concursos",
+    title: "Bingos, concursos y juegos para eventos presenciales, virtuales e híbridos",
+    short: "Juegos y concursos",
+    text: "Bingos, trivias y concursos para jugar en pantalla, desde el celular o con materiales físicos. Ideales para animar reuniones, encuentros empresariales y celebraciones, tanto en sala como a distancia.",
+    intro: "Actividades para romper el hielo, animar una celebración o darle energía a una jornada. Creamos bingos, trivias, concursos y juegos que pueden jugarse con cartones impresos, materiales físicos, pantallas o celulares, según el espacio y el tipo de evento.",
     color: LAVENDER,
     image: "exp-arena",
     alt: "Asistentes jugando con su celular frente a una pantalla grande",
@@ -220,9 +226,10 @@ export const FAMILIES: Family[] = [
     id: "presenciales",
     slug: "experiencias-presenciales",
     name: "Experiencias presenciales",
+    title: "Activaciones y experiencias presenciales para eventos",
     short: "Presenciales",
-    text: "Photobooths, retratos, escenas con IA y recuerdos que cada asistente vive en persona y se lleva consigo.",
-    intro: "Experiencias que cada asistente vive en el lugar y que terminan en algo para llevarse: una foto, un retrato, un video o un recuerdo que se puede comer.",
+    text: "Photobooths, juegos, retos y experiencias participativas que se viven en el lugar. Creamos momentos para disfrutar, interactuar y llevarse un recuerdo.",
+    intro: "Creamos experiencias para vivir en el lugar: juegos, estaciones interactivas, photobooths, retos y actividades participativas. Algunas dejan una foto o un recuerdo; otras convierten el espacio en un punto de encuentro y diversión.",
     color: CORAL,
     image: "exp-photobooth-ia",
     alt: "Asistente posando frente a la pantalla del photobooth IA móvil",
@@ -231,9 +238,10 @@ export const FAMILIES: Family[] = [
     id: "dinamicas",
     slug: "dinamicas-y-activaciones",
     name: "Dinámicas y activaciones",
+    title: "Dinámicas de integración y activaciones para empresas, colegios y familias",
     short: "Dinámicas",
-    text: "Retos colaborativos, juegos de integración e instalaciones donde el grupo participa y construye algo en conjunto.",
-    intro: "Dinámicas para que el grupo se mueva, se conecte y construya algo en conjunto: retos, juegos de integración, storytelling e instalaciones de participación colectiva.",
+    text: "Activaciones y dinámicas para integrar equipos, celebrar, aprender y fortalecer vínculos. Diseñadas para grupos de empresas, colegios, comunidades y familias.",
+    intro: "Diseñamos actividades para que las personas se conozcan, colaboren y participen. Desde juegos rompehielo y retos por equipos hasta concursos, experiencias temáticas y activaciones para celebraciones, capacitaciones y jornadas de integración.",
     color: SAGE,
     image: "exp-medusas",
     alt: "Medusas de luz suspendidas sobre los asistentes de un evento",
@@ -241,9 +249,10 @@ export const FAMILIES: Family[] = [
   {
     id: "eventos",
     slug: "eventos",
-    name: "Producción de eventos interactivos",
+    name: "Producción de eventos",
+    title: "Producción de eventos con juegos, dinámicas y activaciones",
     short: "Eventos",
-    text: "Eventos virtuales, presenciales e híbridos que integran juegos, dinámicas, presentadores y soporte técnico.",
+    text: "Producción y operación de experiencias para eventos presenciales, virtuales e híbridos. Integramos juegos, animación, contenidos, montaje y soporte técnico.",
     intro: "",
     color: SKY,
     image: "servicio-escenarios",
@@ -487,15 +496,15 @@ const pending = (title: string, text: string, icon = "clock"): CatalogItem => ({
 /** Oferta por familia: servicios actuales de Kinemo + colección 2027. */
 const CATALOG: Record<Exclude<FamilyId, "eventos">, CatalogItem[]> = {
   digitales: [
-    { title: "Bingo", text: "Tradicional y digital, virtual, presencial o híbrido: desde unos pocos participantes hasta millones.", image: "hero-balotas", href: "/bingo" },
-    { title: "Bingos especiales", text: "Con números, imágenes, palabras o pistas, o todo mezclado en un mismo cartón.", image: "carton-mezclado", href: "/bingos-especiales" },
-    { title: "Loterías, trivias y Genio Millonario", text: "Aplicaciones para que los asistentes participen activamente desde su dispositivo.", icon: "trophy", href: "/contacto" },
+    { title: "Bingo", text: "Bingo tradicional o personalizado, con cartones impresos o digitales, animación y validación de ganadores. Se adapta a reuniones pequeñas, celebraciones empresariales y eventos de gran formato, presenciales, virtuales o híbridos.", image: "hero-balotas", href: "/bingo" },
+    { title: "Bingos especiales", text: "Personaliza el bingo con números, imágenes, palabras, preguntas o pistas relacionadas con tu empresa, celebración, capacitación o temática.", image: "carton-mezclado", href: "/bingos-especiales" },
+    { title: "Loterías, trivias y Genio Millonario", text: "Loterías, trivias y concursos para poner a prueba conocimientos, activar la conversación y premiar la participación. Pueden integrarse a una pantalla, una dinámica conducida o una experiencia digital.", icon: "trophy", href: "/contacto" },
     fromExperience("arena-de-interacciones"),
     fromExperience("totems-touch"),
     fromExperience("minitejo-con-mecha-digital"),
   ],
   presenciales: [
-    { title: "Photobooth, Photobooth 360 y espejo mágico", text: "Cabinas de fotos y video con marcos y efectos del evento, listas para llevar por QR o impresas.", image: "presentes-fondo", href: "/photobooth" },
+    { title: "Photobooth, Photobooth 360 y espejo mágico", text: "Estaciones de fotografía y video para eventos, personalizadas con la identidad de tu marca o celebración. Los asistentes pueden llevarse su recuerdo en formato digital o impreso, según la modalidad.", image: "presentes-fondo", href: "/photobooth" },
     fromExperience("photobooth-ia-movil"),
     fromExperience("robot-pintor"),
     fromExperience("photo-wall-interactivo"),
@@ -505,7 +514,7 @@ const CATALOG: Record<Exclude<FamilyId, "eventos">, CatalogItem[]> = {
     pending("Máscara de luz", "Una experiencia de luz proyectada sobre el rostro."),
   ],
   dinamicas: [
-    { title: "Retos colaborativos y juegos de integración", text: "Actividades para que los equipos se conozcan, se diviertan y logren algo juntos.", icon: "target", href: "/contacto" },
+    { title: "Retos colaborativos y juegos de integración", text: "Juegos y retos guiados para fortalecer la integración, la comunicación y el trabajo en equipo. Adaptables a grupos pequeños o grandes, en espacios empresariales, educativos o familiares.", icon: "target", href: "/contacto" },
     { title: "Dinámicas grupales y storytelling", text: "Experiencias que, con inmersión y una buena historia, convierten al grupo en protagonista.", icon: "users", href: "/contacto" },
     { title: "Instalaciones interactivas", text: "Espacios que invitan a tocar, dejar un mensaje y descubrir lo que dejaron los demás.", icon: "sparkles", href: "/contacto" },
     fromExperience("medusas-de-luz"),
@@ -591,7 +600,7 @@ export function demoSettings(m: MediaMap = {}): GlobalSettings {
       enabled: true,
       logo: m["logo-kinemo-blanco"] ?? m["logo-kinemo"] ?? null,
       logoHeight: { desktop: "34px" },
-      about: "Experiencias que nos atraen.\nJuegos, dinámicas, tecnología y entretenimiento para eventos.\nCon el respaldo de Geniality.",
+      about: "Creamos momentos para participar, conectar y compartir.\nJuegos, dinámicas y activaciones para eventos presenciales, virtuales e híbridos.\nUna submarca de Geniality.",
       columns: [
         {
           id: "experiencias",
@@ -622,7 +631,7 @@ export function demoSettings(m: MediaMap = {}): GlobalSettings {
         },
       ],
       social: [{ id: "wa", network: "whatsapp", url: WHATSAPP }],
-      copyright: "© 2026 Kinemo · Con el respaldo de Geniality",
+      copyright: "© 2026 Kinemo · Una submarca de Geniality",
       colors: { background: INK, text: IVORY, muted: "rgba(244,240,231,.7)", link: IVORY },
       background: { image: null, overlayColor: INK, overlayOpacity: 0 },
       socialStyle: { variant: "circle", background: ORANGE, color: INK },
@@ -637,10 +646,10 @@ export function demoSettings(m: MediaMap = {}): GlobalSettings {
 // Inicio
 // ---------------------------------------------------------------------------------------
 const STEPS = [
-  { icon: "target", n: "01", title: "Elegir", text: "Revisamos contigo el tipo de evento, el público y los momentos de la agenda, y escogemos las experiencias que mejor encajan." },
-  { icon: "palette", n: "02", title: "Personalizar", text: "Adaptamos la apariencia, los mensajes y los contenidos a la identidad visual del evento. No partimos de cero: ajustamos experiencias que ya funcionan." },
-  { icon: "zap", n: "03", title: "Activar", text: "Llegamos antes, montamos y operamos cada experiencia durante el evento con un equipo entrenado." },
-  { icon: "share", n: "04", title: "Compartir", text: "Los asistentes se llevan su foto, su video, su puntaje o su recuerdo, y tú recibes la galería y el informe de participación." },
+  { icon: "target", n: "01", title: "Elegir", text: "Conocemos el objetivo de tu encuentro, el público, el lugar y el momento que quieres activar. Con eso recomendamos el juego o la dinámica más adecuada." },
+  { icon: "palette", n: "02", title: "Personalizar", text: "Personalizamos la experiencia con tu marca, temática, mensajes, reglas y contenidos. Ajustamos cada actividad al tiempo disponible, al espacio y al número de participantes." },
+  { icon: "zap", n: "03", title: "Activar", text: "Preparamos los materiales y la tecnología, coordinamos el montaje y acompañamos la actividad con personal de operación y animación, según el formato contratado." },
+  { icon: "share", n: "04", title: "Compartir", text: "Cerramos la experiencia y, cuando aplica, entregamos fotografías, videos, resultados o un reporte de participación para que también puedas reconocer lo que vivió tu público." },
 ];
 
 /** Pasos con icono en rombo y número de fondo; el estilo de tarjeta vive en landing.css (#pasos). */
@@ -664,9 +673,8 @@ function homePage(m: MediaMap): PageData {
   return page("Inicio", [
     splitHero(m, {
       eyebrow: "Kinemo · Experiencias que nos atraen",
-      title: "Hay muchas formas de hacer que algo suceda.",
-      lead: "Nosotros creamos las experiencias.",
-      text: DEMO_DESCRIPTION,
+      title: "Juegos, dinámicas y activaciones para eventos presenciales, virtuales e híbridos.",
+      text: "KINEMO es la línea de experiencias y activaciones de Geniality. Creamos y operamos juegos, bingos, dinámicas y experiencias interactivas para empresas, colegios y familias, en formatos presenciales, virtuales e híbridos.",
       image: "exp-cadena-escenario",
       alt: "Un auditorio participando en una dinámica frente a la pantalla principal",
       aspect: "1/1",
@@ -679,26 +687,26 @@ function homePage(m: MediaMap): PageData {
       row([
         column([
           eyebrow("Qué hacemos"),
-          heading("Convertimos a los asistentes en participantes."),
+          heading("Hacemos que todos pasen de asistir a participar."),
         ], { desktop: { width: "46%" } }),
         column([
-          lead("Un evento se recuerda por lo que la gente vivió en él. Por eso creamos juegos, experiencias, dinámicas y tecnología que invitan a participar, conectar y compartir."),
-          paragraph("Podemos llevar a tu evento una experiencia puntual —un bingo, un photobooth, una dinámica— o integrar varias en una solución completa, con la producción del evento incluida.", { appearance: { color: MUTED } }),
+          lead("Un evento cobra vida cuando las personas participan. Diseñamos y llevamos a tu encuentro juegos, bingos, concursos, actividades de integración, experiencias interactivas y activaciones que invitan a conectar y compartir."),
+          paragraph("Puedes contratar una experiencia puntual o combinar varias en una solución que incluya diseño, montaje, animación, operación y soporte.", { appearance: { color: MUTED } }),
         ], { desktop: { width: "54%" } }),
       ], undefined, "start"),
     ], { background: ivoryBg }),
     section([
       eyebrow("Familias de soluciones"),
-      heading("Elige por dónde empezar"),
+      heading("Experiencias para cada público y cada momento"),
       cards(m, FAMILIES.map((f) => ({ title: f.name, text: f.text, image: f.image, href: `/${f.slug}`, linkLabel: "Explorar", background: f.color })), { columns: 4 }),
     ], { background: ivoryBg, appearance: { anchorId: "familias" }, layout: { desktop: { gap: "24px", padding: { top: "0px" } } } }),
     section([
       row([
-        column([eyebrow("Experiencias destacadas"), heading("Algunas favoritas para empezar")], { desktop: { width: "60%" } }),
+        column([eyebrow("Experiencias destacadas"), heading("Ideas para activar tu próximo encuentro")], { desktop: { width: "60%" } }),
         column([button("Ver todas las experiencias", "/experiencias", { variant: "outline" })], { desktop: { width: "40%", alignItems: "end" } }),
       ], undefined, "end"),
       cards(m, [
-        { title: "Bingo", text: "El clásico, llevado a otro nivel: virtual, presencial o híbrido.", image: "hero-balotas", href: "/bingo" },
+        { title: "Bingo", text: "Un bingo a la medida de tu evento: con cartones impresos o digitales, animación y opciones para jugar presencial, virtual o en formato híbrido.", image: "hero-balotas", href: "/bingo" },
         ...highlights,
       ].map((i) => ({ ...i, text: "status" in i && i.status ? `${i.status}. ${i.text}` : i.text, linkLabel: "Ver experiencia" })), { columns: 3, transparent: true }),
     ], { background: paperBg, layout: { desktop: { gap: "28px" } } }),
@@ -708,7 +716,7 @@ function homePage(m: MediaMap): PageData {
         column([
           eyebrow("Producción de eventos", ORANGE),
           heading("También producimos el evento completo"),
-          paragraph("Integramos juegos, contenidos, dinámicas, presentadores, escenarios y soporte técnico en eventos virtuales, presenciales e híbridos. Tú decides si contratas una sola experiencia o una solución integral.", { appearance: { color: "rgba(244,240,231,.84)" } }),
+          paragraph("Nos encargamos de una actividad puntual o de toda la experiencia: planeación, juegos, dinámicas, presentadores, montaje, producción y soporte. Adaptamos la solución al espacio, al público y al objetivo de tu evento.", { appearance: { color: "rgba(244,240,231,.84)" } }),
           buttons([button("Conoce la producción de eventos", "/eventos")]),
         ], { desktop: { width: "54%" } }),
       ]),
@@ -742,7 +750,7 @@ function homePage(m: MediaMap): PageData {
       row([
         column([eyebrow("Respaldo")], { desktop: { width: "30%" } }),
         column([
-          lead("KINEMO cuenta con el respaldo creativo, tecnológico y operativo de Geniality, el equipo que diseña y opera cada experiencia."),
+          lead("KINEMO es la submarca de Geniality especializada en juegos, dinámicas y activaciones para eventos. Detrás de cada experiencia está el equipo de Geniality: estrategia, creatividad, tecnología y operación para diseñar momentos que conectan a las personas."),
           n("Link", { text: "Conoce más sobre nosotros", href: "/nosotros", newTab: false, underline: true, layout: {}, appearance: { fontWeight: "600", color: INK } }),
         ], { desktop: { width: "70%" } }),
       ], undefined, "start"),
@@ -779,7 +787,7 @@ function experienciasPage(m: MediaMap): PageData {
     ], { background: bg(f.color), appearance: { anchorId: f.id }, layout: { desktop: { gap: "32px" } } })),
     section([
       row([
-        column([eyebrow("Familia · 4", ORANGE), heading("Producción de eventos interactivos")], { desktop: { width: "55%" } }),
+        column([eyebrow("Familia · 4", ORANGE), heading(family("eventos").name)], { desktop: { width: "55%" } }),
         column([
           paragraph(family("eventos").text, { appearance: { color: "rgba(244,240,231,.84)" } }),
           buttons([button("Ver producción de eventos", "/eventos")]),
@@ -794,8 +802,8 @@ function familyPage(m: MediaMap, id: Exclude<FamilyId, "eventos">): PageData {
   const f = family(id);
   return page(f.name, [
     splitHero(m, {
-      eyebrow: "Experiencias",
-      title: f.name,
+      eyebrow: f.name,
+      title: f.title,
       text: f.intro,
       image: f.image,
       alt: f.alt,
@@ -907,9 +915,9 @@ function fichaPage(m: MediaMap, e: Experience): PageData {
 function eventosPage(m: MediaMap): PageData {
   return page("Producción de eventos", [
     splitHero(m, {
-      eyebrow: "Producción de eventos interactivos",
-      title: "Un evento completo, con todo integrado.",
-      text: "Llevamos juegos, dinámicas, contenidos, presentadores y tecnología a eventos virtuales, presenciales e híbridos, y nos encargamos de que todo funcione en la agenda.",
+      eyebrow: "Producción de eventos",
+      title: family("eventos").title,
+      text: "Diseñamos y producimos encuentros que combinan entretenimiento, participación y contenido. Integramos juegos, dinámicas, presentadores, montaje, recursos técnicos y operación para eventos empresariales, educativos y familiares, en modalidad presencial, virtual o híbrida.",
       image: "servicio-produccion",
       alt: "Operador en una estación de producción de eventos",
       aspect: "4/3",
@@ -921,7 +929,7 @@ function eventosPage(m: MediaMap): PageData {
       heading("Virtual, presencial o híbrido"),
       cards(m, [
         { icon: "video", title: "Virtual", text: "Tecnología, estudios virtuales y animadores para crear eventos cercanos e impactantes, aunque los participantes estén detrás de una pantalla." },
-        { icon: "users", title: "Presencial", text: "Equipo humano, técnicas de conexión y diseño de experiencias para que el día del evento todos participen." },
+        { icon: "users", title: "Presencial", text: "Actividades en el lugar, juegos conducidos, animación, estaciones interactivas y experiencias de integración, con montaje y acompañamiento operativo según las necesidades del evento." },
         { icon: "layers", title: "Híbrido", text: "Quienes están en sala y quienes se conectan a distancia viven la misma agenda, los mismos juegos y las mismas dinámicas." },
       ]),
     ], { background: ivoryBg, layout: { desktop: { gap: "24px" } } }),
@@ -960,7 +968,7 @@ function eventosPage(m: MediaMap): PageData {
         column([
           eyebrow("Una experiencia"),
           heading("Contrata solo lo que necesitas", "h3"),
-          paragraph("Un bingo, un photobooth o una dinámica para un momento concreto de la agenda, operados por nuestro equipo."),
+          paragraph("Activa un momento específico de tu evento con un bingo, concurso, photobooth, juego o dinámica. Nos encargamos de preparar y operar la experiencia acordada."),
         ], { desktop: { gap: "12px" } }),
         column([
           eyebrow("Una solución integral"),
@@ -980,8 +988,8 @@ function nosotrosPage(m: MediaMap): PageData {
   return page("Nosotros", [
     splitHero(m, {
       eyebrow: "Nosotros",
-      title: "Experiencias que nos atraen.",
-      lead: "Juegos, dinámicas, tecnología y entretenimiento para eventos que invitan a las personas a participar, conectar y compartir.",
+      title: "KINEMO: experiencias y activaciones de Geniality.",
+      lead: "Creamos juegos, dinámicas y momentos participativos para eventos presenciales, virtuales e híbridos.",
       image: "presentes-fondo",
       alt: "Personas celebrando juntas en un evento",
       background: INK,
@@ -992,7 +1000,7 @@ function nosotrosPage(m: MediaMap): PageData {
         column([eyebrow("Nuestra esencia"), heading("La vida se cuenta en momentos de experiencia")], { desktop: { width: "44%" } }),
         column([
           paragraph("Un viaje, un proyecto, una fiesta, un reto, una victoria: son momentos que van marcando nuestra vida y crean un vínculo con las personas con quienes los compartimos. De esas experiencias nacen amigos, colegas, comunidades y proyectos."),
-          paragraph("En KINEMO creemos en el poder de esos momentos. Por eso creamos juegos, dinámicas, aplicaciones y experiencias para encuentros y eventos de todo tipo: experiencias que atraen."),
+          paragraph("Creemos que los momentos compartidos pueden acercar a las personas. Por eso, en KINEMO diseñamos experiencias que despiertan la participación, generan conversaciones y fortalecen vínculos. Combinamos creatividad, tecnología y operación para que cada juego, dinámica o activación tenga sentido para el público y el objetivo del encuentro."),
         ], { desktop: { width: "56%" } }),
       ], undefined, "start"),
     ], { background: ivoryBg }),
@@ -1023,7 +1031,7 @@ function nosotrosPage(m: MediaMap): PageData {
           heading("Un equipo creativo, tecnológico y operativo detrás de cada experiencia"),
         ], { desktop: { width: "50%" } }),
         column([
-          paragraph("KINEMO es la marca de experiencias para eventos. Geniality es el equipo que la respalda: diseña, desarrolla y opera las soluciones, y mide la participación en cada evento.", { appearance: { color: INK } }),
+          paragraph("KINEMO es la submarca de Geniality dedicada al diseño y la operación de juegos, dinámicas y activaciones para eventos. Geniality aporta su experiencia en diseño de experiencias, comunicación, tecnología y producción para crear entornos donde las personas participan, conectan y comparten con confianza.", { appearance: { color: INK } }),
           eyebrow("Organizaciones que han trabajado con Geniality"),
           paragraph("ACE · ACHO · ACN · COLFI · ASCOFAME · ASCOFI · SOCOMEG · Colegio Nacional de Químicos Farmacéuticos · ACIS · Universidad de Antioquia", { appearance: { color: INK, fontFamily: "secondary", fontWeight: "500" } }),
         ], { desktop: { width: "50%", gap: "18px" } }),
@@ -1053,17 +1061,17 @@ function bingoPage(m: MediaMap): PageData {
   return page("Bingo", [
     photoHero(m, {
       image: "hero-fondo",
-      eyebrow: "Juegos y experiencias digitales · Bingo",
-      title: "Bingo para cualquier ocasión",
-      text: "Marca tu cartón no solo con números, sino también con imágenes que despiertan la imaginación y pistas que mantienen a todos en vilo en cada ronda.",
+      eyebrow: "Juegos y concursos · Bingo",
+      title: "Bingo para eventos empresariales, colegios y familias",
+      text: "Una experiencia participativa que podemos personalizar con números, imágenes, palabras o pistas, y realizar con cartones impresos o digitales.",
       actions: [button("Quiero un bingo", "/contacto"), button("Ver modalidades", "/bingos-especiales", { variant: "outline" })],
     }),
     section([
       row([
         column([
           heading("Un clásico llevado a otro nivel"),
-          paragraph("El bingo funciona muy bien en eventos presenciales, virtuales o híbridos; desde una pequeña cantidad de participantes hasta millones, sin complicar la experiencia."),
-          paragraph("Lo hemos llevado a un nivel completamente nuevo, que se puede adaptar a muchos momentos, eventos y reuniones."),
+          paragraph("Un clásico que reúne a todos. Diseñamos bingos para celebraciones de empresa, cierres e inicios de año, jornadas de integración, actividades escolares y encuentros familiares."),
+          paragraph("Adaptamos las reglas, los cartones, la animación y los premios al tiempo, el público y el objetivo de cada evento."),
           list([
             "El típico cartón de 5×5 ya no es una limitante: puedes tener cartones de diferentes tamaños, incluso de 1×1.",
             "Ya no necesitas cartón: los participantes pueden jugar directamente desde su dispositivo móvil.",
@@ -1089,7 +1097,7 @@ function bingoPage(m: MediaMap): PageData {
     section([
       eyebrow("Paso 2"),
       heading("¿Cómo se participa?"),
-      paragraph("Participar es muy sencillo y se puede hacer de 3 modos, según dónde estén tus participantes."),
+      paragraph("El bingo se adapta al lugar y a la forma de participación que prefieras. Puede jugarse de manera presencial, virtual o híbrida, con cartones impresos, digitales o combinados."),
       cards(m, [
         { icon: "globe", title: "Virtual", text: "Envía un enlace por WhatsApp, correo o QR. El participante registra sus datos y empieza a jugar desde su dispositivo." },
         { icon: "ticket", title: "Presencial", text: "Genera masivamente los cartones e imprímelos, o pide a tu público que escanee un QR para jugar desde su celular." },
@@ -1143,7 +1151,7 @@ function bingoPage(m: MediaMap): PageData {
       ], undefined, "start"),
     ], { background: paperBg }),
     backToCatalog("digitales", "¿Quieres sumar más juegos?"),
-    closing("¡Transformemos la manera de jugar bingo en tu evento!", "Cuéntanos cuántos participantes esperas y dónde estarán, y armamos la experiencia."),
+    closing("Llevemos el bingo a tu próximo encuentro.", "Cuéntanos la fecha, el número aproximado de participantes y si será presencial, virtual o híbrido. Diseñamos la dinámica contigo."),
   ]);
 }
 
@@ -1161,7 +1169,7 @@ function especialesPage(m: MediaMap): PageData {
   return page("Bingos especiales", [
     photoHero(m, {
       image: "hero-fondo",
-      eyebrow: "Juegos y experiencias digitales · Bingos especiales",
+      eyebrow: "Juegos y concursos · Bingos especiales",
       title: "Bingos especiales",
       text: "¿Cansado del mismo formato de siempre? Sorprende a tu público con bingos de imágenes, pistas, palabras o números, en eventos virtuales y presenciales.",
       actions: [button("Quiero un bingo especial", "/contacto"), button("Ver modalidades", "#bingo-imagenes", { variant: "outline" })],
@@ -1220,15 +1228,15 @@ function photoboothPage(m: MediaMap): PageData {
       image: "presentes-fondo",
       y: 25,
       eyebrow: "Experiencias presenciales · Photobooth",
-      title: "Photobooth",
-      text: "Cabinas de fotos y video para que cada invitado se lleve un recuerdo de tu evento.",
+      title: "Photobooth para eventos empresariales y celebraciones",
+      text: "Una activación presencial de fotografía y video, personalizada con la identidad de tu evento y con recuerdos digitales o impresos.",
       actions: [button("Quiero un photobooth", "/contacto"), button("Ver Photobooth IA móvil", "/photobooth-ia-movil", { variant: "outline" })],
     }),
     section([
       row([
         column([heading("Tu evento, una sensación")], { desktop: { width: "40%" } }),
         column([
-          paragraph("Desde bodas y fiestas hasta eventos corporativos, nuestras cabinas de fotos y video agregan elementos interactivos para que tus invitados generen historias y recuerdos alrededor de tu evento."),
+          paragraph("Convierte un espacio de tu evento en un punto de encuentro. El photobooth invita a los asistentes a participar, divertirse y crear fotografías o videos personalizados para recordar y compartir la experiencia."),
           paragraph("Fotos impresas y digitales para revivir esos instantes una y otra vez."),
         ], { desktop: { width: "60%" } }),
       ], undefined, "start"),
@@ -1271,9 +1279,9 @@ function contactoPage(): PageData {
       row([
         column([
           eyebrow("Contacto"),
-          heading("Hablemos de tu evento", "h1"),
-          lead("¿Qué estás organizando? Cuéntanos y encontramos la experiencia adecuada."),
-          paragraph("Te ayudamos a escoger y organizar las experiencias para tu evento o encuentro. Escríbenos con cualquier inquietud.", { appearance: { color: MUTED } }),
+          heading("Diseñemos una experiencia para tu próximo evento", "h1"),
+          lead("Cuéntanos qué vas a celebrar, a quiénes quieres convocar y qué te gustaría que vivieran."),
+          paragraph("Te ayudamos a elegir el formato, los juegos y las actividades según tu público, presupuesto, espacio y fecha. Podemos acompañarte con una experiencia puntual o con una solución integral.", { appearance: { color: MUTED } }),
           list(["Bogotá, Colombia", "+57 300 216 2757"]),
           buttons([button("Escríbenos por WhatsApp", WHATSAPP_CONTACTO, { icon: "whatsapp", iconPosition: "left" })]),
         ], { desktop: { width: "45%" } }),
@@ -1286,7 +1294,7 @@ function contactoPage(): PageData {
               { label: "Correo", name: "email", type: "email", required: true, placeholder: "", options: "" },
               { label: "Teléfono", name: "telefono", type: "tel", required: false, placeholder: "", options: "" },
               { label: "Tipo de evento", name: "tipoEvento", type: "select", required: false, placeholder: "", options: "Presencial, Virtual, Híbrido, Aún no lo sé" },
-              { label: "¿Qué te interesa?", name: "interes", type: "select", required: false, placeholder: "", options: "Juegos y experiencias digitales, Experiencias presenciales, Dinámicas y activaciones, Producción del evento, Aún no lo sé" },
+              { label: "¿Qué te interesa?", name: "interes", type: "select", required: false, placeholder: "", options: "Juegos y concursos, Experiencias presenciales, Dinámicas y activaciones, Producción del evento, Aún no lo sé" },
               { label: "Cuéntanos sobre tu evento", name: "mensaje", type: "textarea", required: false, placeholder: "Fecha, ciudad, número de asistentes…", options: "" },
             ],
             submitLabel: "Enviar",
@@ -1308,21 +1316,21 @@ export type SitePage = { id: string; slug: string; name: string; description: st
 
 export const SITE_PAGES: SitePage[] = [
   { id: DEMO_SLUG, slug: DEMO_SLUG, name: "Inicio", description: DEMO_DESCRIPTION, ogImage: "exp-cadena-escenario", data: homePage },
-  { id: "experiencias", slug: "experiencias", name: "Experiencias", description: "Catálogo de experiencias para eventos: juegos digitales, experiencias presenciales, dinámicas y producción de eventos.", ogImage: "exp-arena", data: experienciasPage },
+  { id: "experiencias", slug: "experiencias", name: "Experiencias", description: "Catálogo de experiencias y activaciones para eventos: juegos y concursos, experiencias presenciales, dinámicas de integración y producción de eventos.", ogImage: "exp-arena", data: experienciasPage },
   ...FAMILIES.filter((f) => f.id !== "eventos").map((f) => ({
     id: f.slug, slug: f.slug, name: f.name, description: f.text, ogImage: f.image,
     data: (m: MediaMap) => familyPage(m, f.id as Exclude<FamilyId, "eventos">),
   })),
   { id: "eventos", slug: "eventos", name: "Producción de eventos", description: family("eventos").text, ogImage: "servicio-escenarios", data: eventosPage },
-  { id: "nosotros", slug: "nosotros", name: "Nosotros", description: "KINEMO, experiencias que nos atraen, con el respaldo creativo, tecnológico y operativo de Geniality.", ogImage: "presentes-fondo", data: nosotrosPage },
-  { id: "bingo", slug: "bingo", name: "Bingo", description: "Bingo para cualquier ocasión: virtual, presencial o híbrido.", ogImage: "hero-balotas", data: bingoPage },
+  { id: "nosotros", slug: "nosotros", name: "Nosotros", description: "KINEMO es la submarca de Geniality especializada en diseñar y operar juegos, dinámicas y activaciones para eventos presenciales, virtuales e híbridos.", ogImage: "presentes-fondo", data: nosotrosPage },
+  { id: "bingo", slug: "bingo", name: "Bingo", description: "Bingo para empresas, colegios y familias: cartones impresos o digitales, animación y validación de ganadores, en formato presencial, virtual o híbrido.", ogImage: "hero-balotas", data: bingoPage },
   { id: "bingos-especiales", slug: "bingos-especiales", name: "Bingos especiales", description: "Bingos con imágenes, pistas, números o mezclados para sorprender a tu público.", ogImage: "carton-mezclado", data: especialesPage },
-  { id: "photobooth", slug: "photobooth", name: "Photobooth", description: "Cabinas de fotos y video, Photobooth 360, espejo mágico y Photobooth IA móvil.", ogImage: "presentes-fondo", data: photoboothPage },
+  { id: "photobooth", slug: "photobooth", name: "Photobooth", description: "Photobooth para eventos empresariales y celebraciones: fotos y video personalizados, Photobooth 360, espejo mágico y Photobooth IA móvil.", ogImage: "presentes-fondo", data: photoboothPage },
   ...EXPERIENCES.map((e) => ({
     id: e.slug, slug: e.slug, name: e.name, description: `${e.tagline} ${family(e.family).name} de KINEMO.`, ogImage: e.image,
     data: (m: MediaMap) => fichaPage(m, e),
   })),
-  { id: "contacto", slug: "contacto", name: "Contacto", description: "Hablemos de tu evento: encontramos la experiencia adecuada.", ogImage: "exp-cadena-escenario", data: contactoPage },
+  { id: "contacto", slug: "contacto", name: "Contacto", description: "Diseñemos una experiencia para tu próximo evento: juegos, dinámicas y activaciones según tu público, espacio y fecha.", ogImage: "exp-cadena-escenario", data: contactoPage },
 ];
 
 /** Compatibilidad: la página demo principal. */
