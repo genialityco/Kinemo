@@ -20,11 +20,14 @@ const RETRATOS: number[][][] = [
   [[-62, 96], [-26, 84], [-24, 58], [-46, 34], [-58, -8], [-74, -40], [-58, -84], [-14, -104], [36, -98], [62, -66], [56, -30], [30, -52], [-10, -58], [-40, -36], [-34, -16], [-14, -20], [-8, -12], [-26, -8], [-30, -14], [-6, -26], [6, 2], [-2, 16], [10, 20], [24, -4], [36, -18], [50, -12], [40, -4], [30, -10], [44, -20], [52, 0], [44, 34], [20, 58], [-4, 60], [-16, 42], [4, 38], [22, 34], [8, 46], [14, 60], [20, 82], [64, 96]],
   [[-70, 98], [-44, 78], [-60, 40], [-66, -14], [-48, -70], [0, -96], [48, -72], [68, -14], [62, 44], [46, 78], [30, 56], [44, 16], [38, -34], [8, -52], [-26, -40], [-42, -8], [-36, 26], [-12, 54], [14, 54], [32, 34], [16, 30], [0, 36], [-12, 30], [4, 26], [2, 8], [-8, 2], [0, -14], [-18, -14], [-28, -8], [-14, -4], [2, -18], [18, -16], [30, -8], [18, -4], [12, -14], [26, 24], [18, 62], [30, 82], [74, 98]],
 ];
-const robot = ({ p, color, azar }: Taller): Obra => {
+const robot = (taller: Taller): Obra => {
+  const { p, color, azar } = taller;
   let retrato = Math.floor(azar() * RETRATOS.length), avance = 0; const mios: { x: number; y: number; v: number }[] = [];
   const base = [150, 176];
   return {
     pintar(t, dt, d) {
+      /* en un marco angosto el dibujo se achica para que quepa el codo del brazo */
+      const talla = Math.min(1, taller.mx / 232); p.c.save(); p.c.scale(talla, talla);
       const pts = RETRATOS[retrato].map(([x, y]) => [x * 1.28 - 42, y * 1.28 - 22]);
       const manual = d.dentro && d.fuerza > 0.3;
       if (!manual) avance += dt * 0.15;
@@ -39,13 +42,14 @@ const robot = ({ p, color, azar }: Taller): Obra => {
       for (let i = 1; i < mios.length; i++) { const a = mios[i - 1], b = mios[i]; if (Math.hypot(a.x - b.x, a.y - b.y) > 60) continue; p.tinta(color.detalle, entre(b.v * 2)); p.c.lineWidth = 6.5; p.c.lineCap = "round"; p.c.beginPath(); p.c.moveTo(a.x, a.y); p.c.lineTo(b.x, b.y); p.c.stroke(); }
       const punta = sobre(pts, avance > 1 ? mezcla(1, 0.6, suave((avance - 1) * 4)) : u);
       let x = avance > 1 ? mezcla(punta[0], 74, suave((avance - 1) * 5)) : punta[0], y = avance > 1 ? mezcla(punta[1], -80 + Math.sin(t * 3) * 6, suave((avance - 1) * 5)) : punta[1];
-      if (d.fuerza > 0.02) { x = mezcla(x, entre(d.x, -165, 110), suave(d.fuerza)); y = mezcla(y, entre(d.y, -175, 140), suave(d.fuerza)); if (manual) mios.push({ x, y, v: 1 }); if (mios.length > 260) mios.shift(); }
+      if (d.fuerza > 0.02) { x = mezcla(x, entre(d.x / talla, -165, 110), suave(d.fuerza)); y = mezcla(y, entre(d.y / talla, -175, 140), suave(d.fuerza)); if (manual) mios.push({ x, y, v: 1 }); if (mios.length > 260) mios.shift(); }
       /* el brazo: dos huesos que siempre alcanzan la punta */
       const [bx, by] = base, hx = x + 20, hy = y - 26, L = 142, M = 138, dist = entre(Math.hypot(hx - bx, hy - by), 20, L + M - 2), a = Math.atan2(hy - by, hx - bx), g = Math.acos(entre((L * L + dist * dist - M * M) / (2 * L * dist), -1, 1)), cx = bx + Math.cos(a + g) * L, cy = by + Math.sin(a + g) * L;
       p.tinta(color.tinta).c.globalAlpha = 1;
       p.caja(bx, 190, 74, 24, 0, 1, 5).llenar(); p.hueso(bx, by, cx, cy, 20, 14, 1).llenar().separar(4); p.hueso(cx, cy, hx, hy, 14, 9, 2).llenar().separar(4);
       p.hueso(hx + 2, hy - 2, x + 5, y - 7, 6, 4, 3).llenar();
       p.circulo(bx, by, 25, 0.03, 6).llenar().separar(4); p.circulo(cx, cy, 18, 0.03, 7).llenar().separar(4); p.tinta(color.detalle).circulo(cx, cy, 6.5).llenar(); p.circulo(bx, by, 9).llenar(); p.circulo(x, y, 5.5).llenar();
+      p.c.restore();
     },
   };
 };
