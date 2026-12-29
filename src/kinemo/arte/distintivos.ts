@@ -287,7 +287,7 @@ const medusas = ({ p, color, azar, mx }: Taller): Obra => {
 
 /* ---------- Bingo: balotas que rebotan ---------- */
 const bingo = ({ p, color, azar, mx }: Taller): Obra => {
-  const B = Array.from({ length: 7 }, (_, i) => ({ x: (i - 3) * 48, y: -260 - i * 70 - azar() * 60, vx: (azar() - 0.5) * 60, vy: 0, r: 30 + azar() * 20, n: 1 + Math.floor(azar() * 75), g: azar() - 0.5, d: i % 3 === 0 })); let salta = 5;
+  const B = Array.from({ length: 7 }, (_, i) => ({ x: (i - 3) * 48, y: -260 - i * 70 - azar() * 60, vx: (azar() - 0.5) * 60, vy: 0, r: 30 + azar() * 20, n: 1 + ((i * 3) % 7) * 10 + Math.floor(azar() * 10), g: azar() - 0.5, d: i % 3 === 0 })); let salta = 5;
   return {
     tocar(x, y) { for (const b of B) { const dx = b.x - x, dy = b.y - y, q = Math.hypot(dx, dy) || 1; if (q < 170) { b.vy -= (1 - q / 170) * 620 + 120; b.vx += (dx / q) * 260; } } },
     pintar(t, dt, d) {
