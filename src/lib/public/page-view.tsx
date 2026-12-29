@@ -18,7 +18,7 @@ export async function publishedMetadata(slug: string): Promise<Metadata> {
   return {
     title,
     description: seo.description || undefined,
-    alternates: seo.canonicalUrl ? { canonical: seo.canonicalUrl } : undefined,
+    alternates: { canonical: seo.canonicalUrl || (slug === settings.site.homeSlug ? "/" : `/${slug}`) },
     robots: seo.noindex ? { index: false, follow: false } : { index: true, follow: true },
     icons: settings.site.favicon?.url ? { icon: `/site-icon?v=${encodeURIComponent(settings.site.favicon.mediaId ?? "")}`, shortcut: "/site-icon" } : undefined,
     openGraph: {

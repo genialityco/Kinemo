@@ -104,7 +104,7 @@ function Toggle({ label, checked, onChange, hint }: { label: string; checked: bo
   );
 }
 
-const GOOGLE_FONTS = ["Inter", "Poppins", "Montserrat", "Roboto", "Open Sans", "Lato", "Nunito", "Raleway", "Playfair Display", "Merriweather", "DM Sans", "Manrope", "Work Sans", "Source Sans 3", "Space Grotesk", "Outfit", "system-ui", "Georgia"];
+const GOOGLE_FONTS = ["Instrument Sans", "Inter", "Poppins", "Montserrat", "Roboto", "Open Sans", "Lato", "Nunito", "Raleway", "Playfair Display", "Merriweather", "DM Sans", "Manrope", "Work Sans", "Source Sans 3", "Space Grotesk", "Outfit", "system-ui", "Georgia"];
 
 const SOCIAL_NETWORKS = ["facebook", "instagram", "linkedin", "youtube", "x", "whatsapp", "mail", "phone", "globe"];
 

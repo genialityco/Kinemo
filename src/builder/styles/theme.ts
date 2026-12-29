@@ -6,6 +6,9 @@ const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
 /** Fuentes del sistema que no se descargan de Google Fonts. */
 const SYSTEM_FONTS = new Set(["system-ui", "serif", "sans-serif", "monospace", "Georgia", "Arial", "Helvetica"]);
 
+/** Google responde con error si se piden pesos que la fuente no tiene. */
+const WEIGHTS: Record<string, string> = { "Instrument Sans": "400..700" };
+
 export function fontStack(name: string) {
   const safe = cssValue(name)?.replace(/["']/g, "") ?? "system-ui";
   return SYSTEM_FONTS.has(safe) ? `${safe}, system-ui, sans-serif` : `"${safe}", system-ui, sans-serif`;
@@ -17,7 +20,7 @@ export function googleFontsHref(theme: ThemeSettings): string | null {
     .map((f) => f?.trim())
     .filter((f): f is string => !!f && !SYSTEM_FONTS.has(f) && /^[A-Za-z0-9 ]{2,60}$/.test(f));
   if (!families.length) return null;
-  const q = families.map((f) => `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@300;400;500;600;700;800`).join("&");
+  const q = families.map((f) => `family=${encodeURIComponent(f).replace(/%20/g, "+")}:wght@${WEIGHTS[f] ?? "300;400;500;600;700;800"}`).join("&");
   return `https://fonts.googleapis.com/css2?${q}&display=swap`;
 }
 

@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { collectMediaIds, validatePageData, walkComponents } from "@/lib/serialization/page-data";
+import { ajustes2027, FICHAS, IDENTIDAD, IMAGENES_2027, PAGINAS_2027 } from "@/lib/seed/textos-2027";
+import type { MediaMap } from "@/lib/seed/content";
+
+const media: MediaMap = Object.fromEntries(IMAGENES_2027.map((i) => [i.id, { mediaId: `kinemo-${i.id}`, url: i.ruta, alt: i.alt }]));
+const textoDe = (v: unknown) => JSON.stringify(v);
+
+describe("textos 2027", () => {
+  it("cada página es válida, tiene un solo título principal, y título y descripción para Google", () => {
+    expect(new Set(PAGINAS_2027.map((p) => p.slug)).size).toBe(PAGINAS_2027.length);
+    for (const p of PAGINAS_2027) {
+      const data = p.datos(media);
+      expect(validatePageData(data), p.slug).toEqual([]);
+      expect((data.root as { props: { identidad: string } }).props.identidad).toBe(IDENTIDAD);
+      let h1 = 0;
+      walkComponents(data, (n) => { if (n.type === "Heading" && n.props.level === "h1") h1++; });
+      expect(h1, p.slug).toBe(1);
+      expect(p.seo.title.length, p.slug).toBeLessThanOrEqual(65);
+      expect(p.seo.description.length, p.slug).toBeGreaterThan(50);
+      expect(p.seo.description.length, p.slug).toBeLessThanOrEqual(165);
+    }
+  });
+
+  it("todas las imágenes usadas están en la lista y existen en public/", () => {
+    const usadas = new Set(PAGINAS_2027.flatMap((p) => collectMediaIds(p.datos(media))));
+    for (const id of usadas) expect(IMAGENES_2027.some((i) => `kinemo-${i.id}` === id), id).toBe(true);
+    for (const i of IMAGENES_2027) expect(existsSync(`public${i.ruta}`), i.ruta).toBe(true);
+  });
+
+  it("los enlaces internos llevan a páginas que existen", () => {
+    const slugs = new Set(PAGINAS_2027.map((p) => `/${p.slug}`));
+    const todo = textoDe([PAGINAS_2027.map((p) => p.datos(media)), ajustes2027(media)]);
+    for (const [, href] of todo.matchAll(/"href":"(\/[^"]*)"/g)) expect(slugs.has(href), href).toBe(true);
+  });
+
+  it("trata de usted y no usa las palabras que se pidió evitar", () => {
+    const todo = PAGINAS_2027.map((p) => textoDe([p.seo, p.datos(media)])).join(" ");
+    expect(todo).not.toMatch(/\b(tu|tus|tú|contigo|cuéntanos|quieres|puedes|tienes|garantiza\w*|potenciar|sinergias?|ROI|matchmaking|engagement|usuarios?)\b/i);
+    expect(todo).not.toMatch(/\$\s?\d/);
+  });
+
+  it("lo que no tiene foto propia dice «Imagen de referencia» y lo que falta dice desde cuándo", () => {
+    for (const f of FICHAS) if (f.imagen && f.imagen.id !== "2027-andicom") expect(f.imagen.caption).toMatch(/^Imagen de referencia/);
+    expect(FICHAS.filter((f) => f.estado).map((f) => f.slug).sort()).toEqual(["arena-de-interacciones", "medusas-de-luz", "mininovelas-con-ia", "photo-wall-interactivo"]);
+  });
+});

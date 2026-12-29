@@ -40,6 +40,8 @@ export function FormClient({
     const form = new FormData(formEl);
     // Honeypot anti-spam básico
     if (form.get("_website")) return setState("done");
+    // La vista previa de los textos 2027 no guarda nada en la base de datos.
+    if (process.env.MUESTRA_2027 === "1") return setState("done");
     const values: Record<string, string> = {};
     for (const f of fields.slice(0, 20)) {
       const key = fieldKey(f);

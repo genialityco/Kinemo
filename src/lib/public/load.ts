@@ -21,6 +21,7 @@ export async function loadPublishedPage(slug: string): Promise<{ meta: Published
   cacheTag(pageTag(slug), "published-pages");
   cacheLife(PUBLIC_CACHE);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return null;
+  if (process.env.MUESTRA_2027 === "1") return (await import("./muestra-2027")).paginaMuestra(slug);
   let snap;
   try {
     snap = await getDoc(doc(publicDb, "publishedPages", slug));
@@ -54,6 +55,7 @@ export async function loadPublicSettings(): Promise<GlobalSettings> {
   "use cache";
   cacheTag(SETTINGS_TAG);
   cacheLife(PUBLIC_CACHE);
+  if (process.env.MUESTRA_2027 === "1") return (await import("./muestra-2027")).ajustesMuestra();
   let snap;
   try {
     snap = await getDocs(collection(publicDb, "globalSettings"));
