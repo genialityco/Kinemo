@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { collectMediaIds, validatePageData, walkComponents } from "@/lib/serialization/page-data";
 import { ajustes2027, FICHAS, IDENTIDAD, IMAGENES_2027, PAGINAS_2027 } from "@/lib/seed/textos-2027";
+import { EMPTY_SETTINGS } from "@/lib/model/settings";
 import type { MediaMap } from "@/lib/seed/content";
 
 const media: MediaMap = Object.fromEntries(IMAGENES_2027.map((i) => [i.id, { mediaId: `kinemo-${i.id}`, url: i.ruta, alt: i.alt }]));
@@ -33,6 +34,13 @@ describe("textos 2027", () => {
     const slugs = new Set(PAGINAS_2027.map((p) => `/${p.slug}`));
     const todo = textoDe([PAGINAS_2027.map((p) => p.datos(media)), ajustes2027(media)]);
     for (const [, href] of todo.matchAll(/"href":"(\/[^"]*)"/g)) expect(slugs.has(href), href).toBe(true);
+  });
+
+  it("el pie conserva las redes del panel y deja un solo WhatsApp", () => {
+    const antes = [{ id: "wa", network: "whatsapp", url: "https://wa.me/570000000000" }, { id: "yt", network: "youtube", url: "https://www.youtube.com/@ejemplo" }];
+    const { footer } = ajustes2027(media, { ...EMPTY_SETTINGS, footer: { ...EMPTY_SETTINGS.footer, social: antes } });
+    expect(footer.social[1]).toEqual(antes[1]);
+    expect(new Set(textoDe(footer).match(/wa\.me\/\d+/g)).size).toBe(1);
   });
 
   it("trata de usted y no usa las palabras que se pidió evitar", () => {

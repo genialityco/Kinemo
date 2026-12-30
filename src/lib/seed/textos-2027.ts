@@ -485,7 +485,8 @@ export function ajustes2027(m: MediaMap, actual: Pick<GlobalSettings, "navbar" |
         { id: "geniality", title: "Nuestros otros sitios", links: [enlace("pie-geniality", "Geniality", GENIALITY), enlace("pie-genlab", "Gen.Lab, producción de eventos", GEN_LAB), enlace("pie-genhealth", "Gen.Health", "https://genhealth.geniality.com.co/"), enlace("pie-magnetic", "Magnetic", "https://magneticevents.co/")] },
         { id: "hablemos", title: "Hablemos", links: [enlace("pie-wa", `WhatsApp ${TELEFONO}`, WHATSAPP, true), enlace("pie-contacto", "Formulario de contacto", "/contacto"), enlace("pie-nosotros", "Nosotros", "/nosotros")] },
       ],
-      social: actual.footer.social, copyright: "© {year} KINEMO, una división de Geniality", legalLinks: [enlace("pie-datos", "Política de datos", POLITICA)],
+      /* las redes que haya en el panel se conservan; el WhatsApp pasa al número único */
+      social: actual.footer.social.map((r) => (r.network === "whatsapp" ? { ...r, url: WHATSAPP } : r)), copyright: "© {year} KINEMO, una división de Geniality", legalLinks: [enlace("pie-datos", "Política de datos", POLITICA)],
       colors: { background: "#133851", text: "#FFFFFF", muted: "#CDDBE4", link: "#FFFFFF" }, background: { image: null, overlayColor: "#133851", overlayOpacity: 0 },
       socialStyle: { variant: "circle", background: "#FA9209", color: "#133851" }, paddingY: "84px", maxWidth: "1480px", linkSize: "17px",
     },
