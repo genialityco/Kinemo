@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { collectMediaIds, validatePageData, walkComponents } from "@/lib/serialization/page-data";
-import { ajustes2027, FICHAS, IDENTIDAD, IMAGENES_2027, PAGINAS_2027 } from "@/lib/seed/textos-2027";
+import { ajustes2027, FICHAS, FOTOS, IDENTIDAD, IMAGENES_2027, PAGINAS_2027 } from "@/lib/seed/textos-2027";
 import { EMPTY_SETTINGS } from "@/lib/model/settings";
 import type { MediaMap } from "@/lib/seed/content";
 
@@ -52,5 +52,21 @@ describe("textos 2027", () => {
   it("lo que no tiene foto propia dice «Imagen de referencia» y lo que falta dice desde cuándo", () => {
     for (const f of FICHAS) if (f.imagen && f.imagen.id !== "2027-andicom") expect(f.imagen.caption).toMatch(/^Imagen de referencia/);
     expect(FICHAS.filter((f) => f.estado).map((f) => f.slug).sort()).toEqual(["arena-de-interacciones", "medusas-de-luz", "mininovelas-con-ia", "photo-wall-interactivo"]);
+  });
+
+  it("cada experiencia se voltea para mostrar una foto, y solo la de ANDICOM 2026 se presenta como real", () => {
+    for (const slug of [...FICHAS.map((f) => f.slug), "bingo", "photobooth"]) expect(FOTOS[slug], slug).toBeTruthy();
+    expect(Object.values(FOTOS).filter((f) => f.evento).map((f) => f.imagen)).toEqual(["2027-andicom"]);
+    const caras: { foto?: { mediaId: string } | null; fotoTexto?: string; dibujo: string }[] = [];
+    for (const p of PAGINAS_2027) walkComponents(p.datos(media), (n) => {
+      if (n.type === "Distintivo") caras.push(n.props as never);
+      if (n.type === "Coleccion") caras.push(...(n.props.items as never[]));
+    });
+    expect(caras.length).toBeGreaterThan(40);
+    for (const c of caras) {
+      if (["cuerda", "avion"].includes(c.dibujo)) { expect(c.foto).toBeUndefined(); continue; }
+      expect(c.foto?.mediaId, c.dibujo).toBeTruthy();
+      expect(c.fotoTexto, c.dibujo).toBe(c.foto?.mediaId === "kinemo-2027-andicom" ? "ANDICOM 2026, en Cartagena" : "");
+    }
   });
 });

@@ -2,7 +2,7 @@ import { EMPTY_SETTINGS, type GlobalSettings } from "@/lib/model/settings";
 import type { PageData } from "@/lib/model/types";
 import type { ComponentNode } from "@/lib/serialization/page-data";
 import type { PageLayoutOverrides } from "@/builder/site/LandingShell";
-import type { EscenaFranja, Tono } from "@/kinemo/bloques";
+import type { Encuadre, EscenaFranja, Tono } from "@/kinemo/bloques";
 import { button, buttons, cards, column, eyebrow, EXPERIENCES, grid, heading as titulo, image, list, n, navLink, paragraph, row, type MediaMap } from "./content";
 
 /**
@@ -22,7 +22,7 @@ const heading = (texto: string, nivel: "h1" | "h2" | "h3" = "h2") => titulo(text
 type Extra = { escena?: EscenaFranja; borde?: boolean; cantidad?: number; ancla?: string };
 const franja = (tono: Tono, content: ComponentNode[], { escena = "ninguna", borde = false, cantidad = 0, ancla }: Extra = {}) =>
   n("Franja", { content, tono, escena, borde, cantidad, layout: {}, appearance: ancla ? { anchorId: ancla } : {} });
-const dibujo = (id: string, estado = "") => n("Distintivo", { dibujo: id, estado, layout: {}, appearance: {} });
+const dibujo = (m: MediaMap, id: string, estado = "") => n("Distintivo", { dibujo: id, estado, ...fotoDe(m, id), layout: {}, appearance: {} });
 const mitad = (a: ComponentNode[], b: ComponentNode[], ancho = 50) => row([column(a, { desktop: { width: `${ancho}%` } }), column(b, { desktop: { width: `${100 - ancho}%` } })]);
 const escribir = (label = "Cuéntenos la fecha") => button(label, WHATSAPP, { icon: "whatsapp", iconPosition: "left" });
 const linea = (label: string, href: string) => button(label, href, { variant: "outline" });
@@ -35,6 +35,29 @@ function pagina(title: string, content: ComponentNode[]): PageData {
 function cierre(titulo = "Conversemos sobre su evento", texto = "Cuéntenos la fecha, el lugar y cuántas personas van. Con eso le recomendamos una o dos experiencias y le enviamos una propuesta.") {
   return franja("amanecer", [heading(titulo), paragraph(texto), buttons([escribir("Escribir por WhatsApp"), linea("Ir al formulario", "/contacto")])], { escena: "ola" });
 }
+
+/**
+ * La foto que aparece al voltear cada dibujo. Son las del sitio anterior. Solo lleva `evento` la que se tomó de
+ * verdad en un evento; las demás están retocadas o hechas con IA y el bloque les pone «Imagen de referencia».
+ */
+export const FOTOS: Record<string, { imagen: string; encuadre?: Encuadre; evento?: string }> = {
+  "robot-pintor": { imagen: "exp-robot-pintor", encuadre: "abajo" },
+  "photobooth-ia-movil": { imagen: "2027-andicom", evento: "ANDICOM 2026, en Cartagena" },
+  "photo-wall-interactivo": { imagen: "2027-photo-wall" },
+  "cara-impresa-en-oblea": { imagen: "exp-oblea" },
+  "mininovelas-con-ia": { imagen: "exp-mininovelas" },
+  "minitejo-con-mecha-digital": { imagen: "exp-minitejo", encuadre: "abajo" },
+  "cadena-humana": { imagen: "exp-cadena-escenario" },
+  "arena-de-interacciones": { imagen: "exp-arena", encuadre: "arriba" },
+  "totems-touch": { imagen: "exp-totems" },
+  "medusas-de-luz": { imagen: "2027-medusas", encuadre: "arriba" },
+  bingo: { imagen: "2027-bingo" },
+  photobooth: { imagen: "2027-photobooth" },
+};
+const fotoDe = (m: MediaMap, id: string) => {
+  const f = FOTOS[id];
+  return f ? { foto: m[f.imagen] ?? null, fotoTexto: f.evento ?? "", encuadre: f.encuadre ?? "centro" } : {};
+};
 
 // ---------------------------------------------------------------------------------------
 // Las diez experiencias
@@ -174,10 +197,11 @@ export const FICHAS: Ficha[] = [
   },
 ];
 
-const tarjetaDe = (f: Ficha) => ({ dibujo: f.slug, titulo: f.nombre, texto: f.tarjeta, href: `/${f.slug}`, estado: f.estado ?? "" });
+type Tarjeta = { dibujo: string; titulo: string; texto: string; href: string; estado: string };
+const tarjetaDe = (f: Ficha): Tarjeta => ({ dibujo: f.slug, titulo: f.nombre, texto: f.tarjeta, href: `/${f.slug}`, estado: f.estado ?? "" });
 const BINGO = { dibujo: "bingo", titulo: "Bingo", texto: "Con cartones impresos o en el celular, con números, fotos, palabras o pistas. El sistema confirma en el momento quién ganó.", href: "/bingo", estado: "" };
 const PHOTOBOOTH = { dibujo: "photobooth", titulo: "Photobooth", texto: "Cabina de fotos, plataforma 360 y espejo mágico, con los colores y el nombre de su evento.", href: "/photobooth", estado: "" };
-const coleccion = (items: object[], formato: "muro" | "fila" = "muro") => n("Coleccion", { items, formato, layout: {}, appearance: {} });
+const coleccion = (m: MediaMap, items: Tarjeta[], formato: "muro" | "fila" = "muro") => n("Coleccion", { items: items.map((i) => ({ ...i, ...fotoDe(m, i.dibujo) })), formato, layout: {}, appearance: {} });
 
 // ---------------------------------------------------------------------------------------
 // Portada
@@ -196,7 +220,7 @@ function portada(m: MediaMap) {
     ], { escena: "golosa", borde: true }),
     franja("blanco", [
       heading("Experiencias que podemos llevar a su evento"),
-      coleccion(FICHAS.map(tarjetaDe)),
+      coleccion(m, FICHAS.map(tarjetaDe)),
       paragraph("También llevamos bingo y photobooth."),
       buttons([linea("Bingo", "/bingo"), linea("Photobooth", "/photobooth")]),
     ], { ancla: "las-experiencias" }),
@@ -211,11 +235,11 @@ function portada(m: MediaMap) {
     franja("blanco", [mitad([
       eyebrow("Para las marcas"), heading("La gente se acerca porque quiere participar"),
       paragraph("Su marca está presente durante la experiencia y en el recuerdo que cada persona se lleva. Al final le contamos cuántas participaron."),
-    ], [dibujo("cuerda")])]),
+    ], [dibujo(m, "cuerda")])]),
     franja("azul", [mitad([
       eyebrow("Para las agencias"), heading("La idea y el cliente son suyos"),
       paragraph("Sabemos lo importante que es para usted cumplirle a su cliente. Cuidamos los tiempos, mantenemos informado a su equipo y lo acompañamos el día del evento."),
-    ], [dibujo("avion")])], { borde: true }),
+    ], [dibujo(m, "avion")])], { borde: true }),
     franja("blanco", [
       mitad([eyebrow("Cómo empezamos"), heading("Primero, cuéntenos de su gente")], [
         paragraph("Nos ayuda saber cuántos son, qué celebran y cómo es el lugar. Con eso le proponemos una o dos experiencias, las adaptamos a la imagen de su evento y nuestro equipo se encarga de llevarlas, operarlas y recogerlas."),
@@ -234,7 +258,7 @@ function escribirLinea() { return button("Escribir por WhatsApp", WHATSAPP, { va
 // ---------------------------------------------------------------------------------------
 // Catálogo y familias
 // ---------------------------------------------------------------------------------------
-type Familia = { id: "digitales" | "presenciales" | "dinamicas"; slug: string; nombre: string; titulo: string; texto: string; seo: string; dibujo: string; tono: Tono; items: object[] };
+type Familia = { id: "digitales" | "presenciales" | "dinamicas"; slug: string; nombre: string; titulo: string; texto: string; seo: string; dibujo: string; tono: Tono; items: Tarjeta[] };
 const de = (...slugs: string[]) => slugs.map((s) => tarjetaDe(FICHAS.find((f) => f.slug === s)!));
 /** Se conservan las direcciones: ya están en Google. */
 export const FAMILIAS: Familia[] = [
@@ -244,22 +268,22 @@ export const FAMILIAS: Familia[] = [
 ];
 const botonesFamilias = (activa?: string) => buttons(FAMILIAS.filter((f) => f.id !== activa).map((f) => linea(f.nombre, `/${f.slug}`)));
 
-function catalogo() {
+function catalogo(m: MediaMap) {
   return pagina("Experiencias", [
     franja("naranja", [mitad([
       eyebrow("Todas las experiencias"), heading("Experiencias para su evento", "h1"),
       paragraph("Puede llevar una sola o combinar varias. En cada página encontrará el tiempo por persona, el espacio que se necesita y lo que la gente se lleva."), botonesFamilias(),
-    ], [dibujo("medusas-de-luz")], 56)]),
-    franja("blanco", [heading("Conozca las diez experiencias"), coleccion(FICHAS.map(tarjetaDe))], { borde: true }),
-    franja("alba", [heading("También llevamos bingo y photobooth"), coleccion([BINGO, PHOTOBOOTH], "fila")]),
+    ], [dibujo(m, "medusas-de-luz")], 56)]),
+    franja("blanco", [heading("Conozca las diez experiencias"), coleccion(m, FICHAS.map(tarjetaDe))], { borde: true }),
+    franja("alba", [heading("También llevamos bingo y photobooth"), coleccion(m, [BINGO, PHOTOBOOTH], "fila")]),
     cierre("¿No sabe cuál escoger?", "Cuéntenos qué celebra y cuántas personas van, y le recomendamos la que mejor se adapte a su evento."),
   ]);
 }
 
-function familia(f: Familia) {
+function familia(m: MediaMap, f: Familia) {
   return pagina(f.nombre, [
-    franja(f.tono, [mitad([eyebrow(f.nombre), heading(f.titulo, "h1"), paragraph(f.texto), buttons([escribir()])], [dibujo(f.dibujo)], 56)]),
-    franja("blanco", [coleccion(f.items), heading("¿Busca otra cosa?", "h3"), botonesFamilias(f.id)], { borde: true }),
+    franja(f.tono, [mitad([eyebrow(f.nombre), heading(f.titulo, "h1"), paragraph(f.texto), buttons([escribir()])], [dibujo(m, f.dibujo)], 56)]),
+    franja("blanco", [coleccion(m, f.items), heading("¿Busca otra cosa?", "h3"), botonesFamilias(f.id)], { borde: true }),
     cierre(),
   ]);
 }
@@ -289,7 +313,7 @@ function ficha(m: MediaMap, f: Ficha) {
   return pagina(f.nombre, [
     franja(f.tono, [mitad([
       eyebrow(FAMILIAS.find((x) => x.id === f.familia)!.nombre), heading(f.nombre, "h1"), paragraph(f.tarjeta), buttons([escribir(), linea("Ver las demás", "/experiencias")]),
-    ], [dibujo(f.slug, f.estado)], 50)]),
+    ], [dibujo(m, f.slug, f.estado)], 50)]),
     franja("blanco", [mitad([
       heading(f.titulo), ...f.relato.map((t) => paragraph(t)), ...(f.nota ? [paragraph(f.nota)] : []),
     ], [datos(f)], 54)], { borde: true }),
@@ -302,7 +326,7 @@ function ficha(m: MediaMap, f: Ficha) {
     franja("azul", [mitad([
       heading("Lo que incluye"), paragraph("Usted puede dedicarse a atender a sus invitados. Nuestro equipo se encarga de la experiencia de principio a fin."), paragraph("El valor depende de la duración, la ciudad y el montaje. Con la fecha y el lugar le enviamos una propuesta."), buttons([escribir("Pedir una propuesta")]),
     ], [list(INCLUYE)], 48)], { borde: true }),
-    franja("blanco", [heading("Combina bien con"), coleccion(otras.map(tarjetaDe), "fila")]),
+    franja("blanco", [heading("Combina bien con"), coleccion(m, otras.map(tarjetaDe), "fila")]),
     cierre(),
   ]);
 }
@@ -310,12 +334,12 @@ function ficha(m: MediaMap, f: Ficha) {
 // ---------------------------------------------------------------------------------------
 // Nosotros, bingo, bingos especiales, photobooth y contacto
 // ---------------------------------------------------------------------------------------
-function nosotros() {
+function nosotros(m: MediaMap) {
   return pagina("Nosotros", [
     franja("naranja", [mitad([
       eyebrow("Nosotros"), heading("Nos gusta ver cuando alguien deja de mirar y empieza a participar", "h1"),
       paragraph("Puede ser una gerente que celebra porque ganó una ronda, o un auditorio entero que se da la mano para que un personaje avance."),
-    ], [dibujo("cadena-humana")], 60)]),
+    ], [dibujo(m, "cadena-humana")], 60)]),
     franja("blanco", [mitad([heading("Creamos juegos y experiencias para eventos")], [
       paragraph("KINEMO es la división de experiencias de Geniality. Somos un equipo de ingenieros, diseñadores y productores, y nos gusta ver a la gente disfrutar lo que creamos."),
       paragraph("El día del evento llegamos antes, dejamos todo funcionando y nos quedamos hasta el final. Después le contamos cuántas personas participaron."),
@@ -331,7 +355,7 @@ function bingo(m: MediaMap) {
       eyebrow("Juegos y concursos"), heading("Bingo para eventos", "h1"),
       paragraph("El bingo es un juego que casi todos conocen y que puede compartir gente de distintas edades. Lo llevamos a su empresa, su colegio o su familia, con la imagen de su evento."),
       buttons([escribir("Quiero un bingo"), linea("Ver los bingos especiales", "/bingos-especiales")]),
-    ], [dibujo("bingo")], 54)]),
+    ], [dibujo(m, "bingo")], 54)]),
     franja("blanco", [mitad([
       heading("Un cartón con la imagen de su evento"),
       paragraph("Puede llevar sus colores, su logo y una foto de fondo. También se puede personalizar la marca con la que se tacha cada casilla."),
@@ -350,7 +374,7 @@ function bingo(m: MediaMap) {
       paragraph("Cada cartón tiene un código. Cuando alguien canta bingo, el sistema revisa si ganó, sin necesidad de repasar los números uno por uno."),
       buttons([escribir("Preguntar por una fecha")]),
     ], [foto(m, "carton-numeros", "Cartón de bingo con números")], 58)], { borde: true }),
-    franja("blanco", [heading("Combina bien con"), coleccion(de("minitejo-con-mecha-digital", "totems-touch", "photobooth-ia-movil"), "fila")]),
+    franja("blanco", [heading("Combina bien con"), coleccion(m, de("minitejo-con-mecha-digital", "totems-touch", "photobooth-ia-movil"), "fila")]),
     cierre("Conversemos sobre su bingo", "Cuéntenos la fecha, cuántas personas juegan y si estarán en el mismo lugar. Con eso le enviamos una propuesta."),
   ]);
 }
@@ -362,7 +386,7 @@ function bingosEspeciales(m: MediaMap) {
       eyebrow("Juegos y concursos"), heading("Bingos especiales", "h1"),
       paragraph("El cartón puede llevar fotos de su equipo, imágenes de sus productos o preguntas sobre un tema. Lo preparamos con el material que usted nos comparta."),
       buttons([escribir("Quiero un bingo especial"), linea("Ver el bingo para eventos", "/bingo")]),
-    ], [dibujo("bingo")], 54)]),
+    ], [dibujo(m, "bingo")], 54)]),
     modo("Con imágenes", ["Se juega como una lotería, con las fotos o las ilustraciones que usted escoja."], "carton-imagenes", "Cartón de bingo con ilustraciones", "blanco"),
     modo("Con pistas", ["Quien dirige hace una pregunta y la respuesta está en el cartón. Es una buena forma de repasar los temas de una capacitación."], "carton-pistas", "Cartón de bingo con pistas y una pregunta de química", "azul", true),
     modo("Con números", ["Es el bingo tradicional, con balotera digital. Usted decide cuántas balotas hay y qué tan rápido salen."], "carton-numeros", "Cartón de bingo con números", "blanco"),
@@ -377,7 +401,7 @@ function photobooth(m: MediaMap) {
       eyebrow("Experiencias presenciales"), heading("Photobooth para eventos", "h1"),
       paragraph("Las fotos son una manera sencilla de reunir a la gente y de que cada persona se lleve un recuerdo. Podemos llevar uno o varios formatos, todos con la imagen de su evento."),
       buttons([escribir("Quiero un photobooth"), linea("Ver el Photobooth IA móvil", "/photobooth-ia-movil")]),
-    ], [dibujo("photobooth")], 54)]),
+    ], [dibujo(m, "photobooth")], 54)]),
     franja("blanco", [
       heading("Cuatro formatos para escoger"),
       cards(m, [
@@ -391,7 +415,7 @@ function photobooth(m: MediaMap) {
       heading("Un recuerdo con la imagen de su evento"),
       paragraph("Las fotos van con los colores y el nombre de su evento, para que la gente las conserve o las comparta."),
     ], [foto(m, "2027-andicom", "Una visitante, de espaldas, frente a la pantalla que lleva una anfitriona en ANDICOM 2026", "El Photobooth IA móvil en ANDICOM 2026, en Cartagena.")], 50)]),
-    franja("blanco", [heading("Combina bien con"), coleccion(de("robot-pintor", "cara-impresa-en-oblea", "cadena-humana"), "fila")]),
+    franja("blanco", [heading("Combina bien con"), coleccion(m, de("robot-pintor", "cara-impresa-en-oblea", "cadena-humana"), "fila")]),
     cierre(),
   ]);
 }
@@ -436,7 +460,7 @@ export type Pagina2027 = { slug: string; nombre: string; seo: { title: string; d
 export const PAGINAS_2027: Pagina2027[] = [
   { slug: "inicio", nombre: "Inicio", seo: SEO_INICIO, datos: portada },
   { slug: "experiencias", nombre: "Experiencias", seo: { title: "Experiencias interactivas para eventos en Colombia · KINEMO", description: "Las diez experiencias de KINEMO, más bingo y photobooth. Cada una con el tiempo por persona, el espacio que necesita y lo que la gente se lleva." }, datos: catalogo },
-  ...FAMILIAS.map((f) => ({ slug: f.slug, nombre: f.nombre, seo: { title: `${f.nombre} para eventos · KINEMO`, description: f.seo }, datos: () => familia(f) })),
+  ...FAMILIAS.map((f) => ({ slug: f.slug, nombre: f.nombre, seo: { title: `${f.nombre} para eventos · KINEMO`, description: f.seo }, datos: (m: MediaMap) => familia(m, f) })),
   { slug: "nosotros", nombre: "Nosotros", seo: { title: "Quiénes hacemos KINEMO · Geniality", description: "KINEMO es la división de experiencias de Geniality: un equipo de ingenieros, diseñadores y productores que crea juegos y experiencias para eventos." }, datos: nosotros },
   { slug: "bingo", nombre: "Bingo", seo: { title: "Bingo para empresas, colegios y familias · KINEMO", description: "Bingo para eventos con cartones impresos o en el celular, en el salón, a distancia o las dos cosas, y validación inmediata del ganador." }, datos: bingo },
   { slug: "bingos-especiales", nombre: "Bingos especiales", seo: { title: "Bingos con imágenes, pistas y palabras · KINEMO", description: "Bingos personalizados con fotos, pistas, números o todo mezclado, para eventos presenciales y a distancia." }, datos: bingosEspeciales },
@@ -453,6 +477,13 @@ export const IMAGENES_2027: { id: string; ruta: string; alt: string; referencia?
   { id: "2027-andicom", ruta: "/kinemo/2027/andicom-2026.jpg", alt: "Una visitante, de espaldas, frente a la pantalla que lleva una anfitriona en ANDICOM 2026" },
   { id: "2027-medusas", ruta: "/kinemo/2027/medusas.jpg", alt: "Medusas de luz suspendidas sobre un salón a media luz", referencia: true },
   { id: "2027-photo-wall", ruta: "/kinemo/2027/photo-wall.jpg", alt: "Tres escenas ilustradas del Photo Wall", referencia: true },
+  { id: "2027-bingo", ruta: "/kinemo/2027/bingo.jpg", alt: "Un grupo juega bingo frente a una pantalla con las balotas", referencia: true },
+  { id: "2027-photobooth", ruta: "/kinemo/2027/photobooth.jpg", alt: "Un grupo de amigos posa y baila en una fiesta", referencia: true },
+  { id: "exp-robot-pintor", ruta: "/kinemo/exp-robot-pintor.jpg", alt: "Un brazo robótico dibuja un retrato junto a la pantalla donde se toma la foto", referencia: true },
+  { id: "exp-oblea", ruta: "/kinemo/exp-oblea.jpg", alt: "Dos personas miran una oblea con una foto impresa", referencia: true },
+  { id: "exp-cadena-escenario", ruta: "/kinemo/exp-cadena-escenario.jpg", alt: "Un auditorio juega con las personas del escenario tomadas de la mano y el avance en la pantalla", referencia: true },
+  { id: "exp-arena", ruta: "/kinemo/exp-arena.jpg", alt: "Un grupo juega desde el celular frente a una pantalla grande", referencia: true },
+  { id: "exp-totems", ruta: "/kinemo/exp-totems.jpg", alt: "Asistentes de una feria juegan en tótems táctiles", referencia: true },
   ...["mininovelas", "minitejo", ...["pulso", "cero", "barco", "sin-soltar", "apunta", "reaccion"].map((x) => `arena-${x}`), ...["lucky-grab", "concentrese", "tuberias", "reaccion"].map((x) => `totem-${x}`)]
     .map((x) => ({ id: `exp-${x}`, ruta: `/kinemo/exp-${x}.jpg`, alt: REFERENCIA, referencia: true })),
   ...["imagenes", "pistas", "numeros", "mezclado"].map((x) => ({ id: `carton-${x}`, ruta: `/bingos/carton-${x}.jpg`, alt: `Cartón de bingo: ${x}` })),

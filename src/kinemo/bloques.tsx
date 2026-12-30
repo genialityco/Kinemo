@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
-import { getBlockStyle, isEditing, linkProps, rootRef, StyleTag, type BlockProps, type SlotRender } from "@/builder/blocks/shared";
+import { getBlockStyle, Img, isEditing, linkProps, rootRef, StyleTag, type BlockProps, type SlotRender } from "@/builder/blocks/shared";
+import type { MediaRef } from "@/lib/model/types";
 import { Escena, ESCENAS } from "./Escenas";
 import { Marca } from "./Marca";
 import { Apertura, LienzoDistintivo, LienzoGente } from "./Vivo";
+import { BotonFotos, Volteo } from "./Volteo";
 
 /** Bloques de la identidad 2027 de KINEMO: franjas de color con escenas vivas y el distintivo de cada experiencia. */
 export type Tono = "blanco" | "alba" | "naranja" | "azul" | "noche" | "amanecer";
@@ -45,37 +47,60 @@ export function FranjaBlock(p: FranjaProps) {
   );
 }
 
-export type DistintivoProps = BlockProps<{ dibujo: string; estado?: string }>;
+/** La foto que se ve al voltear un dibujo. Si no se escribe de qué evento es, se avisa que es una imagen de referencia. */
+export type ConFoto = { foto?: MediaRef | null; fotoTexto?: string; encuadre?: Encuadre };
+export type Encuadre = "arriba" | "centro" | "abajo";
+export const ENCUADRES: [Encuadre, string][] = [["arriba", "Arriba"], ["centro", "Centro"], ["abajo", "Abajo"]];
+export const IMAGEN_DE_REFERENCIA = "Imagen de referencia";
+
+const tieneFoto = (p: ConFoto) => !!p.foto?.url;
+
+function Arte({ dibujo, conFoto, ...p }: ConFoto & { dibujo: string; conFoto: boolean }) {
+  const arte = <><Marca id={dibujo} /><LienzoDistintivo id={dibujo} /></>;
+  if (!conFoto || !tieneFoto(p)) return <div className="k-arte">{arte}</div>;
+  return (
+    <Volteo reves={<><Img media={p.foto} className={`k-foto k-foto--${p.encuadre ?? "centro"}`} /><figcaption>{p.fotoTexto?.trim() || IMAGEN_DE_REFERENCIA}</figcaption></>}>
+      {arte}
+    </Volteo>
+  );
+}
+
+export type DistintivoProps = BlockProps<{ dibujo: string; estado?: string } & ConFoto>;
 
 export function DistintivoBlock(p: DistintivoProps) {
-  const s = getBlockStyle(p);
+  const s = getBlockStyle(p), escena = !!ESCENAS[p.dibujo], voltea = !escena && !isEditing(p) && tieneFoto(p);
   return (
     <div ref={rootRef(p)} className={`k-distintivo ${s.className}`} {...s.attrs}>
       <StyleTag css={s.css} />
-      {ESCENAS[p.dibujo] ? <Escena id={p.dibujo} /> : <div className="k-arte"><Marca id={p.dibujo} /><LienzoDistintivo id={p.dibujo} /></div>}
+      {escena ? <Escena id={p.dibujo} /> : <Arte dibujo={p.dibujo} foto={p.foto} fotoTexto={p.fotoTexto} encuadre={p.encuadre} conFoto={voltea} />}
       {p.estado ? <span className="k-estado">{p.estado}</span> : null}
+      {voltea ? <BotonFotos /> : null}
     </div>
   );
 }
 
-export type ColeccionItem = { dibujo: string; titulo: string; texto: string; href: string; estado?: string };
+export type ColeccionItem = { dibujo: string; titulo: string; texto: string; href: string; estado?: string } & ConFoto;
 export type ColeccionProps = BlockProps<{ items: ColeccionItem[]; formato?: "muro" | "fila" }>;
 
-/** Tarjetas con el dibujo vivo de cada experiencia. La tarjeta completa lleva a su página. */
+/** Tarjetas con el dibujo vivo de cada experiencia y su foto por detrás. La tarjeta completa lleva a su página. */
 export function ColeccionBlock(p: ColeccionProps) {
-  const s = getBlockStyle(p);
+  const s = getBlockStyle(p), items = p.items ?? [], voltea = !isEditing(p) && items.some(tieneFoto);
   return (
-    <ul ref={rootRef(p) as never} className={`k-coleccion k-coleccion--${p.formato ?? "muro"} ${s.className}`} {...s.attrs}>
-      {(p.items ?? []).map((i, k) => (
-        <li key={k} className="k-tarjeta" data-toca style={{ "--i": k } as CSSProperties}>
-          <div className="k-arte"><Marca id={i.dibujo} /><LienzoDistintivo id={i.dibujo} /></div>
-          <div className="k-tarjeta-letra">
-            {i.estado ? <span className="k-estado">{i.estado}</span> : null}
-            <h3>{i.href && !isEditing(p) ? <a {...linkProps(i.href)}>{i.titulo}</a> : i.titulo}</h3>
-            {i.texto ? <p>{i.texto}</p> : null}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div ref={rootRef(p)} className={`k-muestra ${s.className}`} {...s.attrs}>
+      <StyleTag css={s.css} />
+      {voltea ? <BotonFotos /> : null}
+      <ul className={`k-coleccion k-coleccion--${p.formato ?? "muro"}`}>
+        {items.map((i, k) => (
+          <li key={k} className="k-tarjeta" data-toca style={{ "--i": k } as CSSProperties}>
+            <Arte dibujo={i.dibujo} foto={i.foto} fotoTexto={i.fotoTexto} encuadre={i.encuadre} conFoto={voltea} />
+            <div className="k-tarjeta-letra">
+              {i.estado ? <span className="k-estado">{i.estado}</span> : null}
+              <h3>{i.href && !isEditing(p) ? <a {...linkProps(i.href)}>{i.titulo}</a> : i.titulo}</h3>
+              {i.texto ? <p>{i.texto}</p> : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -10,7 +10,7 @@ import type { ButtonColors } from "../blocks/content";
 import type { ComponentNode } from "@/lib/serialization/page-data";
 import { BLOCKS, type BlockType } from "../schema";
 import { REGISTRY } from "../registry";
-import { DIBUJOS_OPCIONES, DISTINTIVOS_OPCIONES, ESCENAS_FRANJA, TONOS } from "@/kinemo/bloques";
+import { DIBUJOS_OPCIONES, DISTINTIVOS_OPCIONES, ENCUADRES, ESCENAS_FRANJA, TONOS } from "@/kinemo/bloques";
 import { ICON_OPTIONS } from "../icons";
 import { RenderNode } from "../render/PageRenderer";
 import { LandingShell, type PageLayoutOverrides } from "../site/LandingShell";
@@ -66,6 +66,13 @@ const toggle = (label: string): AnyField => ({
   ],
 });
 const select = (label: string, options: [string, string][]): AnyField => ({ type: "select", label, options: options.map(([value, l]) => ({ value, label: l })) });
+
+/** KINEMO: la foto que aparece al voltear un dibujo. */
+const FOTO_VOLTEO: Record<string, AnyField> = {
+  foto: mediaField("Foto al voltear (opcional)"),
+  fotoTexto: text("Texto sobre la foto: el evento donde se tomó. Vacío: «Imagen de referencia»"),
+  encuadre: select("Encuadre de la foto", ENCUADRES),
+};
 
 const BTN_VARIANTS: [string, string][] = [
   ["primary", "Primario (tema)"],
@@ -236,16 +243,16 @@ export const puckConfig: Config = {
       defaultProps: { content: [], tono: "blanco", escena: "ninguna", borde: false, cantidad: 0, layout: {}, appearance: {} },
     }),
     Distintivo: block("Distintivo", {
-      fields: { dibujo: select("Dibujo", DIBUJOS_OPCIONES), estado: text("Aviso (p. ej. Desde febrero de 2027)"), layout: layoutField(BOX), appearance: appearanceField(["advanced"]) },
-      defaultProps: { dibujo: "robot-pintor", estado: "", layout: {}, appearance: {} },
+      fields: { dibujo: select("Dibujo", DIBUJOS_OPCIONES), estado: text("Aviso (p. ej. Desde febrero de 2027)"), ...FOTO_VOLTEO, layout: layoutField(BOX), appearance: appearanceField(["advanced"]) },
+      defaultProps: { dibujo: "robot-pintor", estado: "", foto: null, fotoTexto: "", encuadre: "centro", layout: {}, appearance: {} },
     }),
     Coleccion: block("Coleccion", {
       fields: {
         items: {
           type: "array",
           label: "Tarjetas",
-          arrayFields: { dibujo: select("Dibujo", DISTINTIVOS_OPCIONES), titulo: text("Título"), texto: textarea("Texto"), href: text("Enlace"), estado: text("Aviso (opcional)") },
-          defaultItemProps: { dibujo: "robot-pintor", titulo: "Experiencia", texto: "", href: "", estado: "" },
+          arrayFields: { dibujo: select("Dibujo", DISTINTIVOS_OPCIONES), titulo: text("Título"), texto: textarea("Texto"), href: text("Enlace"), estado: text("Aviso (opcional)"), ...FOTO_VOLTEO },
+          defaultItemProps: { dibujo: "robot-pintor", titulo: "Experiencia", texto: "", href: "", estado: "", foto: null, fotoTexto: "", encuadre: "centro" },
           getItemSummary: (i: { titulo?: string }) => i.titulo || "Tarjeta",
         } as AnyField,
         formato: select("Formato", [["muro", "Muro (tarjetas de distinto tamaño)"], ["fila", "Fila"]]),
