@@ -105,14 +105,14 @@
 .k-caras { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.5, .05, .2, 1); }
 .k-volteo[data-reves] .k-caras { transform: rotateY(180deg); }
 .k-cara { position: absolute; inset: 0; margin: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.k-reves { transform: rotateY(180deg); inset: 5% 0 14%; }
+.k-reves { transform: rotateY(180deg); inset: 4% 0; }
 .k-foto { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: clamp(18px, 2vw, 32px); background: var(--alba); }
 .k-foto--arriba { object-position: 50% 15%; } .k-foto--abajo { object-position: 50% 78%; }
 .k-reves figcaption { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 6px 12px; border-radius: 999px; background: #fff; color: var(--azul); font-size: .88rem; font-weight: 600; line-height: 1.25; }
 .k-fotos { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 4px; border: 0; background: none; color: var(--tinta); font: inherit; font-size: .98rem; font-weight: 600; cursor: pointer; visibility: hidden; }
 .k-fotos[data-listo] { visibility: visible; } .k-fotos svg { fill: currentColor; }
 .k-fotos:hover { text-decoration: underline; text-underline-offset: 4px; } .k-fotos:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; border-radius: 8px; }
-.k-distintivo > .k-fotos { position: absolute; right: 0; bottom: -6px; }
+.k-distintivo > .k-fotos { display: flex; margin: 4px 0 0 auto; }
 .k-muestra { width: 100%; } .k-muestra > .k-fotos { display: flex; margin: 0 0 6px auto; }
 .k-tarjeta .k-reves { inset: 10px 10px 20px; } .k-tarjeta .k-foto { border-radius: clamp(12px, 1.4vw, 24px); }
 @media (prefers-reduced-motion: reduce) { .k-caras { transition: none; } }

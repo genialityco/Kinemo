@@ -484,7 +484,9 @@ export const IMAGENES_2027: { id: string; ruta: string; alt: string; referencia?
   { id: "exp-cadena-escenario", ruta: "/kinemo/exp-cadena-escenario.jpg", alt: "Un auditorio juega con las personas del escenario tomadas de la mano y el avance en la pantalla", referencia: true },
   { id: "exp-arena", ruta: "/kinemo/exp-arena.jpg", alt: "Un grupo juega desde el celular frente a una pantalla grande", referencia: true },
   { id: "exp-totems", ruta: "/kinemo/exp-totems.jpg", alt: "Asistentes de una feria juegan en tótems táctiles", referencia: true },
-  ...["mininovelas", "minitejo", ...["pulso", "cero", "barco", "sin-soltar", "apunta", "reaccion"].map((x) => `arena-${x}`), ...["lucky-grab", "concentrese", "tuberias", "reaccion"].map((x) => `totem-${x}`)]
+  { id: "exp-mininovelas", ruta: "/kinemo/exp-mininovelas.jpg", alt: "Dos personas se ríen frente a una pantalla vertical con una escena de telenovela", referencia: true },
+  { id: "exp-minitejo", ruta: "/kinemo/exp-minitejo.jpg", alt: "Cancha compacta de minitejo con una pantalla de puntaje", referencia: true },
+  ...[...["pulso", "cero", "barco", "sin-soltar", "apunta", "reaccion"].map((x) => `arena-${x}`), ...["lucky-grab", "concentrese", "tuberias", "reaccion"].map((x) => `totem-${x}`)]
     .map((x) => ({ id: `exp-${x}`, ruta: `/kinemo/exp-${x}.jpg`, alt: REFERENCIA, referencia: true })),
   ...["imagenes", "pistas", "numeros", "mezclado"].map((x) => ({ id: `carton-${x}`, ruta: `/bingos/carton-${x}.jpg`, alt: `Cartón de bingo: ${x}` })),
   { id: IMAGEN_COMPARTIR, ruta: "/kinemo/2027/compartir.jpg", alt: "Una niña abre los brazos y el viento le lleva la bufanda. Lo que se vive con el cuerpo no se olvida" },
