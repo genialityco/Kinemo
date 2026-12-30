@@ -63,7 +63,8 @@ const fotoDe = (m: MediaMap, id: string) => {
 // Las diez experiencias
 // ---------------------------------------------------------------------------------------
 type Ficha = {
-  slug: string; nombre: string; tarjeta: string; familia: Familia["id"]; estado?: string; tono: Tono;
+  /** `google` es la descripción que muestra el buscador; `busqueda`, lo que la gente escribe cuando el nombre solo no lo dice. */
+  slug: string; nombre: string; tarjeta: string; google: string; busqueda?: string; familia: Familia["id"]; estado?: string; tono: Tono;
   titulo: string; relato: string[]; lleva: string; ideal: string; nota?: string; imagen?: { id: string; alt: string; caption: string };
   juegos?: { titulo: string; texto: string; items: { titulo: string; texto: string; imagen?: string }[] };
 };
@@ -71,6 +72,7 @@ type Ficha = {
 export const FICHAS: Ficha[] = [
   {
     slug: "robot-pintor", nombre: "Robot pintor", familia: "presenciales", tono: "alba",
+    google: "Un brazo robótico dibuja el retrato de cada asistente en tres minutos y en un metro cuadrado. Para homenajes, cenas de gala y activaciones en Colombia.",
     tarjeta: "Usted posa unos segundos y un brazo robótico dibuja su retrato, trazo a trazo, frente a todos.",
     titulo: "Un retrato que se dibuja frente a todos",
     relato: [
@@ -81,6 +83,7 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "photobooth-ia-movil", nombre: "Photobooth IA móvil", familia: "presenciales", tono: "azul",
+    google: "Photobooth con inteligencia artificial que recorre el evento, sin espacio fijo. La foto llega por código QR. Para ferias, congresos y activaciones de marca.",
     tarjeta: "Nuestro equipo recorre el evento con una pantalla. La gente se toma la foto donde está y la inteligencia artificial la convierte en un personaje.",
     titulo: "La foto se toma donde está la gente",
     relato: [
@@ -92,6 +95,8 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "photo-wall-interactivo", nombre: "Photo Wall", familia: "presenciales", tono: "naranja", estado: FEBRERO,
+    busqueda: "Photo Wall interactivo para eventos",
+    google: "Una escena ilustrada en la que aparecen todos los asistentes de su evento, con versión festiva o formal. Disponible desde febrero de 2027.",
     tarjeta: "Todos aparecen en una misma escena ilustrada, y parte del juego es encontrarse.",
     titulo: "Una escena con todos los asistentes",
     relato: [
@@ -103,7 +108,8 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "cara-impresa-en-oblea", nombre: "Cara impresa en oblea", familia: "presenciales", tono: "alba",
-    tarjeta: "La foto de cada persona, impresa en una oblea con tintas comestibles.",
+    google: "La foto de cada asistente, impresa en un minuto sobre una oblea con tintas comestibles y con su marca en el borde. Para recesos, stands y activaciones.",
+    tarjeta: "La foto de cada persona, impresa en un minuto sobre una oblea con tintas comestibles. El borde puede llevar su marca.",
     titulo: "Un recuerdo que también se puede comer",
     relato: [
       "La persona se toma la foto y, un minuto después, recibe su cara impresa en una oblea con tintas comestibles.",
@@ -113,6 +119,7 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "mininovelas-con-ia", nombre: "Mininovelas con IA", familia: "presenciales", tono: "noche", estado: FEBRERO,
+    google: "Cada invitado protagoniza una escena de telenovela creada con inteligencia artificial, con un guion para su evento. Disponible desde febrero de 2027.",
     tarjeta: "Usted actúa treinta segundos frente a la cámara y la inteligencia artificial crea una escena de telenovela en la que es protagonista.",
     titulo: "Una telenovela con sus invitados",
     relato: [
@@ -124,6 +131,7 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "minitejo-con-mecha-digital", nombre: "Minitejo con mecha digital", familia: "digitales", tono: "naranja",
+    google: "Minitejo sin pólvora para stands y ferias, en dos por cuatro metros, con luz, sonido y tabla de puntajes del día. Un juego colombiano para su evento.",
     tarjeta: "El tejo de siempre, en un tamaño que cabe en un stand y sin pólvora. Cuando alguien acierta, la pantalla lo celebra con luz y sonido.",
     titulo: "El tejo, en el espacio de un stand",
     relato: [
@@ -135,7 +143,9 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "cadena-humana", nombre: "El toque", familia: "presenciales", tono: "azul",
-    tarjeta: "Un personaje avanza cuando las personas se dan la mano. Mientras más participan, más lejos llega.",
+    busqueda: "El toque, juego de integración para eventos",
+    google: "Juego de integración en el que un personaje avanza cuando los asistentes se dan la mano. Para jornadas de integración, congresos y auditorios completos.",
+    tarjeta: "Un juego de integración en el que un personaje avanza cuando las personas se dan la mano. Mientras más participan, más lejos llega.",
     titulo: "Un juego para acercar a las personas",
     relato: [
       "En la pantalla hay un personaje. Cuando dos personas ponen la mano en los sensores y chocan las palmas, el personaje salta.",
@@ -145,6 +155,8 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "arena-de-interacciones", nombre: "Arena con el celular", familia: "digitales", tono: "naranja", estado: FEBRERO,
+    busqueda: "Arena, juegos para eventos con el celular",
+    google: "Juegos para eventos que se controlan desde el celular, por equipos o de forma individual, con tabla de posiciones. Disponible desde febrero de 2027.",
     tarjeta: "Cada persona usa su celular como control y todos juegan al tiempo en la pantalla grande, en rondas cortas.",
     titulo: "Todos juegan desde su celular",
     relato: [
@@ -167,7 +179,8 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "totems-touch", nombre: "Tótems táctiles", familia: "digitales", tono: "alba",
-    tarjeta: "Juegos de un minuto para los recesos, la recepción y los momentos de espera.",
+    google: "Tótems táctiles con juegos de uno a dos minutos y la imagen de su marca. Para stands de feria, recepciones y recesos de congresos en Colombia.",
+    tarjeta: "Una pantalla táctil con cuatro juegos cortos y la tabla de puntajes del día. Sirve para un stand, la recepción o los recesos.",
     titulo: "Juegos cortos para los recesos",
     relato: [
       "En los recesos la gente suele tener unos minutos libres. El tótem le permite jugar una partida de un minuto y volver a la charla.",
@@ -186,6 +199,8 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "medusas-de-luz", nombre: "Medusas de luz", familia: "dinamicas", tono: "noche", estado: FEBRERO,
+    busqueda: "Medusas de luz, instalación para eventos",
+    google: "Instalación de medusas de luz que flotan sobre el salón y guardan mensajes de los asistentes. Para cenas de gala y congresos, desde febrero de 2027.",
     tarjeta: "Flotan sobre el salón y guardan mensajes. Al tocar una, se enciende y le entrega lo que otra persona escribió.",
     titulo: "Alguien dejó un mensaje para usted",
     relato: [
@@ -199,31 +214,46 @@ export const FICHAS: Ficha[] = [
 
 type Tarjeta = { dibujo: string; titulo: string; texto: string; href: string; estado: string };
 const tarjetaDe = (f: Ficha): Tarjeta => ({ dibujo: f.slug, titulo: f.nombre, texto: f.tarjeta, href: `/${f.slug}`, estado: f.estado ?? "" });
-const BINGO = { dibujo: "bingo", titulo: "Bingo", texto: "Con cartones impresos o en el celular, con números, fotos, palabras o pistas. El sistema confirma en el momento quién ganó.", href: "/bingo", estado: "" };
-const PHOTOBOOTH = { dibujo: "photobooth", titulo: "Photobooth", texto: "Cabina de fotos, plataforma 360 y espejo mágico, con los colores y el nombre de su evento.", href: "/photobooth", estado: "" };
+const BINGO = { dibujo: "bingo", titulo: "Bingo", texto: "Presencial, virtual o híbrido, con cartones impresos o en el celular. Puede llevar números, fotos de su equipo, palabras o pistas.", href: "/bingo", estado: "" };
+const PHOTOBOOTH = { dibujo: "photobooth", titulo: "Photobooth", texto: "Cabina de fotos, plataforma 360 y espejo mágico para celebraciones, ferias y lanzamientos, con los colores y el nombre de su evento.", href: "/photobooth", estado: "" };
 const coleccion = (m: MediaMap, items: Tarjeta[], formato: "muro" | "fila" = "muro") => n("Coleccion", { items: items.map((i) => ({ ...i, ...fotoDe(m, i.dibujo) })), formato, layout: {}, appearance: {} });
 
 // ---------------------------------------------------------------------------------------
 // Portada
 // ---------------------------------------------------------------------------------------
+/** Las ocasiones por las que la gente busca un juego o una activación, y qué le sirve en cada una. */
+const OCASIONES = [
+  { title: "Ferias y congresos", text: "Tótems táctiles y minitejo para que la gente se detenga en el stand, y la cara impresa en oblea para los recesos.", linkLabel: "Ver los juegos", href: "/juegos-y-experiencias-digitales" },
+  { title: "Fin de año y aniversarios", text: "Un bingo con la imagen de la empresa, photobooth para los grupos y el robot pintor para un homenaje o la cena.", linkLabel: "Ver el bingo", href: "/bingo" },
+  { title: "Día de la familia", text: "Bingo y photobooth, dos experiencias que pueden compartir los niños y los adultos.", linkLabel: "Ver el photobooth", href: "/photobooth" },
+  { title: "Integración de equipos", text: "El toque, que se juega dándose la mano, y retos por equipos para personas que trabajan juntas y casi no conversan.", linkLabel: "Ver las dinámicas", href: "/dinamicas-y-activaciones" },
+  { title: "Lanzamientos y activaciones", text: "Photobooth IA móvil con los estilos de su marca. Nuestro equipo recorre el lugar y toma la foto donde está la gente.", linkLabel: "Ver el Photobooth IA móvil", href: "/photobooth-ia-movil" },
+  { title: "Encuentros virtuales e híbridos", text: "Bingo desde el celular o el computador, con chat y reacciones. Unos pueden jugar en el salón y otros desde su casa.", linkLabel: "Ver cómo funciona", href: "/bingo" },
+];
+
 function portada(m: MediaMap) {
   return pagina("Inicio", [
     franja("blanco", [
-      eyebrow("Experiencias y juegos para eventos"),
+      eyebrow("Juegos y activaciones para eventos"),
       heading("Lo que se vive con el cuerpo no se olvida", "h1"),
-      paragraph("Hay un momento, en los buenos eventos, en que la gente guarda el celular, se ríe con un desconocido y llama a los demás para que vengan a ver. En KINEMO nos dedicamos a crear ese momento."),
+      paragraph("En KINEMO creamos y operamos juegos y experiencias interactivas para ferias, congresos y celebraciones de empresa. Puede ser un robot que dibuja retratos, un bingo con las fotos de su equipo o un juego que avanza cuando la gente se da la mano."),
       buttons([button("Ver las experiencias", "#las-experiencias"), escribirLinea()]),
     ], { escena: "viento" }),
     franja("naranja", [
+      eyebrow("Juegos para eventos empresariales"),
       heading("Los adultos también quieren jugar"),
-      paragraph("Al principio miran de lejos, con el café en la mano. Alguien se anima, los demás se acercan y a los cinco minutos hay fila. Lo hemos visto muchas veces y nos sigue gustando igual."),
+      paragraph("Al principio miran de lejos, con el café en la mano. Por eso escogemos juegos que se entienden con solo ver a otra persona, y en la mayoría cada turno dura entre uno y tres minutos. Así es más fácil animarse en un receso o al pasar por un stand."),
     ], { escena: "golosa", borde: true }),
     franja("blanco", [
-      heading("Experiencias que podemos llevar a su evento"),
+      heading("Diez experiencias interactivas para su evento"),
       coleccion(m, FICHAS.map(tarjetaDe)),
-      paragraph("También llevamos bingo y photobooth."),
-      buttons([linea("Bingo", "/bingo"), linea("Photobooth", "/photobooth")]),
+      paragraph("También llevamos bingo, presencial o virtual, y photobooth con cabina, plataforma 360 o espejo mágico."),
+      buttons([linea("Bingo para eventos", "/bingo"), linea("Photobooth para eventos", "/photobooth")]),
     ], { ancla: "las-experiencias" }),
+    franja("alba", [
+      heading("Ideas según lo que va a celebrar"),
+      cards(m, OCASIONES, { transparent: true }),
+    ], { ancla: "ocasiones" }),
     franja("noche", [
       mitad([
         eyebrow("ANDICOM 2026, Cartagena"),
@@ -233,12 +263,12 @@ function portada(m: MediaMap) {
       ], [foto(m, "2027-andicom", "Una visitante, de espaldas, frente a la pantalla que lleva una anfitriona en ANDICOM 2026")], 52),
     ], { escena: "desfile", borde: true, cantidad: 574 }),
     franja("blanco", [mitad([
-      eyebrow("Para las marcas"), heading("La gente se acerca porque quiere participar"),
-      paragraph("Su marca está presente durante la experiencia y en el recuerdo que cada persona se lleva. Al final le contamos cuántas participaron."),
+      eyebrow("Activaciones de marca"), heading("La gente se acerca porque quiere participar"),
+      paragraph("Su marca puede ir en la pantalla, en las fichas del juego, en el marco de la foto o en el borde de la oblea. La gente la ve mientras juega y también en el recuerdo que se lleva. Al final le contamos cuántas personas participaron."),
     ], [dibujo(m, "cuerda")])]),
     franja("azul", [mitad([
       eyebrow("Para las agencias"), heading("La idea y el cliente son suyos"),
-      paragraph("Sabemos lo importante que es para usted cumplirle a su cliente. Cuidamos los tiempos, mantenemos informado a su equipo y lo acompañamos el día del evento."),
+      paragraph("Adaptamos la experiencia a su concepto y nos encargamos del montaje, la operación y el desmontaje. Sabemos lo importante que es para usted cumplirle a su cliente, así que cuidamos los tiempos y mantenemos informado a su equipo."),
     ], [dibujo(m, "avion")])], { borde: true }),
     franja("blanco", [
       mitad([eyebrow("Cómo empezamos"), heading("Primero, cuéntenos de su gente")], [
@@ -247,10 +277,10 @@ function portada(m: MediaMap) {
       ]),
     ]),
     franja("blanco", [
-      mitad([heading("Detrás está Geniality"), paragraph("KINEMO es la división de experiencias de Geniality. Somos ingenieros, diseñadores y productores, y disfrutamos ver a la gente jugar con lo que creamos."), buttons([linea("Conocer Geniality", GENIALITY)])],
+      mitad([heading("Detrás está Geniality"), paragraph("KINEMO es la división de juegos, dinámicas y activaciones de Geniality. Somos ingenieros, diseñadores y productores, y disfrutamos ver a la gente jugar con lo que creamos."), buttons([linea("Conocer Geniality", GENIALITY)])],
         [heading("También producimos el evento completo"), paragraph("Si necesita apoyo con todo el evento, el equipo de Gen.Lab puede encargarse de la producción."), buttons([linea("Ir a Gen.Lab", GEN_LAB)])]),
     ], { ancla: "respaldo" }),
-    cierre("¿Cuándo es su evento?", "Cuéntenos qué le gustaría que viviera su gente ese día. Nos gustaría conocer su idea y conversar sobre cómo podemos ayudarle a hacerla posible."),
+    cierre("¿Cuándo es su evento?", "Con la fecha, la ciudad y el número de personas le recomendamos una o dos experiencias y le enviamos una propuesta. Si todavía no tiene la idea clara, la pensamos con usted."),
   ]);
 }
 function escribirLinea() { return button("Escribir por WhatsApp", WHATSAPP, { variant: "outline", icon: "whatsapp", iconPosition: "left" }); }
@@ -258,21 +288,39 @@ function escribirLinea() { return button("Escribir por WhatsApp", WHATSAPP, { va
 // ---------------------------------------------------------------------------------------
 // Catálogo y familias
 // ---------------------------------------------------------------------------------------
-type Familia = { id: "digitales" | "presenciales" | "dinamicas"; slug: string; nombre: string; titulo: string; texto: string; seo: string; dibujo: string; tono: Tono; items: Tarjeta[] };
+type Familia = { id: "digitales" | "presenciales" | "dinamicas"; slug: string; nombre: string; titulo: string; texto: string; seo: { title: string; description: string }; dibujo: string; tono: Tono; lista: string; items: Tarjeta[]; extra: { titulo: string; texto: string } };
 const de = (...slugs: string[]) => slugs.map((s) => tarjetaDe(FICHAS.find((f) => f.slug === s)!));
 /** Se conservan las direcciones: ya están en Google. */
 export const FAMILIAS: Familia[] = [
-  { id: "digitales", slug: "juegos-y-experiencias-digitales", nombre: "Juegos y concursos", titulo: "Juegos para competir y divertirse", texto: "Son juegos cortos y fáciles de entender. Se pueden montar en un stand, en la pantalla del auditorio o en el celular de cada persona.", seo: "Bingo, minitejo, tótems táctiles y juegos con el celular para eventos de empresas, colegios y familias en Colombia.", dibujo: "arena-de-interacciones", tono: "naranja", items: [BINGO, ...de("minitejo-con-mecha-digital", "totems-touch", "arena-de-interacciones")] },
-  { id: "presenciales", slug: "experiencias-presenciales", nombre: "Experiencias presenciales", titulo: "Experiencias para compartir en persona", texto: "Son experiencias en las que la gente participa de cerca, como un retrato dibujado por un robot o un juego que funciona cuando varios se dan la mano. En la mayoría, cada persona se lleva un recuerdo.", seo: "Robot pintor, photobooth con IA, cara impresa en oblea y más experiencias presenciales para eventos y marcas en Colombia.", dibujo: "photobooth-ia-movil", tono: "azul", items: [...de("robot-pintor", "photobooth-ia-movil", "cara-impresa-en-oblea", "cadena-humana"), PHOTOBOOTH, ...de("photo-wall-interactivo", "mininovelas-con-ia")] },
-  { id: "dinamicas", slug: "dinamicas-y-activaciones", nombre: "Dinámicas para integrar", titulo: "Actividades para que la gente se conozca", texto: "A veces las personas llevan años en la misma empresa y casi no han conversado. Estas dinámicas les dan un motivo para acercarse y hacer algo juntas.", seo: "Dinámicas para integrar equipos y experiencias colectivas para empresas, colegios y familias en Colombia.", dibujo: "cadena-humana", tono: "alba", items: de("cadena-humana", "medusas-de-luz", "arena-de-interacciones", "photo-wall-interactivo") },
+  {
+    id: "digitales", slug: "juegos-y-experiencias-digitales", nombre: "Juegos y concursos", titulo: "Juegos y concursos para eventos",
+    texto: "Sirven para romper el hielo, animar una celebración de empresa o atraer visitantes a un stand. Unos se juegan con cartones o con una cancha de verdad, y otros en una pantalla táctil o desde el celular.",
+    seo: { title: "Juegos para eventos empresariales: bingo y concursos · KINEMO", description: "Bingo, minitejo, tótems táctiles, trivias y juegos con el celular para eventos de empresas, colegios y familias. El bingo también es virtual e híbrido." },
+    dibujo: "arena-de-interacciones", tono: "naranja", lista: "Los juegos que puede llevar", items: [BINGO, ...de("minitejo-con-mecha-digital", "totems-touch", "arena-de-interacciones")],
+    extra: { titulo: "Loterías, trivias y Genio Millonario", texto: "Son concursos para poner a prueba lo que la gente sabe de un tema, de un producto o de su propia empresa. Se pueden jugar en la pantalla del auditorio o con una persona que los conduce, y las preguntas salen de los temas que usted escoja." },
+  },
+  {
+    id: "presenciales", slug: "experiencias-presenciales", nombre: "Experiencias presenciales", titulo: "Activaciones y experiencias presenciales",
+    texto: "Un retrato dibujado por un robot, una foto impresa en una oblea, un juego que funciona cuando varios se dan la mano. Se montan en un stand, en la recepción o en la zona de recesos, y en la mayoría cada persona se lleva un recuerdo.",
+    seo: { title: "Activaciones y experiencias presenciales para eventos · KINEMO", description: "Robot pintor, photobooth con IA, cabina de fotos, espejo mágico y cara impresa en oblea para ferias, congresos y celebraciones de empresa en Colombia." },
+    dibujo: "photobooth-ia-movil", tono: "azul", lista: "Fotos, retratos y juegos en persona", items: [...de("robot-pintor", "photobooth-ia-movil", "cara-impresa-en-oblea", "cadena-humana"), PHOTOBOOTH, ...de("photo-wall-interactivo", "mininovelas-con-ia")],
+    extra: { titulo: "Cuánto espacio se necesita", texto: "El robot pintor cabe en un metro por un metro. La oblea necesita dos por dos y las mininovelas, tres por tres. El Photobooth IA móvil no ocupa un lugar fijo, porque nuestro equipo recorre el evento con la pantalla." },
+  },
+  {
+    id: "dinamicas", slug: "dinamicas-y-activaciones", nombre: "Dinámicas para integrar", titulo: "Dinámicas de integración para empresas y colegios",
+    texto: "A veces las personas llevan años en la misma empresa y casi no han conversado. Estas dinámicas les dan un motivo para acercarse, en una jornada de integración, una capacitación, una inducción o el día de la familia.",
+    seo: { title: "Dinámicas de integración empresarial · KINEMO", description: "Dinámicas y juegos de integración para empresas, colegios y familias en Colombia: jornadas de bienestar, capacitaciones, inducciones y día de la familia." },
+    dibujo: "cadena-humana", tono: "alba", lista: "Dinámicas para romper el hielo", items: de("cadena-humana", "medusas-de-luz", "arena-de-interacciones", "photo-wall-interactivo"),
+    extra: { titulo: "Retos por equipos", texto: "También preparamos retos guiados para trabajar en equipo, con grupos pequeños o grandes. Cuéntenos cuántos son, qué edades tienen y si ya se conocen, y adaptamos la actividad a ellos." },
+  },
 ];
 const botonesFamilias = (activa?: string) => buttons(FAMILIAS.filter((f) => f.id !== activa).map((f) => linea(f.nombre, `/${f.slug}`)));
 
 function catalogo(m: MediaMap) {
   return pagina("Experiencias", [
     franja("naranja", [mitad([
-      eyebrow("Todas las experiencias"), heading("Experiencias para su evento", "h1"),
-      paragraph("Puede llevar una sola o combinar varias. En cada página encontrará el tiempo por persona, el espacio que se necesita y lo que la gente se lleva."), botonesFamilias(),
+      eyebrow("Todas las experiencias"), heading("Experiencias interactivas para eventos", "h1"),
+      paragraph("Puede llevar una sola, como el robot pintor en una cena de gala, o combinar varias para los recesos y la muestra comercial. En cada página encontrará el tiempo por persona, el espacio que se necesita y lo que la gente se lleva."), botonesFamilias(),
     ], [dibujo(m, "medusas-de-luz")], 56)]),
     franja("blanco", [heading("Conozca las diez experiencias"), coleccion(m, FICHAS.map(tarjetaDe))], { borde: true }),
     franja("alba", [heading("También llevamos bingo y photobooth"), coleccion(m, [BINGO, PHOTOBOOTH], "fila")]),
@@ -283,7 +331,9 @@ function catalogo(m: MediaMap) {
 function familia(m: MediaMap, f: Familia) {
   return pagina(f.nombre, [
     franja(f.tono, [mitad([eyebrow(f.nombre), heading(f.titulo, "h1"), paragraph(f.texto), buttons([escribir()])], [dibujo(m, f.dibujo)], 56)]),
-    franja("blanco", [coleccion(m, f.items), heading("¿Busca otra cosa?", "h3"), botonesFamilias(f.id)], { borde: true }),
+    franja("blanco", [heading(f.lista), coleccion(m, f.items)], { borde: true }),
+    franja("alba", [mitad([heading(f.extra.titulo)], [paragraph(f.extra.texto), buttons([linea("Pedir una propuesta", "/contacto")])])]),
+    franja("blanco", [heading("Otras experiencias para eventos", "h3"), botonesFamilias(f.id)]),
     cierre(),
   ]);
 }
@@ -337,14 +387,22 @@ function ficha(m: MediaMap, f: Ficha) {
 function nosotros(m: MediaMap) {
   return pagina("Nosotros", [
     franja("naranja", [mitad([
-      eyebrow("Nosotros"), heading("Nos gusta ver cuando alguien deja de mirar y empieza a participar", "h1"),
-      paragraph("Puede ser una gerente que celebra porque ganó una ronda, o un auditorio entero que se da la mano para que un personaje avance."),
+      eyebrow("Nosotros"), heading("Creamos juegos y experiencias para eventos", "h1"),
+      paragraph("Nos gusta ver cuando alguien deja de mirar y empieza a participar. Puede ser una gerente que celebra porque ganó una ronda, o un auditorio entero que se da la mano para que un personaje avance."),
     ], [dibujo(m, "cadena-humana")], 60)]),
-    franja("blanco", [mitad([heading("Creamos juegos y experiencias para eventos")], [
-      paragraph("KINEMO es la división de experiencias de Geniality. Somos un equipo de ingenieros, diseñadores y productores, y nos gusta ver a la gente disfrutar lo que creamos."),
+    franja("blanco", [mitad([heading("Las creamos, las adaptamos y las operamos")], [
+      paragraph("KINEMO es la división de Geniality dedicada a los juegos, las dinámicas y las activaciones para eventos. Somos un equipo de ingenieros, diseñadores y productores."),
       paragraph("El día del evento llegamos antes, dejamos todo funcionando y nos quedamos hasta el final. Después le contamos cuántas personas participaron."),
       buttons([linea("Conocer Geniality", GENIALITY), linea("Ver las experiencias", "/experiencias")]),
     ])], { borde: true }),
+    franja("alba", [
+      heading("Para quién trabajamos"),
+      cards(m, [
+        { title: "Empresas", text: "Áreas de talento humano, bienestar y comunicaciones que preparan una celebración, una capacitación o una jornada de integración." },
+        { title: "Marcas y agencias", text: "Equipos de mercadeo, agencias y organizadores que quieren una activación para una feria, un congreso o un lanzamiento." },
+        { title: "Colegios y familias", text: "Actividades escolares y encuentros familiares, sobre todo con bingo y photobooth." },
+      ], { transparent: true }),
+    ]),
     cierre(),
   ]);
 }
@@ -352,21 +410,21 @@ function nosotros(m: MediaMap) {
 function bingo(m: MediaMap) {
   return pagina("Bingo", [
     franja("naranja", [mitad([
-      eyebrow("Juegos y concursos"), heading("Bingo para eventos", "h1"),
-      paragraph("El bingo es un juego que casi todos conocen y que puede compartir gente de distintas edades. Lo llevamos a su empresa, su colegio o su familia, con la imagen de su evento."),
+      eyebrow("Juegos y concursos"), heading("Bingo para empresas, colegios y familias", "h1"),
+      paragraph("Casi todos saben jugarlo y lo pueden compartir personas de distintas edades. Lo preparamos para el cierre o el inicio de año, una jornada de integración, una actividad del colegio o un encuentro familiar."),
       buttons([escribir("Quiero un bingo"), linea("Ver los bingos especiales", "/bingos-especiales")]),
     ], [dibujo(m, "bingo")], 54)]),
     franja("blanco", [mitad([
       heading("Un cartón con la imagen de su evento"),
       paragraph("Puede llevar sus colores, su logo y una foto de fondo. También se puede personalizar la marca con la que se tacha cada casilla."),
-      paragraph("Usted escoge el tamaño del cartón y la figura con la que se gana: una letra, una columna, cuatro cubos o un solo punto. Eso permite ajustar la duración del juego."),
+      paragraph("Usted escoge el tamaño del cartón y la figura con la que se gana: una letra de su empresa, una columna, cuatro cubos o un solo punto. Así el juego se ajusta al tiempo que tiene y a los premios que va a entregar."),
     ], [foto(m, "carton-imagenes", "Cartón de bingo personalizado con ilustraciones")], 58)], { borde: true }),
     franja("alba", [
-      heading("En el mismo lugar o a distancia"),
+      heading("Bingo presencial, virtual o híbrido"),
       cards(m, [
-        { title: "En el salón", text: "Con cartones impresos o con el celular, después de escanear un código QR. La balotera se proyecta en la pantalla." },
-        { title: "A distancia", text: "Los participantes reciben un enlace por WhatsApp o por correo, se registran y juegan desde el celular o el computador, con chat y reacciones." },
-        { title: "En los dos formatos", text: "Unas personas juegan en el salón y otras desde su casa, en la misma partida y con las mismas balotas." },
+        { title: "Presencial", text: "Con cartones impresos o con el celular, después de escanear un código QR. La balotera se proyecta en la pantalla." },
+        { title: "Virtual", text: "Los participantes reciben un enlace por WhatsApp o por correo, se registran y juegan desde el celular o el computador, con chat y reacciones." },
+        { title: "Híbrido", text: "Unas personas juegan en el salón y otras desde su casa, en la misma partida y con las mismas balotas." },
       ], { transparent: true }),
     ]),
     franja("azul", [mitad([
@@ -375,7 +433,7 @@ function bingo(m: MediaMap) {
       buttons([escribir("Preguntar por una fecha")]),
     ], [foto(m, "carton-numeros", "Cartón de bingo con números")], 58)], { borde: true }),
     franja("blanco", [heading("Combina bien con"), coleccion(m, de("minitejo-con-mecha-digital", "totems-touch", "photobooth-ia-movil"), "fila")]),
-    cierre("Conversemos sobre su bingo", "Cuéntenos la fecha, cuántas personas juegan y si estarán en el mismo lugar. Con eso le enviamos una propuesta."),
+    cierre("Conversemos sobre su bingo", "Cuéntenos la fecha, cuántas personas juegan más o menos y si será presencial, virtual o híbrido. Con eso le enviamos una propuesta."),
   ]);
 }
 
@@ -383,14 +441,14 @@ function bingosEspeciales(m: MediaMap) {
   const modo = (titulo: string, textos: string[], id: string, alt: string, tono: Tono, borde = false) => franja(tono, [mitad([heading(titulo), ...textos.map((t) => paragraph(t))], [foto(m, id, alt)], 58)], { borde });
   return pagina("Bingos especiales", [
     franja("alba", [mitad([
-      eyebrow("Juegos y concursos"), heading("Bingos especiales", "h1"),
-      paragraph("El cartón puede llevar fotos de su equipo, imágenes de sus productos o preguntas sobre un tema. Lo preparamos con el material que usted nos comparta."),
+      eyebrow("Juegos y concursos"), heading("Bingos especiales con fotos, pistas y palabras", "h1"),
+      paragraph("El cartón puede llevar las fotos de su equipo, sus productos o las respuestas de una capacitación. Usted nos comparte el material y nosotros armamos los cartones, impresos o para el celular."),
       buttons([escribir("Quiero un bingo especial"), linea("Ver el bingo para eventos", "/bingo")]),
     ], [dibujo(m, "bingo")], 54)]),
-    modo("Con imágenes", ["Se juega como una lotería, con las fotos o las ilustraciones que usted escoja."], "carton-imagenes", "Cartón de bingo con ilustraciones", "blanco"),
-    modo("Con pistas", ["Quien dirige hace una pregunta y la respuesta está en el cartón. Es una buena forma de repasar los temas de una capacitación."], "carton-pistas", "Cartón de bingo con pistas y una pregunta de química", "azul", true),
-    modo("Con números", ["Es el bingo tradicional, con balotera digital. Usted decide cuántas balotas hay y qué tan rápido salen."], "carton-numeros", "Cartón de bingo con números", "blanco"),
-    modo("Mezclado", ["Números, palabras e imágenes en el mismo cartón, para quienes quieren un juego más variado."], "carton-mezclado", "Cartón de bingo con números y emojis", "naranja", true),
+    modo("Bingo con imágenes", ["Se juega como una lotería, con las fotos o las ilustraciones que usted escoja."], "carton-imagenes", "Cartón de bingo con ilustraciones", "blanco"),
+    modo("Bingo con pistas", ["Quien dirige hace una pregunta y la respuesta está en el cartón. Es una buena forma de repasar los temas de una capacitación."], "carton-pistas", "Cartón de bingo con pistas y una pregunta de química", "azul", true),
+    modo("Bingo con números", ["Es el bingo tradicional, con balotera digital. Usted decide cuántas balotas hay y qué tan rápido salen."], "carton-numeros", "Cartón de bingo con números", "blanco"),
+    modo("Bingo mezclado", ["Números, palabras e imágenes en el mismo cartón, para quienes quieren un juego más variado."], "carton-mezclado", "Cartón de bingo con números y emojis", "naranja", true),
     cierre("¿Qué le gustaría poner en el cartón?", "Envíenos las ideas, las fotos o las preguntas, y preparamos los cartones con usted."),
   ]);
 }
@@ -399,7 +457,7 @@ function photobooth(m: MediaMap) {
   return pagina("Photobooth", [
     franja("azul", [mitad([
       eyebrow("Experiencias presenciales"), heading("Photobooth para eventos", "h1"),
-      paragraph("Las fotos son una manera sencilla de reunir a la gente y de que cada persona se lleve un recuerdo. Podemos llevar uno o varios formatos, todos con la imagen de su evento."),
+      paragraph("Para fiestas de empresa, ferias, lanzamientos y celebraciones familiares. La gente se junta, posa y se lleva la foto impresa o en el celular, con los colores y el nombre de su evento."),
       buttons([escribir("Quiero un photobooth"), linea("Ver el Photobooth IA móvil", "/photobooth-ia-movil")]),
     ], [dibujo(m, "photobooth")], 54)]),
     franja("blanco", [
@@ -413,7 +471,7 @@ function photobooth(m: MediaMap) {
     ], { borde: true }),
     franja("alba", [mitad([
       heading("Un recuerdo con la imagen de su evento"),
-      paragraph("Las fotos van con los colores y el nombre de su evento, para que la gente las conserve o las comparta."),
+      paragraph("Antes del evento preparamos los marcos con sus colores, su nombre y su logo. Si es una activación de marca, el Photobooth IA móvil también puede usar estilos creados para esa marca."),
     ], [foto(m, "2027-andicom", "Una visitante, de espaldas, frente a la pantalla que lleva una anfitriona en ANDICOM 2026", "El Photobooth IA móvil en ANDICOM 2026, en Cartagena.")], 50)]),
     franja("blanco", [heading("Combina bien con"), coleccion(m, de("robot-pintor", "cara-impresa-en-oblea", "cadena-humana"), "fila")]),
     cierre(),
@@ -426,7 +484,7 @@ function contacto() {
     franja("naranja", [row([
       column([
         eyebrow("Contacto"), heading("Hablemos de su evento", "h1"),
-        paragraph("Nos gustaría saber cuántos son, qué celebran y cómo es el lugar. Si todavía no tiene todo definido, escríbanos y lo pensamos juntos."),
+        paragraph("Cuéntenos qué va a celebrar, a quiénes quiere reunir, la fecha y cómo es el lugar. Le ayudamos a escoger la experiencia según su público, el espacio y el presupuesto. Si todavía no tiene todo definido, lo pensamos juntos."),
         buttons([button(`WhatsApp ${TELEFONO}`, WHATSAPP, { icon: "whatsapp", iconPosition: "left" })]),
         paragraph("Estamos en Bogotá y también viajamos a otras ciudades."),
       ], { desktop: { width: "46%" } }),
@@ -452,25 +510,30 @@ function contacto() {
 // Sitio
 // ---------------------------------------------------------------------------------------
 export const SEO_INICIO = {
-  title: "KINEMO: experiencias y juegos interactivos para eventos",
-  description: "Robot pintor, photobooth con IA, juegos con el celular y más experiencias para eventos y marcas en Colombia. Una división de Geniality.",
+  title: "KINEMO: juegos y activaciones para eventos empresariales",
+  description: "Juegos, bingo, photobooth con IA y robot pintor para ferias, congresos y celebraciones de empresa en Colombia. Creados y operados por Geniality.",
 };
 export type Pagina2027 = { slug: string; nombre: string; seo: { title: string; description: string }; datos: (m: MediaMap) => PageData };
 
 export const PAGINAS_2027: Pagina2027[] = [
   { slug: "inicio", nombre: "Inicio", seo: SEO_INICIO, datos: portada },
-  { slug: "experiencias", nombre: "Experiencias", seo: { title: "Experiencias interactivas para eventos en Colombia · KINEMO", description: "Las diez experiencias de KINEMO, más bingo y photobooth. Cada una con el tiempo por persona, el espacio que necesita y lo que la gente se lleva." }, datos: catalogo },
-  ...FAMILIAS.map((f) => ({ slug: f.slug, nombre: f.nombre, seo: { title: `${f.nombre} para eventos · KINEMO`, description: f.seo }, datos: (m: MediaMap) => familia(m, f) })),
-  { slug: "nosotros", nombre: "Nosotros", seo: { title: "Quiénes hacemos KINEMO · Geniality", description: "KINEMO es la división de experiencias de Geniality: un equipo de ingenieros, diseñadores y productores que crea juegos y experiencias para eventos." }, datos: nosotros },
-  { slug: "bingo", nombre: "Bingo", seo: { title: "Bingo para empresas, colegios y familias · KINEMO", description: "Bingo para eventos con cartones impresos o en el celular, en el salón, a distancia o las dos cosas, y validación inmediata del ganador." }, datos: bingo },
-  { slug: "bingos-especiales", nombre: "Bingos especiales", seo: { title: "Bingos con imágenes, pistas y palabras · KINEMO", description: "Bingos personalizados con fotos, pistas, números o todo mezclado, para eventos presenciales y a distancia." }, datos: bingosEspeciales },
-  { slug: "photobooth", nombre: "Photobooth", seo: { title: "Photobooth para eventos en Colombia · KINEMO", description: "Cabina de fotos, Photobooth 360, espejo mágico y Photobooth IA móvil para eventos de empresas y celebraciones." }, datos: photobooth },
-  ...FICHAS.map((f) => ({ slug: f.slug, nombre: f.nombre, seo: { title: `${f.nombre} para eventos · KINEMO`, description: f.tarjeta }, datos: (m: MediaMap) => ficha(m, f) })),
-  { slug: "contacto", nombre: "Contacto", seo: { title: "Contacto · KINEMO, experiencias para eventos", description: "Cuéntenos la fecha, la ciudad y cuántos son. Le proponemos una o dos experiencias para su evento." }, datos: contacto },
+  { slug: "experiencias", nombre: "Experiencias", seo: { title: "Experiencias interactivas para eventos en Colombia · KINEMO", description: "Diez experiencias, bingo y photobooth para ferias, congresos y eventos corporativos. Vea el tiempo por persona, el espacio y lo que la gente se lleva." }, datos: catalogo },
+  ...FAMILIAS.map((f) => ({ slug: f.slug, nombre: f.nombre, seo: f.seo, datos: (m: MediaMap) => familia(m, f) })),
+  { slug: "nosotros", nombre: "Nosotros", seo: { title: "Quiénes hacemos KINEMO · Geniality", description: "KINEMO es la división de juegos, dinámicas y activaciones de Geniality: ingenieros, diseñadores y productores que crean experiencias para eventos." }, datos: nosotros },
+  { slug: "bingo", nombre: "Bingo", seo: { title: "Bingo para empresas: presencial, virtual o híbrido · KINEMO", description: "Bingo para eventos empresariales, colegios y familias, con cartones impresos o en el celular, la imagen de su evento y validación inmediata del ganador." }, datos: bingo },
+  { slug: "bingos-especiales", nombre: "Bingos especiales", seo: { title: "Bingos personalizados con fotos y pistas · KINEMO", description: "Bingos personalizados con las fotos de su equipo, sus productos o preguntas de una capacitación, para eventos presenciales, virtuales e híbridos." }, datos: bingosEspeciales },
+  { slug: "photobooth", nombre: "Photobooth", seo: { title: "Photobooth para eventos: cabina, 360 y espejo · KINEMO", description: "Photobooth para eventos empresariales y celebraciones en Colombia: cabina de fotos, plataforma 360, espejo mágico y photobooth móvil con IA." }, datos: photobooth },
+  ...FICHAS.map((f) => ({ slug: f.slug, nombre: f.nombre, seo: { title: `${f.busqueda ?? `${f.nombre} para eventos`} · KINEMO`, description: f.google }, datos: (m: MediaMap) => ficha(m, f) })),
+  { slug: "contacto", nombre: "Contacto", seo: { title: "Contacto · KINEMO, juegos para eventos", description: "Cuéntenos la fecha, la ciudad y cuántas personas van, y le proponemos un juego o una activación para su evento. Estamos en Bogotá y viajamos a otras ciudades." }, datos: contacto },
 ];
 
 /** La que se ve al compartir un enlace del sitio. */
 export const IMAGEN_COMPARTIR = "2027-compartir";
+
+const altDeJuego = (id: string) => {
+  for (const f of FICHAS) for (const j of f.juegos?.items ?? []) if (j.imagen === id) return `Juego «${j.titulo}» de ${f.nombre}. ${REFERENCIA}`;
+  return REFERENCIA;
+};
 
 /** Imágenes que usan las páginas. Las que ya están en la biblioteca se reutilizan. */
 export const IMAGENES_2027: { id: string; ruta: string; alt: string; referencia?: boolean }[] = [
@@ -487,8 +550,9 @@ export const IMAGENES_2027: { id: string; ruta: string; alt: string; referencia?
   { id: "exp-mininovelas", ruta: "/kinemo/exp-mininovelas.jpg", alt: "Dos personas se ríen frente a una pantalla vertical con una escena de telenovela", referencia: true },
   { id: "exp-minitejo", ruta: "/kinemo/exp-minitejo.jpg", alt: "Cancha compacta de minitejo con una pantalla de puntaje", referencia: true },
   ...[...["pulso", "cero", "barco", "sin-soltar", "apunta", "reaccion"].map((x) => `arena-${x}`), ...["lucky-grab", "concentrese", "tuberias", "reaccion"].map((x) => `totem-${x}`)]
-    .map((x) => ({ id: `exp-${x}`, ruta: `/kinemo/exp-${x}.jpg`, alt: REFERENCIA, referencia: true })),
-  ...["imagenes", "pistas", "numeros", "mezclado"].map((x) => ({ id: `carton-${x}`, ruta: `/bingos/carton-${x}.jpg`, alt: `Cartón de bingo: ${x}` })),
+    .map((x) => ({ id: `exp-${x}`, ruta: `/kinemo/exp-${x}.jpg`, alt: altDeJuego(`exp-${x}`), referencia: true })),
+  ...Object.entries({ imagenes: "Cartón de bingo personalizado con ilustraciones", pistas: "Cartón de bingo con pistas y una pregunta de química", numeros: "Cartón de bingo con números", mezclado: "Cartón de bingo con números y emojis" })
+    .map(([x, alt]) => ({ id: `carton-${x}`, ruta: `/bingos/carton-${x}.jpg`, alt })),
   { id: IMAGEN_COMPARTIR, ruta: "/kinemo/2027/compartir.jpg", alt: "Una niña abre los brazos y el viento le lleva la bufanda. Lo que se vive con el cuerpo no se olvida" },
   { id: "2027-logo", ruta: "/kinemo/2027/logo-azul.png", alt: "KINEMO" },
   { id: "logo-kinemo-blanco", ruta: "/bingos/logo-kinemo-blanco.png", alt: "KINEMO" },
@@ -512,7 +576,7 @@ export function ajustes2027(m: MediaMap, actual: Pick<GlobalSettings, "navbar" |
     },
     footer: {
       ...base.footer, enabled: true, logo: m["logo-kinemo-blanco"] ?? actual.footer.logo, logoHeight: { desktop: "38px" },
-      about: "Experiencias y juegos para eventos.\nUna división de Geniality.",
+      about: "Juegos, dinámicas y activaciones para eventos.\nUna división de Geniality.",
       columns: [
         { id: "experiencias", title: "Experiencias", links: [...familias("pie"), enlace("pie-bingo", "Bingo", "/bingo"), enlace("pie-photobooth", "Photobooth", "/photobooth")] },
         { id: "geniality", title: "Nuestros otros sitios", links: [enlace("pie-geniality", "Geniality", GENIALITY), enlace("pie-genlab", "Gen.Lab, producción de eventos", GEN_LAB), enlace("pie-genhealth", "Gen.Health", "https://genhealth.geniality.com.co/"), enlace("pie-magnetic", "Magnetic", "https://magneticevents.co/")] },
