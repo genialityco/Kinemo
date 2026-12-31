@@ -54,9 +54,12 @@ describe("textos 2027", () => {
     expect(FICHAS.filter((f) => f.estado).map((f) => f.slug).sort()).toEqual(["arena-de-interacciones", "medusas-de-luz", "mininovelas-con-ia", "photo-wall-interactivo"]);
   });
 
-  it("cada experiencia se voltea para mostrar una foto, y solo la de ANDICOM 2026 se presenta como real", () => {
+  it("cada experiencia se voltea para mostrar una foto, y solo las tomadas en un evento dicen en cuál", () => {
     for (const slug of [...FICHAS.map((f) => f.slug), "bingo", "photobooth"]) expect(FOTOS[slug], slug).toBeTruthy();
-    expect(Object.values(FOTOS).filter((f) => f.evento).map((f) => f.imagen)).toEqual(["2027-andicom"]);
+    expect(Object.values(FOTOS).filter((f) => f.evento).map((f) => f.imagen)).toEqual(["2027-andicom", "2027-el-toque", "2027-totems"]);
+    const REALES: Record<string, string> = {
+      "kinemo-2027-andicom": "ANDICOM 2026, en Cartagena", "kinemo-2027-el-toque": "Congreso PHropio 2024", "kinemo-2027-totems": "Open Forum 2026, en Cartagena",
+    };
     const caras: { foto?: { mediaId: string } | null; fotoTexto?: string; dibujo: string }[] = [];
     for (const p of PAGINAS_2027) walkComponents(p.datos(media), (n) => {
       if (n.type === "Distintivo") caras.push(n.props as never);
@@ -66,7 +69,7 @@ describe("textos 2027", () => {
     for (const c of caras) {
       if (["cuerda", "avion"].includes(c.dibujo)) { expect(c.foto).toBeUndefined(); continue; }
       expect(c.foto?.mediaId, c.dibujo).toBeTruthy();
-      expect(c.fotoTexto, c.dibujo).toBe(c.foto?.mediaId === "kinemo-2027-andicom" ? "ANDICOM 2026, en Cartagena" : "");
+      expect(c.fotoTexto, c.dibujo).toBe(REALES[c.foto?.mediaId ?? ""] ?? "");
     }
   });
 });

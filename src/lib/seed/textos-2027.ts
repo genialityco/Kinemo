@@ -37,7 +37,7 @@ function cierre(titulo = "Conversemos sobre su evento", texto = "Cuéntenos la f
 }
 
 /**
- * La foto que aparece al voltear cada dibujo. Son las del sitio anterior. Solo lleva `evento` la que se tomó de
+ * La foto que aparece al voltear cada dibujo. Casi todas son las del sitio anterior. Solo lleva `evento` la que se tomó de
  * verdad en un evento; las demás están retocadas o hechas con IA y el bloque les pone «Imagen de referencia».
  */
 export const FOTOS: Record<string, { imagen: string; encuadre?: Encuadre; evento?: string }> = {
@@ -47,9 +47,9 @@ export const FOTOS: Record<string, { imagen: string; encuadre?: Encuadre; evento
   "cara-impresa-en-oblea": { imagen: "exp-oblea" },
   "mininovelas-con-ia": { imagen: "exp-mininovelas" },
   "minitejo-con-mecha-digital": { imagen: "exp-minitejo", encuadre: "abajo" },
-  "cadena-humana": { imagen: "exp-cadena-escenario" },
+  "cadena-humana": { imagen: "2027-el-toque", evento: "Congreso PHropio 2024" },
   "arena-de-interacciones": { imagen: "exp-arena", encuadre: "arriba" },
-  "totems-touch": { imagen: "exp-totems" },
+  "totems-touch": { imagen: "2027-totems", evento: "Open Forum 2026, en Cartagena" },
   "medusas-de-luz": { imagen: "2027-medusas", encuadre: "arriba" },
   bingo: { imagen: "2027-bingo" },
   photobooth: { imagen: "2027-photobooth" },
@@ -539,15 +539,15 @@ const altDeJuego = (id: string) => {
 /** Imágenes que usan las páginas. Las que ya están en la biblioteca se reutilizan. */
 export const IMAGENES_2027: { id: string; ruta: string; alt: string; referencia?: boolean }[] = [
   { id: "2027-andicom", ruta: "/kinemo/2027/andicom-2026.jpg", alt: "Una visitante, de espaldas, frente a la pantalla que lleva una anfitriona en ANDICOM 2026" },
+  { id: "2027-el-toque", ruta: "/kinemo/2027/el-toque.jpg", alt: "Un auditorio de pie mientras la pantalla muestra el avance del juego, en el Congreso PHropio 2024" },
+  { id: "2027-totems", ruta: "/kinemo/2027/totems.jpg", alt: "Tres asistentes juegan en un tótem táctil en el Open Forum 2026" },
   { id: "2027-medusas", ruta: "/kinemo/2027/medusas.jpg", alt: "Medusas de luz suspendidas sobre un salón a media luz", referencia: true },
   { id: "2027-photo-wall", ruta: "/kinemo/2027/photo-wall.jpg", alt: "Tres escenas ilustradas del Photo Wall", referencia: true },
   { id: "2027-bingo", ruta: "/kinemo/2027/bingo.jpg", alt: "Un grupo juega bingo frente a una pantalla con las balotas", referencia: true },
   { id: "2027-photobooth", ruta: "/kinemo/2027/photobooth.jpg", alt: "Un grupo de amigos posa y baila en una fiesta", referencia: true },
   { id: "exp-robot-pintor", ruta: "/kinemo/exp-robot-pintor.jpg", alt: "Un brazo robótico dibuja un retrato junto a la pantalla donde se toma la foto", referencia: true },
   { id: "exp-oblea", ruta: "/kinemo/exp-oblea.jpg", alt: "Dos personas miran una oblea con una foto impresa", referencia: true },
-  { id: "exp-cadena-escenario", ruta: "/kinemo/exp-cadena-escenario.jpg", alt: "Un auditorio juega con las personas del escenario tomadas de la mano y el avance en la pantalla", referencia: true },
   { id: "exp-arena", ruta: "/kinemo/exp-arena.jpg", alt: "Un grupo juega desde el celular frente a una pantalla grande", referencia: true },
-  { id: "exp-totems", ruta: "/kinemo/exp-totems.jpg", alt: "Asistentes de una feria juegan en tótems táctiles", referencia: true },
   { id: "exp-mininovelas", ruta: "/kinemo/exp-mininovelas.jpg", alt: "Dos personas se ríen frente a una pantalla vertical con una escena de telenovela", referencia: true },
   { id: "exp-minitejo", ruta: "/kinemo/exp-minitejo.jpg", alt: "Cancha compacta de minitejo con una pantalla de puntaje", referencia: true },
   ...[...["pulso", "cero", "barco", "sin-soltar", "apunta", "reaccion"].map((x) => `arena-${x}`), ...["lucky-grab", "concentrese", "tuberias", "reaccion"].map((x) => `totem-${x}`)]
