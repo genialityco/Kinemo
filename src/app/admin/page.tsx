@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Copy, Database, ExternalLink, Eye, History, Loader2, MoreHorizontal, Pencil, Plus, Rocket, Trash2, Undo2 } from "lucide-react";
+import { Copy, Database, FileText, ExternalLink, Eye, History, Loader2, MoreHorizontal, Pencil, Plus, Rocket, Trash2, Undo2 } from "lucide-react";
 import { PageHeader } from "@/components/admin/AdminShell";
 import { useAuth } from "@/components/admin/auth";
 import { publishAndRevalidate, unpublishAndRevalidate } from "@/components/admin/publish";
@@ -63,6 +63,37 @@ export default function PagesDashboard() {
     } catch (e) {
       toast.error(errorMessage(e));
     } finally {
+      setSeeding(null);
+    }
+  }
+
+  async function runTextos2027() {
+    if (!actor) return;
+    const ok = await confirm({
+      title: "Cargar textos 2027 como borrador",
+      description:
+        "Guarda una copia del borrador que hay hoy en cada página y pone el texto y la identidad 2027 en su lugar. También deja listos, como borrador, el menú y el pie de página. No publica ni borra nada: los visitantes siguen viendo lo mismo. Las páginas que ya tienen la identidad 2027 no se tocan.",
+      confirmLabel: "Cargar como borrador",
+    });
+    if (!ok) return;
+    setSeeding("Iniciando…");
+    try {
+      const { cargarTextos2027 } = await import("@/lib/seed/cargar-2027");
+      const r = await cargarTextos2027(db, storage, actor, (msg) => setSeeding(msg));
+      if (r.copiaAjustes) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(r.copiaAjustes, null, 2)], { type: "application/json" }));
+        a.download = "kinemo-menu-y-pie-anteriores.json";
+        a.click();
+      }
+      toast.success("Textos 2027 listos como borrador", {
+        description: `${r.cargadas.length} páginas con texto nuevo, ${r.creadas.length} creadas y ${r.iguales.length} que ya lo tenían. Ábralas, mírelas y publíquelas cuando quiera.`,
+        duration: 12000,
+      });
+    } catch (e) {
+      toast.error(errorMessage(e));
+    } finally {
+      await refresh();
       setSeeding(null);
     }
   }
@@ -131,6 +162,11 @@ export default function PagesDashboard() {
         actions={
           <>
             {can.admin ? (
+              <Button variant="outline" onClick={runTextos2027} disabled={!!seeding} data-testid="textos-2027">
+                {seeding ? <Loader2 className="animate-spin" /> : <FileText />} {seeding ?? "Cargar textos 2027 como borrador"}
+              </Button>
+            ) : null}
+            {can.admin && !seeding ? (
               <Button variant="outline" onClick={runSeed} disabled={!!seeding}>
                 {seeding ? <Loader2 className="animate-spin" /> : <Database />} {seeding ?? "Datos de demostración"}
               </Button>

@@ -10,6 +10,7 @@ import type { ButtonColors } from "../blocks/content";
 import type { ComponentNode } from "@/lib/serialization/page-data";
 import { BLOCKS, type BlockType } from "../schema";
 import { REGISTRY } from "../registry";
+import { DIBUJOS_OPCIONES, DISTINTIVOS_OPCIONES, ENCUADRES, ESCENAS_FRANJA, TONOS } from "@/kinemo/bloques";
 import { ICON_OPTIONS } from "../icons";
 import { RenderNode } from "../render/PageRenderer";
 import { LandingShell, type PageLayoutOverrides } from "../site/LandingShell";
@@ -65,6 +66,13 @@ const toggle = (label: string): AnyField => ({
   ],
 });
 const select = (label: string, options: [string, string][]): AnyField => ({ type: "select", label, options: options.map(([value, l]) => ({ value, label: l })) });
+
+/** KINEMO: la foto que aparece al voltear un dibujo. */
+const FOTO_VOLTEO: Record<string, AnyField> = {
+  foto: mediaField("Foto al voltear (opcional)"),
+  fotoTexto: text("Texto sobre la foto: el evento donde se tomó. Vacío: «Imagen de referencia»"),
+  encuadre: select("Encuadre de la foto", ENCUADRES),
+};
 
 const BTN_VARIANTS: [string, string][] = [
   ["primary", "Primario (tema)"],
@@ -184,6 +192,7 @@ function EditorRoot({ children, ...props }: PageLayoutOverrides & { children: Re
 // ---------- Configuración ----------
 export const puckConfig: Config = {
   categories: {
+    kinemo: { title: "KINEMO", components: ["Franja", "Distintivo", "Coleccion"] },
     estructura: { title: "Estructura", components: ["Section", "Container", "Row", "Column", "Grid", "Divider", "Spacer"] },
     contenido: { title: "Contenido", components: ["Heading", "Subtitle", "Paragraph", "RichText", "Image", "Video", "Button", "Icon", "List", "Link"] },
     avanzados: {
@@ -208,6 +217,7 @@ export const puckConfig: Config = {
         ["global", "Usar configuración global"],
         ["hidden", "Ocultar"],
       ]),
+      identidad: select("Identidad visual", [["", "La anterior (fondo oscuro)"], ["2027", "KINEMO 2027"]]),
       background: custom<string>("Color de fondo de la página", ({ value, onChange, readOnly }) => (
         <div className="space-y-1">
           <div className="text-xs font-semibold">Color de fondo de la página</div>
@@ -219,6 +229,39 @@ export const puckConfig: Config = {
     render: (props: Record<string, unknown>) => <EditorRoot {...(props as PageLayoutOverrides & { children: ReactNode })} />,
   },
   components: {
+    // ----- KINEMO -----
+    Franja: block("Franja", {
+      fields: {
+        content: { type: "slot" },
+        tono: select("Color", TONOS),
+        escena: select("Dibujo vivo", ESCENAS_FRANJA),
+        borde: toggle("Borde de pintura arriba"),
+        cantidad: { type: "number", label: "Luces del dibujo (una por persona registrada)", min: 0, max: 1200 },
+        layout: layoutField(["spacing", "visibility"]),
+        appearance: appearanceField(["advanced"]),
+      },
+      defaultProps: { content: [], tono: "blanco", escena: "ninguna", borde: false, cantidad: 0, layout: {}, appearance: {} },
+    }),
+    Distintivo: block("Distintivo", {
+      fields: { dibujo: select("Dibujo", DIBUJOS_OPCIONES), estado: text("Aviso (p. ej. Desde febrero de 2027)"), ...FOTO_VOLTEO, layout: layoutField(BOX), appearance: appearanceField(["advanced"]) },
+      defaultProps: { dibujo: "robot-pintor", estado: "", foto: null, fotoTexto: "", encuadre: "centro", layout: {}, appearance: {} },
+    }),
+    Coleccion: block("Coleccion", {
+      fields: {
+        items: {
+          type: "array",
+          label: "Tarjetas",
+          arrayFields: { dibujo: select("Dibujo", DISTINTIVOS_OPCIONES), titulo: text("Título"), texto: textarea("Texto"), href: text("Enlace"), estado: text("Aviso (opcional)"), ...FOTO_VOLTEO },
+          defaultItemProps: { dibujo: "robot-pintor", titulo: "Experiencia", texto: "", href: "", estado: "", foto: null, fotoTexto: "", encuadre: "centro" },
+          getItemSummary: (i: { titulo?: string }) => i.titulo || "Tarjeta",
+        } as AnyField,
+        formato: select("Formato", [["muro", "Muro (tarjetas de distinto tamaño)"], ["fila", "Fila"]]),
+        layout: layoutField(["spacing", "visibility"]),
+        appearance: appearanceField(["advanced"]),
+      },
+      defaultProps: { items: [], formato: "muro", layout: {}, appearance: {} },
+    }),
+
     // ----- Estructura -----
     Section: block("Section", {
       fields: {

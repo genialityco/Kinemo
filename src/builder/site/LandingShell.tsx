@@ -13,6 +13,8 @@ export type PageLayoutOverrides = {
   sidebar?: "global" | "hidden";
   footer?: "global" | "hidden";
   background?: string;
+  /** "2027" activa la identidad nueva de KINEMO; sin ella la página se ve como antes. */
+  identidad?: string;
 };
 
 export function visibilityLayout(v: DeviceVisibility) {
@@ -34,6 +36,9 @@ export function ThemeStyle({ settings }: { settings: GlobalSettings }) {
     </>
   );
 }
+
+/** Letra de la identidad 2027: se carga aunque el tema todavía tenga las fuentes anteriores. */
+const LETRA_2027 = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap";
 
 export function LandingShell({
   settings,
@@ -63,8 +68,9 @@ export function LandingShell({
   if (overrides.background) css += rule(".lp-root", { background: overrides.background });
 
   return (
-    <div className="lp-root lp-shell" style={{ position: "relative" } as CSSProperties}>
+    <div className={`lp-root lp-shell${overrides.identidad === "2027" ? " k27" : ""}`} style={{ position: "relative" } as CSSProperties}>
       <ThemeStyle settings={settings} />
+      {overrides.identidad === "2027" ? <link rel="stylesheet" href={LETRA_2027} precedence="default" /> : null}
       {css ? <style dangerouslySetInnerHTML={{ __html: css }} /> : null}
       {showNav ? <Navbar settings={nav} styleMode={navStyle} editing={editing} /> : null}
       <div className="lp-body" style={{ flexDirection: sidebar.position === "right" ? "row-reverse" : "row" }}>

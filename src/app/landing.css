@@ -322,8 +322,8 @@
 }
 
 /* Acabados del sitio Kinemo: cada página arranca con una sección con ancla #inicio. */
-:where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading { position: relative; }
-:where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before {
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) :is(h1, h2).lp-heading { position: relative; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) :is(h1, h2).lp-heading::before {
   content: "";
   position: absolute;
   inset-inline-start: -20px;
@@ -334,15 +334,15 @@
   transform: skewX(-14deg);
 }
 @media (max-width: 640px) {
-  :where(.lp-main:has(#inicio)) :is(h1, h2).lp-heading::before { display: none; }
+  :where(.lp-root:not(.k27) .lp-main:has(#inicio)) :is(h1, h2).lp-heading::before { display: none; }
 }
 
 /* Sistema gráfico: el símbolo circular de Kinemo en órbitas y arcos incompletos. */
-.lp-main section#inicio { position: relative; overflow: hidden; isolation: isolate; }
-.lp-main section#inicio > :not(.lp-bg, .lp-overlay) { position: relative; z-index: 1; }
+:where(.lp-root:not(.k27)) .lp-main section#inicio { position: relative; overflow: hidden; isolation: isolate; }
+:where(.lp-root:not(.k27)) .lp-main section#inicio > :not(.lp-bg, .lp-overlay) { position: relative; z-index: 1; }
 /* Fondo (imagen/video) y overlay quedan debajo de las órbitas decorativas. */
-.lp-main section#inicio > :is(.lp-bg, .lp-overlay) { z-index: -1; }
-.lp-main section#inicio::before {
+:where(.lp-root:not(.k27)) .lp-main section#inicio > :is(.lp-bg, .lp-overlay) { z-index: -1; }
+:where(.lp-root:not(.k27)) .lp-main section#inicio::before {
   content: "";
   position: absolute;
   z-index: 0;
@@ -356,7 +356,7 @@
   mask-image: radial-gradient(circle, #000 35%, transparent 72%);
   pointer-events: none;
 }
-.lp-main section#inicio::after {
+:where(.lp-root:not(.k27)) .lp-main section#inicio::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -374,131 +374,131 @@
 }
 @keyframes kinemo-orbit { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .lp-main section#inicio::after { animation: none; }
+  :where(.lp-root:not(.k27)) .lp-main section#inicio::after { animation: none; }
 }
 @media (max-width: 640px) {
-  .lp-main section#inicio::before { inline-size: 140vw; inset-inline-end: -70vw; inset-block-start: -20%; }
-  .lp-main section#inicio::after { display: none; }
+  :where(.lp-root:not(.k27)) .lp-main section#inicio::before { inline-size: 140vw; inset-inline-end: -70vw; inset-block-start: -20%; }
+  :where(.lp-root:not(.k27)) .lp-main section#inicio::after { display: none; }
 }
 
 /* Etiquetas pequeñas en mayúsculas. */
-:where(.lp-main:has(#inicio)) .lp-subtitle { font-weight: 600; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) .lp-subtitle { font-weight: 600; }
 
 /* Ficha técnica de cada experiencia: datos con filete superior. */
 :where(#como-funciona) .lp-grid > .lp-column { border-block-start: 2px solid currentColor; padding-block-start: 14px; }
 
 /* Zoom discreto en fotografías de tarjetas y galería. */
-:where(.lp-main:has(#inicio)) .lp-gallery figure { overflow: hidden; }
-:where(.lp-main:has(#inicio)) :is(.lp-card, .lp-gallery figure, .lp-gallery button) img { transition: transform .6s ease; }
-:where(.lp-main:has(#inicio)) :is(.lp-card:hover, .lp-gallery figure:hover, .lp-gallery button:hover) img { transform: scale(1.04); }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) .lp-gallery figure { overflow: hidden; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) :is(.lp-card, .lp-gallery figure, .lp-gallery button) img { transition: transform .6s ease; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) :is(.lp-card:hover, .lp-gallery figure:hover, .lp-gallery button:hover) img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) {
-  :where(.lp-main:has(#inicio)) :is(.lp-card, .lp-gallery figure, .lp-gallery button) img { transition: none; transform: none !important; }
+  :where(.lp-root:not(.k27) .lp-main:has(#inicio)) :is(.lp-card, .lp-gallery figure, .lp-gallery button) img { transition: none; transform: none !important; }
 }
 
 :where(#contacto) .lp-richtext p:last-child { margin-bottom: 0; }
 
-:where(.lp-main:has(#inicio)) .lp-list { gap: 6px; }
-:where(.lp-main:has(#inicio)) .lp-list:not(.lp-list-numbered) li::marker {
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) .lp-list { gap: 6px; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) .lp-list:not(.lp-list-numbered) li::marker {
   content: "●  ";
   color: var(--lp-color-accent);
   font-size: .8em;
 }
 
-.lp-shell:has(#inicio) :is(.lp-nav-links, .lp-nav-mobile) a.is-highlighted {
+.lp-shell:where(:not(.k27)):has(#inicio) :is(.lp-nav-links, .lp-nav-mobile) a.is-highlighted {
   color: var(--lp-nav-hover);
   text-decoration: none;
 }
 
 /* Enlaces de texto: tinta con subrayado naranja (el naranja como texto no da contraste en fondos claros). */
-:where(.lp-main:has(#inicio)) .lp-link { color: inherit; text-decoration-color: var(--lp-color-accent); text-decoration-thickness: 2px; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) .lp-link { color: inherit; text-decoration-color: var(--lp-color-accent); text-decoration-thickness: 2px; }
 
 /* ==========================================================================
    Tema oscuro "gaming" (plantilla Roda) sobre la identidad Kinemo.
    Formas angulares, títulos en mayúsculas y acento naranja.
    ========================================================================== */
-.lp-root { --lp-cut: 14px; --lp-cut-sm: 10px; }
-.lp-root ::selection { background: var(--lp-color-accent); color: #0B0E16; }
+.lp-root:where(:not(.k27)) { --lp-cut: 14px; --lp-cut-sm: 10px; }
+.lp-root:where(:not(.k27)) ::selection { background: var(--lp-color-accent); color: #0B0E16; }
 
 /* Títulos: fuente display en mayúsculas. */
-.lp-root :is(h1, h2, h3, h4).lp-heading { text-transform: uppercase; font-family: var(--lp-font-secondary); }
-.lp-root :is(h3, h4).lp-heading { letter-spacing: .03em; }
+.lp-root:where(:not(.k27)) :is(h1, h2, h3, h4).lp-heading { text-transform: uppercase; font-family: var(--lp-font-secondary); }
+.lp-root:where(:not(.k27)) :is(h3, h4).lp-heading { letter-spacing: .03em; }
 
 /* Etiquetas (eyebrow): barra inclinada de acento antes del texto. */
-.lp-root .lp-subtitle { display: inline-flex; align-items: center; gap: 12px; font-family: var(--lp-font-secondary); font-weight: 600; letter-spacing: .12em; }
-.lp-root .lp-subtitle::before { content: ""; inline-size: 26px; block-size: 3px; background: currentColor; transform: skewX(-30deg); flex: none; }
-.lp-root [style*="text-align: center"] > .lp-subtitle, .lp-root .lp-subtitle[style*="text-align: center"] { justify-content: center; }
+.lp-root:where(:not(.k27)) .lp-subtitle { display: inline-flex; align-items: center; gap: 12px; font-family: var(--lp-font-secondary); font-weight: 600; letter-spacing: .12em; }
+.lp-root:where(:not(.k27)) .lp-subtitle::before { content: ""; inline-size: 26px; block-size: 3px; background: currentColor; transform: skewX(-30deg); flex: none; }
+.lp-root:where(:not(.k27)) [style*="text-align: center"] > .lp-subtitle, .lp-root:where(:not(.k27)) .lp-subtitle[style*="text-align: center"] { justify-content: center; }
 
 /* Botones: esquinas cortadas en diagonal, mayúsculas y relleno que barre al pasar el cursor. */
-.lp-root .lp-btn {
+.lp-root:where(:not(.k27)) .lp-btn {
   position: relative; isolation: isolate; overflow: hidden;
   font-family: var(--lp-font-secondary); text-transform: uppercase; letter-spacing: .06em;
   clip-path: polygon(0 0, calc(100% - var(--lp-cut)) 0, 100% var(--lp-cut), 100% 100%, var(--lp-cut) 100%, 0 calc(100% - var(--lp-cut)));
   transition: color .35s ease, background-color .35s ease, border-color .35s ease;
 }
-.lp-root .lp-btn:is(.lp-btn-primary, .lp-btn-secondary, .lp-btn-outline)::before {
+.lp-root:where(:not(.k27)) .lp-btn:is(.lp-btn-primary, .lp-btn-secondary, .lp-btn-outline)::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   transform: scaleX(0); transform-origin: right; transition: transform .4s cubic-bezier(.7,0,.2,1);
 }
-.lp-root .lp-btn-primary::before { background: var(--lp-btn-primary-hover-bg); }
-.lp-root .lp-btn-secondary::before { background: var(--lp-btn-secondary-hover-bg); }
-.lp-root .lp-btn-outline::before { background: var(--lp-btn-outline-hover-bg); }
-.lp-root .lp-btn:is(.lp-btn-primary, .lp-btn-secondary, .lp-btn-outline):hover::before { transform: scaleX(1); transform-origin: left; }
-.lp-root .lp-btn-primary:hover { background: var(--lp-btn-primary-bg); }
-.lp-root .lp-btn-secondary:hover { background: var(--lp-btn-secondary-bg); }
-.lp-root .lp-btn-outline:hover { background: var(--lp-btn-outline-bg); }
+.lp-root:where(:not(.k27)) .lp-btn-primary::before { background: var(--lp-btn-primary-hover-bg); }
+.lp-root:where(:not(.k27)) .lp-btn-secondary::before { background: var(--lp-btn-secondary-hover-bg); }
+.lp-root:where(:not(.k27)) .lp-btn-outline::before { background: var(--lp-btn-outline-hover-bg); }
+.lp-root:where(:not(.k27)) .lp-btn:is(.lp-btn-primary, .lp-btn-secondary, .lp-btn-outline):hover::before { transform: scaleX(1); transform-origin: left; }
+.lp-root:where(:not(.k27)) .lp-btn-primary:hover { background: var(--lp-btn-primary-bg); }
+.lp-root:where(:not(.k27)) .lp-btn-secondary:hover { background: var(--lp-btn-secondary-bg); }
+.lp-root:where(:not(.k27)) .lp-btn-outline:hover { background: var(--lp-btn-outline-bg); }
 /* El contorno no se recorta: el corte diagonal borraría el borde en las esquinas. */
-.lp-root .lp-btn-outline { border-width: 1px; clip-path: none; }
-.lp-root .lp-btn:active { transform: none; }
+.lp-root:where(:not(.k27)) .lp-btn-outline { border-width: 1px; clip-path: none; }
+.lp-root:where(:not(.k27)) .lp-btn:active { transform: none; }
 /* El recorte diagonal ocultaría un outline exterior: el foco se dibuja por dentro. */
-.lp-root :is(.lp-btn, .lp-gallery-item, .lp-card a):focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
-.lp-root .lp-gallery-item:focus-visible { outline-color: #fff; }
+.lp-root:where(:not(.k27)) :is(.lp-btn, .lp-gallery-item, .lp-card a):focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+.lp-root:where(:not(.k27)) .lp-gallery-item:focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
-  .lp-root .lp-btn::before { transition: none; }
+  .lp-root:where(:not(.k27)) .lp-btn::before { transition: none; }
 }
 
 /* Tarjetas: superficie oscura con esquina cortada y filete de acento al pasar el cursor. */
-.lp-root .lp-card {
+.lp-root:where(:not(.k27)) .lp-card {
   position: relative; border-radius: 0;
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.lp-root .lp-card::after {
+.lp-root:where(:not(.k27)) .lp-card::after {
   content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 3px;
   background: var(--lp-color-accent); transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
 }
-.lp-root .lp-card:hover { border-color: color-mix(in srgb, var(--lp-color-accent) 55%, transparent); box-shadow: 0 20px 44px rgba(0,0,0,.5); }
-.lp-root .lp-card:hover::after { transform: scaleX(1); }
-.lp-root .lp-card-icon { border-radius: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
-.lp-root .lp-card-link { font-family: var(--lp-font-secondary); text-transform: uppercase; font-size: .8em; letter-spacing: .08em; }
-.lp-root .lp-card-title, .lp-root .lp-card h3 { text-transform: uppercase; font-family: var(--lp-font-secondary); letter-spacing: .03em; }
+.lp-root:where(:not(.k27)) .lp-card:hover { border-color: color-mix(in srgb, var(--lp-color-accent) 55%, transparent); box-shadow: 0 20px 44px rgba(0,0,0,.5); }
+.lp-root:where(:not(.k27)) .lp-card:hover::after { transform: scaleX(1); }
+.lp-root:where(:not(.k27)) .lp-card-icon { border-radius: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+.lp-root:where(:not(.k27)) .lp-card-link { font-family: var(--lp-font-secondary); text-transform: uppercase; font-size: .8em; letter-spacing: .08em; }
+.lp-root:where(:not(.k27)) .lp-card-title, .lp-root:where(:not(.k27)) .lp-card h3 { text-transform: uppercase; font-family: var(--lp-font-secondary); letter-spacing: .03em; }
 
 /* Imágenes y galería con la misma esquina cortada. */
-.lp-root .lp-image img, .lp-root .lp-gallery :is(figure, button) {
+.lp-root:where(:not(.k27)) .lp-image img, .lp-root:where(:not(.k27)) .lp-gallery :is(figure, button) {
   clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
 }
-.lp-root .lp-image img { border-radius: 0 !important; }
+.lp-root:where(:not(.k27)) .lp-image img { border-radius: 0 !important; }
 
 /* Navegación y pie. */
-.lp-root .lp-nav { border-block-end: 1px solid rgba(255,255,255,.06); }
-.lp-root .lp-nav.is-scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
-.lp-root :is(.lp-nav-links, .lp-nav-mobile) a { font-family: var(--lp-font-secondary); text-transform: uppercase; font-size: .78em; letter-spacing: .08em; font-weight: 500; }
-.lp-root .lp-nav-links > li > a.is-active, .lp-shell:has(#inicio) .lp-nav-links a.is-highlighted { color: var(--lp-color-accent); text-decoration: none; }
-.lp-root .lp-nav-sub { background: #1C1F2A; color: #fff; border-radius: 0; border-block-start: 2px solid var(--lp-color-accent); box-shadow: 0 18px 40px rgba(0,0,0,.55); }
-.lp-root .lp-nav-sub a { border-radius: 0; }
-.lp-root .lp-nav-sub a:hover { background: rgba(255,255,255,.06); color: var(--lp-color-accent); }
-.lp-root .lp-footer { border-block-start: 1px solid rgba(255,255,255,.06); }
-.lp-root .lp-footer :is(h3, h4, h5) { font-family: var(--lp-font-secondary); text-transform: uppercase; letter-spacing: .06em; }
-.lp-root .lp-footer-bottom { border-top-color: rgba(255,255,255,.1); }
-.lp-root .lp-footer-social a { border-radius: 0; clip-path: polygon(0 0, 75% 0, 100% 25%, 100% 100%, 25% 100%, 0 75%); }
+.lp-root:where(:not(.k27)) .lp-nav { border-block-end: 1px solid rgba(255,255,255,.06); }
+.lp-root:where(:not(.k27)) .lp-nav.is-scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.lp-root:where(:not(.k27)) :is(.lp-nav-links, .lp-nav-mobile) a { font-family: var(--lp-font-secondary); text-transform: uppercase; font-size: .78em; letter-spacing: .08em; font-weight: 500; }
+.lp-root:where(:not(.k27)) .lp-nav-links > li > a.is-active, .lp-shell:where(:not(.k27)):has(#inicio) .lp-nav-links a.is-highlighted { color: var(--lp-color-accent); text-decoration: none; }
+.lp-root:where(:not(.k27)) .lp-nav-sub { background: #1C1F2A; color: #fff; border-radius: 0; border-block-start: 2px solid var(--lp-color-accent); box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+.lp-root:where(:not(.k27)) .lp-nav-sub a { border-radius: 0; }
+.lp-root:where(:not(.k27)) .lp-nav-sub a:hover { background: rgba(255,255,255,.06); color: var(--lp-color-accent); }
+.lp-root:where(:not(.k27)) .lp-footer { border-block-start: 1px solid rgba(255,255,255,.06); }
+.lp-root:where(:not(.k27)) .lp-footer :is(h3, h4, h5) { font-family: var(--lp-font-secondary); text-transform: uppercase; letter-spacing: .06em; }
+.lp-root:where(:not(.k27)) .lp-footer-bottom { border-top-color: rgba(255,255,255,.1); }
+.lp-root:where(:not(.k27)) .lp-footer-social a { border-radius: 0; clip-path: polygon(0 0, 75% 0, 100% 25%, 100% 100%, 25% 100%, 0 75%); }
 
 /* Secciones: textura de rejilla tenue, como los fondos de la plantilla. */
-.lp-main > .lp-section:not(#inicio) { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 64px 64px; }
-.lp-main > .lp-section + .lp-section { border-block-start: 1px solid rgba(255,255,255,.04); }
+:where(.lp-root:not(.k27)) > .lp-body > .lp-main > .lp-section:not(#inicio) { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 64px 64px; }
+:where(.lp-root:not(.k27)) > .lp-body > .lp-main > .lp-section + .lp-section { border-block-start: 1px solid rgba(255,255,255,.04); }
 
 /* Listas, enlaces y contadores. */
-:where(.lp-main:has(#inicio)) .lp-list:not(.lp-list-numbered) li::marker { content: "▸  "; }
-:where(.lp-main:has(#inicio)) .lp-link { color: var(--lp-color-accent); text-decoration-color: currentColor; }
-.lp-root :is(input, textarea, select) { border-radius: 0 !important; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) .lp-list:not(.lp-list-numbered) li::marker { content: "▸  "; }
+:where(.lp-root:not(.k27) .lp-main:has(#inicio)) .lp-link { color: var(--lp-color-accent); text-decoration-color: currentColor; }
+.lp-root:where(:not(.k27)) :is(input, textarea, select) { border-radius: 0 !important; }
 
 /* ---------- Pasos (#pasos): tarjetas tipo "creator-item" de la plantilla ----------
    Trapecio oscuro, icono en rombo con borde de acento brillante y número de fondo. */

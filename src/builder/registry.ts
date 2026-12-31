@@ -3,6 +3,7 @@ import type { BlockType } from "./schema";
 import { CardsBlock, CarouselBlock, CtaBlock, FaqBlock, FormBlock, GalleryBlock, HeroBlock, OverlayContainerBlock, OverlayLayerBlock, PromoBannerBlock, RegistrationBlock, StatsBlock, CountdownBlock, TestimonialsBlock } from "./blocks/advanced";
 import { ButtonBlock, HeadingBlock, IconBlock, ImageBlock, LinkBlock, ListBlock, ParagraphBlock, RichTextBlock, SubtitleBlock, VideoBlock } from "./blocks/content";
 import { ColumnBlock, ContainerBlock, DividerBlock, GridBlock, RowBlock, SectionBlock, SpacerBlock } from "./blocks/structure";
+import { ColeccionBlock, DistintivoBlock, FranjaBlock } from "@/kinemo/bloques";
 
 /**
  * Componentes de render por tipo. Los usan tanto Puck (editor) como PageRenderer
@@ -11,6 +12,9 @@ import { ColumnBlock, ContainerBlock, DividerBlock, GridBlock, RowBlock, Section
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const REGISTRY: Record<Exclude<BlockType, "SharedBlock">, ComponentType<any>> = {
+  Franja: FranjaBlock,
+  Distintivo: DistintivoBlock,
+  Coleccion: ColeccionBlock,
   Section: SectionBlock,
   Container: ContainerBlock,
   Row: RowBlock,

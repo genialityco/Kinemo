@@ -42,29 +42,29 @@ type Props = Record<string, unknown>;
 // ---------------------------------------------------------------------------------------
 // Bloques
 // ---------------------------------------------------------------------------------------
-const n = (type: BlockType, props: Props): ComponentNode => ({ type, props: { id: newBlockId(type), ...props } });
-const heading = (text: string, level: "h1" | "h2" | "h3" = "h2", extra: Props = {}) =>
+export const n = (type: BlockType, props: Props): ComponentNode => ({ type, props: { id: newBlockId(type), ...props } });
+export const heading = (text: string, level: "h1" | "h2" | "h3" = "h2", extra: Props = {}) =>
   n("Heading", { text, level, layout: {}, appearance: { fontFamily: "secondary" }, ...extra });
 /** Etiqueta pequeña en mayúsculas. En fondos claros va en tinta (el naranja no da contraste). */
-const eyebrow = (text: string, color: string = INK) =>
+export const eyebrow = (text: string, color: string = INK) =>
   n("Subtitle", { text, layout: { desktop: { fontSize: "13px" } }, appearance: { color, letterSpacing: ".16em" } });
-const paragraph = (text: string, extra: Props = {}) => n("Paragraph", { text, layout: { desktop: { maxWidth: "680px" } }, appearance: {}, ...extra });
+export const paragraph = (text: string, extra: Props = {}) => n("Paragraph", { text, layout: { desktop: { maxWidth: "680px" } }, appearance: {}, ...extra });
 const lead = (text: string, color?: string) =>
   paragraph(text, { layout: { desktop: { maxWidth: "640px", fontSize: "clamp(19px, 1.7vw, 23px)", lineHeight: "1.45" } }, appearance: color ? { color } : {} });
-const button = (label: string, href: string, extra: Props = {}) =>
+export const button = (label: string, href: string, extra: Props = {}) =>
   n("Button", { label, href, variant: "primary", newTab: href.startsWith("http"), icon: "", iconPosition: "right", layout: {}, appearance: {}, ...extra });
-const buttons = (items: ComponentNode[]) =>
+export const buttons = (items: ComponentNode[]) =>
   n("Row", { content: items, layout: { desktop: { gap: "12px", wrap: true }, mobile: { direction: "column", gap: "10px" } }, appearance: {} });
 const section = (content: ComponentNode[], extra: Props = {}) =>
   n("Section", { content, contained: true, tag: "section", background: { type: "none" }, layout: {}, appearance: {}, ...extra });
-const column = (content: ComponentNode[], layout: ResponsiveBox = {}, extra: Props = {}) =>
+export const column = (content: ComponentNode[], layout: ResponsiveBox = {}, extra: Props = {}) =>
   n("Column", { content, layout: { desktop: { gap: "20px", ...layout.desktop }, mobile: { gap: "16px", ...layout.mobile }, ...(layout.tablet ? { tablet: layout.tablet } : {}) }, appearance: {}, ...extra });
-const row = (content: ComponentNode[], gap = "clamp(32px, 5vw, 80px)", align = "center") =>
+export const row = (content: ComponentNode[], gap = "clamp(32px, 5vw, 80px)", align = "center") =>
   n("Row", { content, layout: { desktop: { direction: "row", wrap: false, gap, alignItems: align }, tablet: { gap: "28px" }, mobile: { direction: "column", gap: "28px" } }, appearance: {} });
-const grid = (content: ComponentNode[], layout: ResponsiveBox) => n("Grid", { content, layout, appearance: {} });
-const image = (m: MediaMap, id: string, extra: Props = {}) =>
+export const grid = (content: ComponentNode[], layout: ResponsiveBox) => n("Grid", { content, layout, appearance: {} });
+export const image = (m: MediaMap, id: string, extra: Props = {}) =>
   n("Image", { image: m[id] ?? null, alt: "", caption: "", fit: "cover", aspectRatio: "auto", radius: "4px", href: "", newTab: false, priority: false, layout: {}, appearance: {}, ...extra });
-const list = (items: string[]) =>
+export const list = (items: string[]) =>
   n("List", { items: items.map((text) => ({ text })), style: "bullet", icon: "", iconColor: "", layout: {}, appearance: {} });
 const badge = (text: string) =>
   n("Paragraph", {
@@ -72,11 +72,11 @@ const badge = (text: string) =>
     layout: { desktop: { width: "fit-content", fontSize: "14px", lineHeight: "1.2", padding: { top: "8px", bottom: "8px", left: "14px", right: "14px" } } },
     appearance: { background: BUTTER, color: INK, fontWeight: "600", border: { radius: "999px" } },
   });
-const navLink = (id: string, label: string, href: string, children: NavLink["children"] = []): NavLink => ({ id, label, href, highlight: false, newTab: false, children });
+export const navLink = (id: string, label: string, href: string, children: NavLink["children"] = []): NavLink => ({ id, label, href, highlight: false, newTab: false, children });
 
 type Card = { icon?: string; title: string; text: string; image?: string; linkLabel?: string; href?: string; background?: string };
 type CardOpts = { columns?: number; transparent?: boolean; dark?: boolean; mobileColumns?: number };
-function cards(m: MediaMap, items: Card[], opts: CardOpts = {}) {
+export function cards(m: MediaMap, items: Card[], opts: CardOpts = {}) {
   const columns = opts.columns ?? 3;
   return n("Cards", {
     items: items.map((c) => ({

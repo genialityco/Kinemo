@@ -52,6 +52,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+### Textos e identidad 2027
+
+- `src/kinemo/`: dibujos vivos, bloques («Franja de color», «Dibujo de la experiencia», «Tarjetas con dibujo») y estilos. Solo se aplican a las páginas con `identidad: "2027"`.
+- `src/lib/seed/textos-2027.ts`: los textos. En el panel, **Páginas › Cargar textos 2027 como borrador** los deja listos para revisar y publicar; antes guarda una versión de cada borrador.
+- La vista previa de la rama `stage` muestra esos textos desde el código, sin tocar la base de datos. Para verla en local: `MUESTRA_2027=1 npm run dev`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

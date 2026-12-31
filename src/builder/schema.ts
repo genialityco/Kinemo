@@ -5,12 +5,16 @@
  */
 export type BlockMeta = {
   label: string;
-  category: "estructura" | "contenido" | "avanzados";
+  category: "estructura" | "contenido" | "avanzados" | "kinemo";
   slots?: string[];
   richtext?: string[];
 };
 
 export const BLOCKS = {
+  // Identidad 2027 de KINEMO
+  Franja: { label: "Franja de color", category: "kinemo", slots: ["content"] },
+  Distintivo: { label: "Dibujo de la experiencia", category: "kinemo" },
+  Coleccion: { label: "Tarjetas con dibujo", category: "kinemo" },
   // Estructura
   Section: { label: "Sección", category: "estructura", slots: ["content"] },
   Container: { label: "Contenedor", category: "estructura", slots: ["content"] },
