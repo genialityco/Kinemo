@@ -131,11 +131,12 @@ export const FICHAS: Ficha[] = [
   },
   {
     slug: "minitejo-con-mecha-digital", nombre: "Minitejo con mecha digital", familia: "digitales", tono: "naranja",
-    google: "Minitejo sin pólvora para stands y ferias, en dos por cuatro metros, con luz, sonido y tabla de puntajes del día. Un juego colombiano para su evento.",
+    busqueda: "Minitejo digital para eventos y ferias",
+    google: "Minitejo digital y sin pólvora para stands y ferias: tejo y cancha de verdad, con pantalla, luz, sonido y tabla de puntajes. Un juego híbrido para su evento.",
     tarjeta: "El tejo de siempre, en un tamaño que cabe en un stand y sin pólvora. Cuando alguien acierta, la pantalla lo celebra con luz y sonido.",
     titulo: "El tejo, en el espacio de un stand",
     relato: [
-      "El tejo es un juego que muchos conocen, y quien nunca lo ha jugado lo entiende rápido. La persona lanza y, cuando acierta, la pantalla responde con luz y sonido.",
+      "El tejo es un juego que muchos conocen, y quien nunca lo ha jugado lo entiende rápido. La persona lanza y, cuando acierta, la pantalla responde con luz y sonido. A estos juegos, que mezclan lo físico con lo digital, también los llaman híbridos o phygital.",
       "La cancha cabe en un stand y los puntajes del día quedan a la vista, lo que anima a la gente a volver a intentarlo.",
     ],
     lleva: "Su puesto en la tabla y el premio, si gana", ideal: "Stands y zonas de exhibición", nota: "No necesita una pantalla adicional.",
@@ -236,7 +237,7 @@ function portada(m: MediaMap) {
     franja("blanco", [
       eyebrow("Juegos y activaciones para eventos"),
       heading("Lo que se vive con el cuerpo no se olvida", "h1"),
-      paragraph("En KINEMO creamos y operamos juegos y experiencias interactivas para ferias, congresos y celebraciones de empresa. Puede ser un robot que dibuja retratos, un bingo con las fotos de su equipo o un juego que avanza cuando la gente se da la mano."),
+      paragraph("En KINEMO creamos y operamos experiencias interactivas, juegos y photobooths para ferias, congresos y celebraciones de empresa. Puede ser un robot que dibuja retratos, un bingo con las fotos de su equipo o un juego que avanza cuando la gente se da la mano."),
       buttons([button("Ver las experiencias", "#las-experiencias"), escribirLinea()]),
     ], { escena: "viento" }),
     franja("naranja", [
@@ -294,8 +295,8 @@ const de = (...slugs: string[]) => slugs.map((s) => tarjetaDe(FICHAS.find((f) =>
 export const FAMILIAS: Familia[] = [
   {
     id: "digitales", slug: "juegos-y-experiencias-digitales", nombre: "Juegos y concursos", titulo: "Juegos y concursos para eventos",
-    texto: "Sirven para romper el hielo, animar una celebración de empresa o atraer visitantes a un stand. Unos se juegan con cartones o con una cancha de verdad, y otros en una pantalla táctil o desde el celular.",
-    seo: { title: "Juegos para eventos empresariales: bingo y concursos · KINEMO", description: "Bingo, minitejo, tótems táctiles, trivias y juegos con el celular para eventos de empresas, colegios y familias. El bingo también es virtual e híbrido." },
+    texto: "Sirven para romper el hielo, animar una celebración de empresa o atraer visitantes a un stand. Unos se juegan con cartones, en una pantalla táctil o desde el celular. Otros mezclan lo físico con lo digital, y por eso los llaman phygital: en el minitejo usted lanza de verdad y la pantalla responde con luz y sonido.",
+    seo: { title: "Juegos para eventos empresariales: bingo y concursos · KINEMO", description: "Bingo, trivias, tótems táctiles y juegos phygital, como el minitejo digital, para eventos de empresas, colegios y familias en Colombia." },
     dibujo: "arena-de-interacciones", tono: "naranja", lista: "Los juegos que puede llevar", items: [BINGO, ...de("minitejo-con-mecha-digital", "totems-touch", "arena-de-interacciones")],
     extra: { titulo: "Loterías, trivias y Genio Millonario", texto: "Son concursos para poner a prueba lo que la gente sabe de un tema, de un producto o de su propia empresa. Se pueden jugar en la pantalla del auditorio o con una persona que los conduce, y las preguntas salen de los temas que usted escoja." },
   },
@@ -387,7 +388,7 @@ function ficha(m: MediaMap, f: Ficha) {
 function nosotros(m: MediaMap) {
   return pagina("Nosotros", [
     franja("naranja", [mitad([
-      eyebrow("Nosotros"), heading("Creamos juegos y experiencias para eventos", "h1"),
+      eyebrow("Nosotros"), heading("Creamos experiencias interactivas, juegos y photobooths", "h1"),
       paragraph("Nos gusta ver cuando alguien deja de mirar y empieza a participar. Puede ser una gerente que celebra porque ganó una ronda, o un auditorio entero que se da la mano para que un personaje avance."),
     ], [dibujo(m, "cadena-humana")], 60)]),
     franja("blanco", [mitad([heading("Las creamos, las adaptamos y las operamos")], [
@@ -511,7 +512,7 @@ function contacto() {
 // ---------------------------------------------------------------------------------------
 export const SEO_INICIO = {
   title: "KINEMO: juegos y activaciones para eventos empresariales",
-  description: "Juegos, bingo, photobooth con IA y robot pintor para ferias, congresos y celebraciones de empresa en Colombia. Creados y operados por Geniality.",
+  description: "Experiencias interactivas, juegos, bingo y photobooths para ferias, congresos y celebraciones de empresa en Colombia. Los creamos y los operamos en su evento.",
 };
 export type Pagina2027 = { slug: string; nombre: string; seo: { title: string; description: string }; datos: (m: MediaMap) => PageData };
 

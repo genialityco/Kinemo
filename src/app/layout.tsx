@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO),
   title: { default: "KINEMO: juegos y activaciones para eventos empresariales", template: "%s" },
-  description: "Juegos, bingo, photobooth con IA y robot pintor para ferias, congresos y celebraciones de empresa en Colombia. Creados y operados por Geniality.",
+  description: "Experiencias interactivas, juegos, bingo y photobooths para ferias, congresos y celebraciones de empresa en Colombia. Los creamos y los operamos en su evento.",
   // Favicon administrable (Ajustes › Sitio); ver app/site-icon/route.ts.
   icons: { icon: "/site-icon", shortcut: "/site-icon" },
 };
